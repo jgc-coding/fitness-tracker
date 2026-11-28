@@ -14,11 +14,31 @@ export default defineConfig({
   },
   plugins: [
     vue(),
+    // version.json: die Online-Versionsnummer fuer Einstellungen -> Info
+    // (v2.20.0). Liegt bewusst NICHT im Precache (globPatterns ohne json),
+    // sonst laese die App immer nur ihre eigene Nummer.
+    {
+      name: 'fittrack-version-json',
+      apply: 'build',
+      generateBundle() {
+        this.emitFile({
+          type: 'asset',
+          fileName: 'version.json',
+          source: JSON.stringify({ version: pkg.version }) + '\n'
+        })
+      }
+    },
     VitePWA({
-      registerType: 'autoUpdate',
+      // Update-Weg seit v2.20.0 (composables/useAppUpdate.js): eine neue
+      // Version wird still geladen und wartet, eingespielt wird NUR per Tipp.
+      // Bis v2.19 ('autoUpdate' + skipWaiting) schaltete sie still um, ohne
+      // neu zu laden -- die alte Seite verlor dabei Teile, die sie noch
+      // nachladen wollte, und zeigte die neue Version erst beim 2. Start.
+      // Registriert wird ueber virtual:pwa-register, kein registerSW.js.
+      registerType: 'prompt',
+      injectRegister: false,
       includeAssets: ['logo.svg'],
       workbox: {
-        skipWaiting: true,
         clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webp}'],
         // Inject our notificationclick handler into the generated SW so tapping

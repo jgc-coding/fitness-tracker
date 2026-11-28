@@ -3,6 +3,47 @@
 Alle nennenswerten Aenderungen am Keto Hybrid Fitness Tracker.
 Format: Datum + Stichpunkte je Version (SemVer).
 
+## [2.20.0] — 2026-11-28
+
+### Features
+- **Update per Knopf** (Wunsch Gabriel): Die App sucht beim Start, beim
+  Zurueckholen aus dem Hintergrund (hoechstens einmal pro Minute) und
+  stuendlich, solange sie offen ist, nach einer neuen Version und laedt sie
+  still herunter. Liegt sie bereit, erscheint oben eine dezente Leiste
+  "Version x ist bereit" mit dem Knopf "Aktualisieren". Ein Tipp spielt sie
+  ein, die App laedt sich in etwa einer Sekunde neu und bleibt auf derselben
+  Seite. Schliessen und neu oeffnen ist nicht mehr noetig.
+- **Einstellungen -> Info** zeigt die Version auf dem Handy, die Version
+  online, wann zuletzt gesucht wurde, einen Satz zum Stand und den Knopf
+  "Nach Update suchen" bzw. "Jetzt aktualisieren". Klappt die Suche nicht,
+  steht dort ein Satz plus "Technische Ursache: ... · ID ...".
+- Eingespielt wird nur per Tipp, nie automatisch (Gabriels Wahl). Wer die
+  Leiste wegklickt, bekommt das Update beim naechsten echten Neustart der
+  App vom Browser.
+
+### Bugfixes
+- **Alte Version verlor Teile:** Bis v2.19 schaltete eine im Hintergrund
+  geladene neue Version sofort um, ohne die Seite neu zu laden, und raeumte
+  dabei die Teile der alten weg. Eine danach erstmals geoeffnete Seite (etwa
+  die Einstellungen) konnte sich dann nicht oeffnen. Jetzt wartet die neue
+  Version, bis jemand tippt; bis dahin bleibt die alte vollstaendig.
+
+### Intern
+- `vite.config.js`: `registerType: 'prompt'` statt `autoUpdate`, ohne
+  `skipWaiting`, Registrierung ueber `virtual:pwa-register` statt
+  eingefuegtem `registerSW.js`. Neue Datei `version.json` im Build (nicht im
+  Precache), Nummer aus package.json.
+- Regeln und Texte in `utils/appUpdate.js` mit Vertragstest
+  `scripts/appupdate-test.mjs` (im Gate), Ablauf in
+  `composables/useAppUpdate.js`, Leiste `components/layout/UpdateLeiste.vue`.
+
+### Achtung beim Umstieg
+- Diese Version kommt selbst noch auf dem alten Weg aufs Handy: einmal die
+  App ganz schliessen, oeffnen, kurz warten, wieder ganz schliessen und
+  oeffnen. Danach steht unter Einstellungen -> Info "2.20.0", und ab dann
+  reicht die Leiste. Keine Datenbank-Aenderung, Trainingsdaten bleiben
+  unberuehrt.
+
 ## [2.19.0] — 2026-11-27
 
 ### Features

@@ -32,6 +32,8 @@ src/
   services/syncService.js  Login, Firestore-Listener, Reconcile, Tombstones, Retry-Queue
   stores/running.js      Laufplaene, Laeufe, Import/Merge, Status-Export
   composables/useHistory.js  Spreadsheet-Daten, letzte Werte, Steigerungslogik
+  composables/useAppUpdate.js  Update-Weg: Service Worker, Suchen, Einspielen
+  components/layout/UpdateLeiste.vue  Leiste "Version x ist bereit" ueber allem
   components/shared/     Modal (Android-Back schliesst; folgt der Tastatur;
                          Slot "titel" fuer Titel mit Inhalt),
                          UserSelectModal (Besetzung im laufenden Workout),
@@ -56,7 +58,8 @@ src/
                          planReihenfolge, radWerte (Vorwert ausserhalb des
                          Rasters nie still ersetzen), gewichtProSeite,
                          verlauf, auswertung, steigerung, deload, trainingGeraet,
-                         hantelBild, runPlanMerge, runMatch, laufEintrag, zyklusTag;
+                         hantelBild, appUpdate, runPlanMerge, runMatch,
+                         laufEintrag, zyklusTag;
                          dazu runPlanSchema (Format),
                          intervalsApi (Browser + Node), exportData (CSV mit
                          BOM, JSON-Backup, Import merge-only), formatters
@@ -410,11 +413,28 @@ npm run preview   # Build lokal testen (Port 4173)
 
 ## Deploy und Umgebung
 - **Base-Path** `/fitness-tracker/` in Vite, Router und PWA-Manifest.
-- **Nach einem Deploy zeigt die PWA erst nach einem Neustart die neue Version.**
-  Live pruefen ohne Browser: das ausgelieferte `assets/SettingsView-*.js` (Name im
-  Hauptskript aus `index.html`) enthaelt die Versionsnummer. Im Browser: Service
-  Worker abmelden, Caches leeren, von der Wurzel starten (Deeplinks ohne Service
-  Worker enden bei GitHub Pages im 404).
+- **Update-Weg (Gabriel 28.11.2026, v2.20.0): eingespielt wird NUR per Tipp.**
+  `registerType: 'prompt'` ohne `skipWaiting`; die neue Version wird still
+  geladen und WARTET, bis jemand "Aktualisieren" tippt (Leiste oben,
+  `UpdateLeiste.vue`, oder Einstellungen -> Info) — oder bis die App einmal
+  ganz geschlossen war. Nie wieder `autoUpdate`/`skipWaiting: true`: die
+  neue Version raeumte sonst die Teile der laufenden alten weg (lazy Views
+  luden ins 404). Gesucht wird beim Start, beim Zurueckholen (hoechstens 1x
+  pro Minute), stuendlich und von Hand. Regeln und Texte NUR in
+  `utils/appUpdate.js` (Vertrag `scripts/appupdate-test.mjs`, prueft auch
+  diese Build-Einstellungen), Ablauf NUR in `composables/useAppUpdate.js`
+  (registriert den Service Worker, `starteAppUpdate` in App.vue). Gabriel
+  hat automatisches Einspielen bewusst abgelehnt (Zeitfenster nach Uhrzeit
+  geht bei einer geschlossenen Web-App ohnehin nicht).
+- **Live pruefen ohne Browser:** `https://<pages>/fitness-tracker/version.json`
+  nennt die ausgelieferte Version (nicht im Precache, Nummer aus
+  package.json). GitHub Pages liefert bis zu 10 min den alten Stand. Im
+  Browser: Service Worker abmelden, Caches leeren, von der Wurzel starten
+  (Deeplinks ohne Service Worker enden bei GitHub Pages im 404).
+- **Update-Ablauf testen:** `privat\browsertests\v220-test.mjs` baut zwei
+  Versionen und spielt GitHub Pages auf 127.0.0.1 nach (auf `*.localhost`
+  registriert Chrome keinen Service Worker; dort zeigt Info dann einen
+  Suchfehler — kein App-Fehler).
 - **Die Browser-Pane registriert auf `http://*.localhost` keine Service Worker**
   ("unknown error when fetching the script") — kein App-Fehler; Offline nur am Handy.
 - **Browser-Tests mit Testdaten nur auf einer frischen `*.localhost`-Subdomain**

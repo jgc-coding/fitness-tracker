@@ -257,10 +257,36 @@
           <span>Version</span>
           <span>{{ appVersion }}</span>
         </div>
+        <!-- Update-Weg (v2.20.0): Regeln und Texte in utils/appUpdate.js -->
+        <div v-if="update.online.value" class="about-row">
+          <span>Online</span>
+          <span>{{ update.online.value }}</span>
+        </div>
+        <div v-if="update.letzteSuche.value" class="about-row">
+          <span>Zuletzt gesucht</span>
+          <span>{{ suchZeit }}</span>
+        </div>
         <div class="about-row">
           <span>Daten</span>
           <span>Lokal (IndexedDB)</span>
         </div>
+        <p
+          v-if="updateAnzeige.text"
+          class="update-status"
+          :class="{ 'ist-bereit': updateAnzeige.zustand === 'bereit', 'ist-fehler': !!updateAnzeige.diagnose }"
+          role="status"
+        >
+          {{ updateAnzeige.text }}
+        </p>
+        <p v-if="updateAnzeige.diagnose" class="update-diagnose">{{ updateAnzeige.diagnose }}</p>
+        <button
+          class="btn btn-block update-btn"
+          :class="updateAnzeige.knopf.primaer ? 'btn-primary' : 'btn-secondary'"
+          :disabled="!updateAnzeige.knopf.aktion"
+          @click="updateKnopf"
+        >
+          {{ updateAnzeige.knopf.text }}
+        </button>
         <!-- Bildnachweis: seit v2.6.0 sind alle Bilder KI-generiert. Kommt je
              wieder eine Workout-Guide-Zeichnung (CC BY-SA 4.0) ins Manifest,
              gehoert deren Nachweis mit Urheber, Lizenz-Link und
@@ -303,6 +329,8 @@ import { findeImageKey, eintragFuerKey } from '../utils/uebungsBilder.js'
 import { SATZZAHL_MAX } from '../utils/saetze.js'
 import bildKatalog from '../data/uebungskatalog.json'
 import { STANDARD_UEBUNGEN } from '../data/standardUebungen.js'
+import { useAppUpdate } from '../composables/useAppUpdate.js'
+import { suchZeitText } from '../utils/appUpdate.js'
 
 const authStore = useAuthStore()
 // Knoepfe An/Aus (An zuerst) fuer Steigern-Erinnerung und Hantel-Bildchen
@@ -318,6 +346,16 @@ const backupMessage = ref('')
 const backupError = ref(false)
 // __APP_VERSION__ is injected at build time from package.json (see vite.config.js)
 const appVersion = __APP_VERSION__
+
+// Update-Weg (v2.20.0): derselbe Zustand wie die Leiste oben
+const update = useAppUpdate()
+const updateAnzeige = update.anzeige
+const suchZeit = computed(() => suchZeitText(update.letzteSuche.value, Date.now()))
+function updateKnopf() {
+  const aktion = updateAnzeige.value.knopf.aktion
+  if (aktion === 'einspielen') update.einspielen()
+  else if (aktion === 'suchen') update.suche({ vonHand: true })
+}
 
 const loginEmail = ref('')
 const loginPassword = ref('')
@@ -802,5 +840,30 @@ onMounted(() => {
 
 .bildnachweis a {
   color: var(--color-accent);
+}
+
+/* Update-Weg (v2.20.0) */
+.update-status {
+  padding-top: var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+}
+
+.update-status.ist-bereit {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.update-status.ist-fehler {
+  color: var(--color-danger);
+}
+
+.update-diagnose {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.update-btn {
+  margin-top: var(--space-sm);
 }
 </style>

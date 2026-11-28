@@ -1,5 +1,6 @@
 <template>
   <div class="app-shell">
+    <UpdateLeiste />
     <main class="app-main">
       <router-view v-slot="{ Component }">
         <transition name="page" mode="out-in">
@@ -14,6 +15,8 @@
 <script setup>
 import { onMounted } from 'vue'
 import BottomNav from './components/layout/BottomNav.vue'
+import UpdateLeiste from './components/layout/UpdateLeiste.vue'
+import { starteAppUpdate } from './composables/useAppUpdate.js'
 import { initSync } from './services/syncService.js'
 import { db } from './db/dexie.js'
 import { getToday } from './utils/dateHelpers.js'
@@ -24,6 +27,10 @@ import { dismissWorkoutNotification } from './utils/notifications.js'
 const authStore = useAuthStore()
 
 onMounted(async () => {
+  // Update-Weg (v2.20.0): registriert den Service Worker und sucht nach
+  // einer neuen Version — vor allem anderen, damit ein DB-Fehler unten das
+  // Update nie verhindert
+  starteAppUpdate()
   initSync()
 
   // Wer trainiert: jeder App-Start beginnt mit dem Standard-Nutzer (seit v2.7
