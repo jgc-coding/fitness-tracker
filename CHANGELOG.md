@@ -3,6 +3,27 @@
 Alle nennenswerten Aenderungen am Keto Hybrid Fitness Tracker.
 Format: Datum + Stichpunkte je Version (SemVer).
 
+## [2.21.0] — 2026-12-01
+
+### Features
+- **Neue Uebung "Bulgarian Split Squats DB"** (Wunsch Gabriel): Beine,
+  Kurzhanteln, hinterer Fuss auf der Bank. Steht in der Standardliste und
+  im Bild-Manifest mit eigener Zeichnung (Start und Ende), Hauptmuskel
+  Quadrizeps, dazu Gesaess, Beinbeuger, Adduktoren und Waden. Das Rad
+  springt in 1-kg-Schritten.
+- Ins Handy kommt sie ueber Einstellungen -> "Standard-Uebungen laden",
+  ihr Bild danach ueber "Bilder automatisch zuordnen".
+- Bekannt: Im Ende-Bild steht der vordere Fuss etwas weiter von der Bank
+  weg als im Start-Bild (drei ChatGPT-Versuche); in der Ueberblendung
+  erscheint er leicht doppelt. Ein besseres Bild ist I10.
+
+### Intern
+- Bild-Vertrag `scripts/uebungsbilder-matching-test.mjs` auf 38 Namen
+  erweitert, mit Schreibweisen wie "Bulgarian Split Squat" oder
+  "Bulgarische Split Squats"; "lunges" behaelt sein eigenes Bild.
+- Zeichnung aus `scripts/uebungsbilder-quellen/neu-17.webp` (ChatGPT, im
+  Stil der anderen); Vorbild-Bogen `vorbild-ausfallschritt-kurzhanteln.png`.
+
 ## [2.20.1] — 2026-12-01
 
 ### Geaendert

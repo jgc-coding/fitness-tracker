@@ -1,11 +1,11 @@
 // Vertragstest fuers Namens-Matching und das Bild-Manifest der Uebungszeichnungen
 // (src/utils/uebungsBilder.js, src/data/uebungskatalog.json).
 //
-// Der Test ist der Vertrag: alle 37 Namen der Standardliste
+// Der Test ist der Vertrag: alle 38 Namen der Standardliste
 // (src/data/standardUebungen.js: 31 aus der Plan-Tabelle in
 // docs/plan-fittrack-v2.md, "Chin Up" seit 22.09.2026, dazu seit 24.09.2026
 // die vier in der App nachgetragenen Butterfly, Butterfly reverse, DB Shrugs
-// und Dips, seit v2.13.0 "Bizeps Machine") muessen ihren Key treffen, Fantasienamen duerfen nichts treffen,
+// und Dips, seit v2.13.0 "Bizeps Machine", seit v2.21.0 "Bulgarian Split Squats DB") muessen ihren Key treffen, Fantasienamen duerfen nichts treffen,
 // und jede im Manifest genannte Datei muss unter public/ liegen. Die Keys stammen aus der
 // Workout-Guide-Sammlung (Zeichnungen, CC BY-SA 4.0); seit v2.1.0 zeigen die
 // meisten davon KI-generierte Bilder (quelle "ki", zugeschnitten von
@@ -49,7 +49,7 @@ function pruefe(beschreibung, bedingung) {
   }
 }
 
-// Die 37 Namen der Standardliste -> erwarteter Key. Namen stehen hier EXAKT
+// Die 38 Namen der Standardliste -> erwarteter Key. Namen stehen hier EXAKT
 // wie in src/data/standardUebungen.js (und damit in der App), inklusive
 // Anfuehrungszeichen, Doppelpunkten und Gross-/Kleinschreibung; ein Test
 // unten wacht darueber, dass beide Listen dieselben Namen tragen.
@@ -96,11 +96,13 @@ const ERWARTET = [
   ['DB Shrugs', 'dumbbell-shrug'],
   ['Dips', 'dips'],
   // Seit v2.13.0 (Gabriel 08.10.2026, Scheiben-Maschine aus dem Studio)
-  ['Bizeps Machine', 'biceps-curl-machine']
+  ['Bizeps Machine', 'biceps-curl-machine'],
+  // Seit v2.21.0 (Gabriel 01.12.2026, Beinuebung mit Kurzhanteln)
+  ['Bulgarian Split Squats DB', 'bulgarian-split-squat']
 ]
 
-console.log('[matching-test] 37 Namen der Standardliste muessen ihren Key treffen:')
-pruefe(`Vertrag umfasst 37 Namen (ist: ${ERWARTET.length})`, ERWARTET.length === 37)
+console.log('[matching-test] 38 Namen der Standardliste muessen ihren Key treffen:')
+pruefe(`Vertrag umfasst 38 Namen (ist: ${ERWARTET.length})`, ERWARTET.length === 38)
 for (const [name, key] of ERWARTET) {
   const treffer = findeImageKey(katalog, name)
   pruefe(`"${name}" -> ${key}`, treffer === key)
@@ -141,7 +143,17 @@ for (const [name, key] of [
   ['Machine: Bicep Curl', 'biceps-curl-machine'],
   ['Preacher Curl Machine', 'biceps-curl-machine'],
   // der Kabel-Curl behaelt sein eigenes Bild
-  ['Cable Bicep Curl', 'cable-curl']
+  ['Cable Bicep Curl', 'cable-curl'],
+  // seit v2.21.0: so koennte der Bulgarian Split Squat von Hand heissen
+  ['Bulgarian Split Squats', 'bulgarian-split-squat'],
+  ['Bulgarian Split Squat', 'bulgarian-split-squat'],
+  ['Bulgarian Split Squat DB', 'bulgarian-split-squat'],
+  ['DB Bulgarian Split Squats', 'bulgarian-split-squat'],
+  ['Bulgarian Split Squats (DB)', 'bulgarian-split-squat'],
+  ['Bulgarische Split Squats', 'bulgarian-split-squat'],
+  ['Split Squats DB', 'bulgarian-split-squat'],
+  // der Ausfallschritt mit Langhantel behaelt sein eigenes Bild
+  ['lunges', 'reverse-lunge']
 ]) {
   pruefe(`"${name}" -> ${key}`, findeImageKey(katalog, name) === key)
 }
@@ -190,7 +202,7 @@ pruefe('vorschauUrl ohne Eintrag -> null', vorschauUrl(null, '/') === null)
 
 console.log('[matching-test] Manifest-Vertrag (Schluessel, Pfade, Dateien, Muskeln):')
 const keys = katalog.map(e => e.key)
-pruefe(`37 Eintraege (ist: ${katalog.length})`, katalog.length === 37)
+pruefe(`38 Eintraege (ist: ${katalog.length})`, katalog.length === 38)
 pruefe('Keys sind eindeutig', new Set(keys).size === keys.length)
 // Die Quelle bestimmt Dateiformat und zustaendiges Skript: workout-guide ->
 // SVG von uebungsbilder-holen.mjs, ki -> WebP von uebungsbilder-schneiden.mjs
@@ -198,8 +210,8 @@ const ENDUNG = { 'workout-guide': 'svg', ki: 'webp' }
 const quelleFalsch = katalog.filter(e => !ENDUNG[e.quelle]).map(e => e.key)
 pruefe(`jede Quelle ist workout-guide oder ki${quelleFalsch.length ? ' (falsch: ' + quelleFalsch.join(', ') + ')' : ''}`,
   quelleFalsch.length === 0)
-pruefe('37 KI-Bilder, keine Zeichnung mehr (seit v2.6.0 auch Leg Curl liegend, Core, Butterfly reverse)',
-  katalog.filter(e => e.quelle === 'ki').length === 37 && katalog.filter(e => e.quelle === 'workout-guide').length === 0)
+pruefe('38 KI-Bilder, keine Zeichnung mehr (seit v2.6.0 auch Leg Curl liegend, Core, Butterfly reverse)',
+  katalog.filter(e => e.quelle === 'ki').length === 38 && katalog.filter(e => e.quelle === 'workout-guide').length === 0)
 // Die Reihenbilder zeigen je Uebung START (Phase 1) und ENDE (Phase 3); nur
 // die Plank ist eine Halteuebung mit einem einzigen Bild
 const phasenFalsch = katalog.filter(e => {

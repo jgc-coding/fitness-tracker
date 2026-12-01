@@ -51,7 +51,8 @@ export const QUELLEN = {
   'neu-13.webp': { breite: 1024, hoehe: 1536, hintergrund: 'weiss', schilder: 0 },
   'neu-14.webp': { breite: 1024, hoehe: 1536, hintergrund: 'weiss', schilder: 0 },
   'neu-15.webp': { breite: 1536, hoehe: 1024, hintergrund: 'weiss', schilder: 0 },
-  'neu-16.webp': { breite: 1536, hoehe: 1024, hintergrund: 'weiss', schilder: 0 }
+  'neu-16.webp': { breite: 1536, hoehe: 1024, hintergrund: 'weiss', schilder: 0 },
+  'neu-17.webp': { breite: 1536, hoehe: 1024, hintergrund: 'weiss', schilder: 0 }
 }
 
 export const UEBUNGEN = {
@@ -128,5 +129,12 @@ export const UEBUNGEN = {
   // in beiden Haelften gleich (vorher wanderte die Scheibe zwischen Rahmen
   // und Arm). Vorschau in der Endhaltung: der gebeugte Arm zeigt klein
   // eindeutiger, dass es um den Bizeps geht.
-  'biceps-curl-machine': { quelle: 'neu-16.webp', phasen: { 1: [10, 196, 692, 893], 3: [782, 196, 1424, 893] }, vorschau: 3 }
+  'biceps-curl-machine': { quelle: 'neu-16.webp', phasen: { 1: [10, 196, 692, 893], 3: [782, 196, 1424, 893] }, vorschau: 3 },
+  // neu-17.webp: nur bulgarian-split-squat (v2.21.0, Gabriel 01.12.2026),
+  // Querformat, Seitenansicht, dritter von drei Auftraegen. In allen dreien
+  // stand der vordere Fuss im ENDE weiter von der Bank weg als im START
+  // (hier rund 60 px); Gabriel hat das Bild so freigegeben. Die Bank deckt
+  // sich, darum ohne feste Ausrichtung (Suche nach bester Deckung).
+  // Vorschau in der Endhaltung: der tiefe Schritt zeigt klein, welche Uebung.
+  'bulgarian-split-squat': { quelle: 'neu-17.webp', phasen: { 1: [23, 78, 661, 976], 3: [787, 234, 1491, 978] }, vorschau: 3 }
 }

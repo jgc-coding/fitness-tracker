@@ -192,6 +192,40 @@
     ]
   },
   {
+    "key": "bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
+    "quelle": "ki",
+    "bilder": [
+      "uebungsbilder/bulgarian-split-squat/frame-1.webp",
+      "uebungsbilder/bulgarian-split-squat/frame-3.webp"
+    ],
+    "vorschau": "uebungsbilder/bulgarian-split-squat/vorschau.webp",
+    "primaer": [
+      "quadriceps"
+    ],
+    "sekundaer": [
+      "glutes",
+      "hamstrings",
+      "adductors",
+      "calves"
+    ],
+    "aliasse": [
+      "bulgarian split squats db",
+      "bulgarian split squat db",
+      "bulgarian split squats",
+      "bulgarian split squat",
+      "db bulgarian split squats",
+      "db bulgarian split squat",
+      "bulgarian split squats (db)",
+      "bulgarian split squat (db)",
+      "dumbbell bulgarian split squat",
+      "bulgarische split squats",
+      "bulgarischer split squat",
+      "split squats db",
+      "split squat db"
+    ]
+  },
+  {
     "key": "dumbbell-bench-press",
     "name": "Dumbbell Bench Press",
     "quelle": "ki",

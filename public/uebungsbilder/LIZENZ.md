@@ -13,10 +13,11 @@ Figuren der frueheren KI-Bilder aus Version 2.1.0 bis 2.2.0). Am 02.10.2026
 im selben Verfahren nachgebessert: Brustpresse an der Maschine,
 Ausfallschritt und sitzender Beinbeuger. Am 09.10.2026 im selben Verfahren
 neu dazu: die Bizeps-Maschine (Version 2.13.0, gezeichnet nach Fotos des
-Geraets).
+Geraets). Am 01.12.2026 im selben Verfahren neu dazu: Bulgarian Split Squat
+mit Kurzhanteln (Version 2.21.0).
 
 Zugeschnitten mit `scripts/uebungsbilder-schneiden.mjs` aus den Reihenbildern
-`neu-01.webp` bis `neu-16.webp` in `scripts/uebungsbilder-quellen/`: je
+`neu-01.webp` bis `neu-17.webp` in `scripts/uebungsbilder-quellen/`: je
 Uebung zwei Bewegungsphasen (die Plank eine) und ein Vorschaubild. Ablauf und
 Prompt-Vorlage: `docs/uebungsbilder-chatgpt.md`.
 

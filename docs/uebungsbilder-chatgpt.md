@@ -36,8 +36,19 @@ fuer neue Uebungen oder einzelne Nachbesserungen, damit der Stil gleich bleibt.
   that the machine is IDENTICAL to END", dazu die Teile von END in Worten
   (welcher Arm die Scheibe traegt, wo er sitzt). Danach in der
   Ueberblendung pruefen: nur bewegte Teile duerfen doppelt erscheinen.
-- **Bilder im Gratis-Konto** (Stand 09.10.2026): drei Bilder am Stueck gingen
-  durch; danach warb ChatGPT fuer "Plus", ein Limit kam noch nicht.
+- **Bilder im Gratis-Konto** (Stand 01.12.2026): drei Bilder, danach "Du hast
+  vorerst alle deine kostenlosen Bilder aufgebraucht" mit der Uhrzeit, ab
+  der es weitergeht (24 Stunden nach dem ersten).
+- **Zwei Reihen derselben Uebung als zwei Versuche bringen nichts:** ChatGPT
+  zeichnete beim Bulgarian Split Squat (01.12.2026) beide Reihen identisch.
+  Eine Uebung allein lieber gleich als Querformat mit einer Reihe.
+- **Standfuss bleibt nicht stehen:** Bei Schrittuebungen mit Bank stellte
+  ChatGPT den vorderen Fuss im ENDE dreimal weiter von der Bank weg (60 bis
+  90 px), auch mit "the front foot does NOT move" und "keep END, redraw
+  START". Abstand Bank-Fuss je Haelfte per Canvas messen, bevor man
+  herunterlaedt. Naechster Versuch: Lage der Fuesse an festen Bildmarken
+  festmachen (z.B. "the front heel is exactly below the man's head in
+  START") oder ENDE allein erzeugen und START daraus ableiten lassen.
 - **Vor dem Herunterladen jede Haelfte in voller Aufloesung ansehen** (das
   Bild per Canvas gross ueber die Seite legen, dann zoomen): In der kleinen
   Ansicht sah das Leg-Curl-Polster richtig aus, Gabriel fand am Handy, dass

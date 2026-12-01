@@ -50,6 +50,12 @@ entschieden neu: Satzzahl je Person einstellbar (v2.4.0, Regel in der CLAUDE.md)
       Erledigt am 2026-11-18: behoben in src/views/TrackingView.vue onSwMessage (loadRecommendations nach loadSets); geprueft mit privat/browsertests/v217-test.mjs, Abschnitt "Quick-Log vom Sperrbildschirm", 50/50 gruen; ohne Reparatur 48/50 (die zwei V18-Pruefungen rot)
 
 ## Ideen
+- **I10** (Feinschliff) Bild "Bulgarian Split Squats DB" ohne rutschenden Vorderfuss — Aufwand: S
+      Nutzen: Im ENDE steht der vordere Fuss rund 60 px weiter von der Bank
+      weg als im START, in der Ueberblendung erscheint er doppelt (Gabriel
+      hat das Bild am 01.12.2026 trotzdem freigegeben). Abgrenzung: neuer
+      ChatGPT-Auftrag im Chat aus `docs/entwuerfe/bulgarian-split-squat-prompt.md`,
+      dann neu-18 statt neu-17 in der Schnitt-Tabelle; Code bleibt.
 - **I8** (Erweiterung) Alle Saetze eines Tages in der History zeigen — Aufwand: S-M
       Nutzen: Seit v2.4.0 erfasst user1 jeden Satz einzeln; History und CSV
       zeigen je Tag aber nur den schwersten. Abgrenzung: Tipp auf eine Zelle

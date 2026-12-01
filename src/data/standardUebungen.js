@@ -26,6 +26,9 @@ export const STANDARD_UEBUNGEN = [
   { name: 'seated leg extension', muscleGroup: 'legs', equipment: 'machine_weight' },
   { name: 'calve raises', muscleGroup: 'legs', equipment: 'machine_weight' },
   { name: 'lunges', muscleGroup: 'legs', equipment: 'barbell' },
+  // Seit v2.21.0 (Gabriel 01.12.2026): hinterer Fuss auf der Bank, je Hand
+  // eine Kurzhantel
+  { name: 'Bulgarian Split Squats DB', muscleGroup: 'legs', equipment: 'dumbbell' },
 
   // Chest
   { name: 'DB Bench press', muscleGroup: 'chest', equipment: 'dumbbell' },
