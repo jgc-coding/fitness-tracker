@@ -450,6 +450,9 @@ npm run preview   # Build lokal testen (Port 4173)
 - **Preview-Port 4173 ist oft von einer anderen Sitzung belegt:** nie beenden,
   eigenen Port mit `--strictPort` nehmen; Version in Settings gegenpruefen.
 - **Reine Doku-Commits mit `[skip ci]` pushen** — sonst baut jeder Push neu.
+  GitHub liest dafuer nur den OBERSTEN Commit eines Pushes: liegt ein
+  `[skip ci]`-Commit ueber einem Release-Commit, wird nicht deployt. Den
+  Release-Commit darum zuerst allein pushen.
 - **`privat\` gehoert in den Hauptbaum:** `git worktree remove` loescht ignorierte
   Dateien ohne Rueckfrage. Vorher `git status --porcelain --ignored` pruefen.
 

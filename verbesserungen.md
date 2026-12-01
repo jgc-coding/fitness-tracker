@@ -50,6 +50,12 @@ entschieden neu: Satzzahl je Person einstellbar (v2.4.0, Regel in der CLAUDE.md)
       Erledigt am 2026-11-18: behoben in src/views/TrackingView.vue onSwMessage (loadRecommendations nach loadSets); geprueft mit privat/browsertests/v217-test.mjs, Abschnitt "Quick-Log vom Sperrbildschirm", 50/50 gruen; ohne Reparatur 48/50 (die zwei V18-Pruefungen rot)
 
 ## Ideen
+- **I11** (Erweiterung) Deload-Art je Person (weniger Saetze oder weniger Gewicht) — Aufwand: S-M
+      Nutzen: Seit v2.20.1 zaehlen Deload-Saetze fuer alle wie normale
+      Saetze (Gabriel deloadet ueber das Volumen). Hebt eine Person im
+      Deload weniger Gewicht, schlaegt die App danach die leichten Werte
+      vor. Abgrenzung: nur bauen, wenn user1 oder user3 so deloaden;
+      Einstellung in db.meta je Person, Regel in utils/deload.js.
 - **I10** (Feinschliff) Bild "Bulgarian Split Squats DB" ohne rutschenden Vorderfuss — Aufwand: S
       Nutzen: Im ENDE steht der vordere Fuss rund 60 px weiter von der Bank
       weg als im START, in der Ueberblendung erscheint er doppelt (Gabriel
