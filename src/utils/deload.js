@@ -12,9 +12,10 @@
  * Entfernen schreibt false statt zu loeschen (sonst braeuchte es Tombstones).
  *
  * Wirkung ausserhalb dieser Datei: In der Deload-Woche gibt es keinen
- * Steigern-Ring, und ihre Saetze zaehlen nicht fuer die Steigern-Regel
- * (utils/steigerung.js, Parameter deloadWochen). Nach der Deload-Woche kommt
- * der Vorschlag auf der Karte aus der Woche davor (letzteEinheit).
+ * Steigern-Ring, und sie zaehlt nie als Woche ohne Steigerung
+ * (utils/steigerung.js, Parameter deloadWochen). Ihre Saetze zaehlen wie alle
+ * anderen (Gabriel 01.12.2026, v2.20.1): im Deload sinkt das Volumen, nicht
+ * die Intensitaet — Vorschlag, Steigern-Merker und Auswertung nehmen sie mit.
  *
  * Reine Funktionen ohne Vue und Dexie, Vertrag: scripts/deload-test.mjs.
  */
@@ -184,23 +185,17 @@ export function zielWert(userIds, hat) {
 
 /**
  * Saetze der letzten Einheit (juengster Tag) aus den Saetzen EINER Person in
- * EINER Uebung, nach Satznummer sortiert. Nach einer Deload-Woche zaehlen
- * deren Saetze nicht: liegt `heute` NICHT in einer Deload-Woche, werden Saetze
- * aus Deload-Wochen uebersprungen — gibt es nur solche, gelten sie doch. In
- * der Deload-Woche selbst zaehlt alles (zweites Training zeigt das erste).
+ * EINER Uebung, nach Satznummer sortiert. Saetze aus Deload-Wochen zaehlen
+ * wie alle anderen (v2.20.1; bis v2.20.0 sprang die Regel nach dem Deload in
+ * die Woche davor und zeigte so aeltere, leichtere Werte).
  * `ohneWorkoutLogId` nimmt das laufende Training aus.
  * Einzige Regel fuer Vorschlag (useHistory.getLastSets) und Steigern-Merker
  * (stores/workout.js toggleIncreaseNextTime) — beide muessen dieselbe Einheit
  * meinen, sonst schreibt der Tipp den Merker woanders hin, als er gelesen wird.
  */
-export function letzteEinheit(sets, { ohneWorkoutLogId = null, deloadWochen = [], heute = getToday() } = {}) {
+export function letzteEinheit(sets, { ohneWorkoutLogId = null } = {}) {
   let liste = (sets || []).filter(s => s && s.date && (!ohneWorkoutLogId || s.workoutLogId !== ohneWorkoutLogId))
   if (liste.length === 0) return []
-  const deload = new Set(deloadWochen || [])
-  if (deload.size && !deload.has(mondayOf(heute))) {
-    const ohne = liste.filter(s => !deload.has(mondayOf(s.date)))
-    if (ohne.length) liste = ohne
-  }
   liste = [...liste].sort((a, b) => b.date.localeCompare(a.date) || (a.setNumber || 0) - (b.setNumber || 0))
   const tag = liste[0].date
   return liste.filter(s => s.date === tag)

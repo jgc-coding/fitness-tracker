@@ -459,28 +459,39 @@ equal('S7 gar nichts', erinnere([]), { faellig: false, grund: null, wochen: 0 })
   equal('S27 heute vor den Daten', stillstandWochen(e(urlaub), W(-3)), 0)
 }
 
-// S28: Deload-Wochen (v2.18.0) — keine Erinnerung in der Deload-Woche, ihre
-// Saetze zaehlen weder als Neuanfang noch als Trainingswoche, und die Woche
-// danach ist keine Scheinsteigerung.
+// S28: Deload-Wochen — keine Erinnerung in der Deload-Woche, und sie zaehlt
+// nie als Woche ohne Steigerung (v2.18.0). Ihre Saetze zaehlen wie alle
+// anderen (Gabriel 01.12.2026, v2.20.1: im Deload sinkt das Volumen, nicht
+// die Intensitaet) — eine Steigerung dort ist eine Steigerung, 12 Wdh dort
+// loesen "oben" aus.
 {
   const vorher = [satz(W(0), KH, 60, 10), satz(W(1), KH, 60, 10), satz(W(2), KH, 60, 10)]
-  const deloadSatz = satz(W(3, 1), KH, 40, 10)
-  const logs = [...vorher, deloadSatz, satz(W(4, 1), KH, 60, 10)]
+  const logs = [...vorher, satz(W(3, 1), KH, 60, 10), satz(W(4, 1), KH, 60, 10)]
   const mitDeload = { deloadWochen: [W(3)] }
-  // Ohne Deload-Wissen: 40 ist Neuanfang, 60 danach eine Scheinsteigerung
-  equal('S28 ohne Deload: Woche danach wirkt wie Steigerung', erinnere(logs, { heute: W(5) }).wochen, 0)
-  // Mit Deload: Start W0, Trainingswochen W1, W2, W4 (W3 zaehlt nicht) -> 3
-  equal('S28 mit Deload: Deload-Woche zaehlt nicht, danach weiter faellig', erinnere(logs, { ...mitDeload, heute: W(5) }), { faellig: true, grund: 'stillstand', wochen: 3 })
+  // Start W0, Trainingswochen W1, W2, W4 (W3 ist Deload) -> 3
+  equal('S28 Deload-Woche zaehlt nicht als Stillstand, danach faellig', erinnere(logs, { ...mitDeload, heute: W(5) }), { faellig: true, grund: 'stillstand', wochen: 3 })
+  equal('S28 ohne Deload-Eintrag: vier Wochen', erinnere(logs, { heute: W(5) }).wochen, 4)
   equal('S28 Deload-Woche verlaengert die Ruhe', erinnere(logs, { ...mitDeload, heute: W(4, 3) }).faellig, false)
+  equal('S28 ohne Deload-Eintrag waere sie dort faellig', erinnere(logs, { heute: W(4, 3) }).faellig, true)
+  // Steigerung IN der Deload-Woche zaehlt (bis v2.20.0 uebersehen)
+  const steigerungImDeload = [...vorher, satz(W(3, 1), KH, 62.5, 10), satz(W(4, 1), KH, 62.5, 10)]
+  equal('S28 Steigerung in der Deload-Woche setzt zurueck', erinnere(steigerungImDeload, { ...mitDeload, heute: W(5) }), { faellig: false, grund: null, wochen: 1 })
+  // "oben" in der Deload-Woche: nach dem Deload Ring
+  const obenImDeload = [satz(W(0), KH, 20, 10), satz(W(1, 1), KH, 20, 12)]
+  equal('S28 12 Wdh in der Deload-Woche, danach Ring', erinnere(obenImDeload, { deloadWochen: [W(1)], heute: W(2) }).grund, 'oben')
   // In der Deload-Woche selbst nie eine Erinnerung, auch nicht "oben"
   const oben = [satz(W(0), KH, 20, 12)]
   equal('S28 oben, aber Deload-Woche laeuft: kein Ring', erinnere(oben, { deloadWochen: [W(0)], heute: W(0, 3) }).faellig, false)
   equal('S28 vier Wochen gleich, Deload-Woche laeuft: kein Ring',
     erinnere([...vorher, satz(W(3), KH, 60, 10)], { deloadWochen: [W(4)], heute: W(4, 2) }).faellig, false)
-  // "oben" nach dem Deload: die letzte Einheit vor dem Deload zaehlt
-  const obenVorDeload = [satz(W(0), KH, 20, 12), satz(W(1, 1), KH, 15, 10)]
-  equal('S28 oben vor dem Deload, danach wieder Ring', erinnere(obenVorDeload, { deloadWochen: [W(1)], heute: W(2) }).grund, 'oben')
-  equal('S28 Deload-Woche einer anderen Person zaehlt nicht', erinnere(logs, { deloadWochen: [], heute: W(5) }).wochen, 0)
+  // Bewusste Folge: wer im Deload doch leichter hebt, startet dort neu
+  // (weniger Gewicht = Neuanfang), die Woche danach ist dann eine Steigerung
+  const leichter = [...vorher, satz(W(3, 1), KH, 40, 10), satz(W(4, 1), KH, 60, 10)]
+  equal('S28 leichteres Deload-Gewicht ist ein Neuanfang', erinnere(leichter, { ...mitDeload, heute: W(5) }).wochen, 0)
+  // stillstandWochen direkt: dritter Wert nimmt Wochen aus, Fehlen = keine
+  const e = einheitenDerGruppe(logs, RING, U)
+  equal('S28 stillstandWochen ohne Deload', stillstandWochen(e, W(5)), 4)
+  equal('S28 stillstandWochen mit Deload', stillstandWochen(e, W(5), [W(3)]), 3)
 }
 
 if (failures.length) {

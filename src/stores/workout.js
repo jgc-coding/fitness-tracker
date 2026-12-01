@@ -9,7 +9,6 @@ import { rueckgaengigSchritt, ausgelasseneAusLog, mitAusgelassenen } from '../ut
 import { brauchtZyklusStempel, zyklusStempel } from '../utils/zyklusTag.js'
 import { errechneZyklustagFuer } from '../composables/useZyklusTag.js'
 import { letzteEinheit } from '../utils/deload.js'
-import { deloadWochenVon } from '../composables/useHistory.js'
 
 export const useWorkoutStore = defineStore('workout', () => {
   const authStore = useAuthStore()
@@ -322,13 +321,13 @@ export const useWorkoutStore = defineStore('workout', () => {
 
     if (sets.length === 0) {
       // Noch kein Satz heute: der Merker gehoert an die letzte Einheit —
-      // dieselbe Regel wie der Vorschlag (letzteEinheit, nach einer
-      // Deload-Woche die Woche davor), sonst liest die Karte ihn woanders
+      // dieselbe Regel wie der Vorschlag (letzteEinheit, Deload-Saetze
+      // zaehlen mit), sonst liest die Karte ihn woanders
       const prevSets = await db.setLogs
         .where('[exerciseId+userId]')
         .equals([exerciseId, userId])
         .toArray()
-      const lastDateSets = letzteEinheit(prevSets, { deloadWochen: await deloadWochenVon(userId) })
+      const lastDateSets = letzteEinheit(prevSets)
       if (lastDateSets.length === 0) return false
       const newValue = !lastDateSets[0].increaseNextTime
       const updatedAt = new Date().toISOString()

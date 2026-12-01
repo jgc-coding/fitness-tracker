@@ -353,7 +353,7 @@ const karten = computed(() => ids.value.map(id => ({
 })))
 
 // --- Rangliste -----------------------------------------------------------------
-const zeilen = computed(() => karten.value.map(k => ({ ...k, v: veraenderung(k.punkte, einst.modus, deloadWochen.value) })))
+const zeilen = computed(() => karten.value.map(k => ({ ...k, v: veraenderung(k.punkte, einst.modus) })))
 const skala = computed(() => {
   const s = balkenSkala(zeilen.value.map(z => z.v?.prozent))
   return { ...s, nullLinie: balken(0, s).nullLinie }
@@ -367,7 +367,7 @@ const zusammenfassung = computed(() => {
   if (mitWert.length === 0) return 'Erster gegen letzten Trainingstag'
   const teile = [`${hoch} von ${mitWert.length} gesteigert`]
   if (runter > 0) teile.push(`${runter} gesunken`)
-  return teile.join(', ') + ' · erster gegen letzten Tag' + (deloadWochen.value.length ? ', ohne Deload-Wochen' : '')
+  return teile.join(', ') + ' · erster gegen letzten Tag'
 })
 
 function rangDetail(z) {

@@ -172,28 +172,31 @@ equal('D1 istMontag', [istMontag('2026-11-30'), istMontag('2026-11-29'), istMont
   equal('D11 niemand ausgewaehlt -> setzen', zielWert([], () => true), true)
 }
 
-// D12: Letzte Einheit — nach dem Deload zaehlt die Woche davor
+// D12: Letzte Einheit — Deload-Saetze zaehlen wie alle anderen (Gabriel
+// 01.12.2026, v2.20.1: im Deload halbiert er die Saetze, nicht das Gewicht;
+// bis v2.20.0 sprang der Vorschlag nach dem Deload in die Woche davor und
+// zeigte so aeltere, leichtere Werte)
 {
   const s = (date, weight, setNumber = 1, workoutLogId = 'w' + date) => ({ date, weight, reps: 10, setNumber, workoutLogId })
   const vorher = [s(addDaysToDate(KW(48), 2), 60, 1), s(addDaysToDate(KW(48), 2), 60, 2)]
-  const deload = [s(addDaysToDate(KW(49), 1), 40, 2), s(addDaysToDate(KW(49), 1), 40, 1)]
+  // Deload-Woche: halb so viele Saetze, aber mehr Gewicht als davor
+  const deload = [s(addDaysToDate(KW(49), 1), 62.5, 1)]
   const alle = [...deload, ...vorher]
+  // Ein mitgegebenes deloadWochen (alter Aufruf) aendert nichts mehr
   const nachher = { deloadWochen: [KW(49)], heute: addDaysToDate(KW(50), 1) }
-  equal('D12 nach dem Deload: Werte von davor', letzteEinheit(alle, nachher).map(x => x.weight), [60, 60])
-  equal('D12 Satznummern sortiert', letzteEinheit(alle, { deloadWochen: [KW(49)], heute: KW(50) }).map(x => x.setNumber), [1, 2])
-  equal('D12 ohne Deload-Wissen: die leichten', letzteEinheit(alle, { heute: KW(50) }).map(x => x.weight), [40, 40])
-  // In der Deload-Woche selbst zaehlt alles (zweites Training sieht das erste)
-  equal('D12 in der Deload-Woche: letzte Einheit', letzteEinheit(alle, { deloadWochen: [KW(49)], heute: addDaysToDate(KW(49), 4) })[0].weight, 40)
-  // Nur Deload-Saetze vorhanden -> die gelten doch (nie leer)
-  equal('D12 nur Deload-Saetze', letzteEinheit(deload, nachher).length, 2)
+  equal('D12 nach dem Deload: die Deload-Einheit (62,5, nicht 60 von davor)', letzteEinheit(alle, nachher).map(x => x.weight), [62.5])
+  equal('D12 ohne Optionen dasselbe', letzteEinheit(alle).map(x => x.weight), [62.5])
+  equal('D12 in der Deload-Woche: letzte Einheit', letzteEinheit(alle, { heute: addDaysToDate(KW(49), 4) })[0].weight, 62.5)
+  // Satznummern sortiert (gemischt gespeichert)
+  equal('D12 Satznummern sortiert', letzteEinheit([s(addDaysToDate(KW(48), 2), 60, 2), s(addDaysToDate(KW(48), 2), 60, 1)]).map(x => x.setNumber), [1, 2])
   // Laufendes Training ausnehmen
-  const heuteSatz = s(addDaysToDate(KW(50), 1), 61.25, 1, 'laufend')
-  equal('D12 laufendes Training zaehlt nicht', letzteEinheit([...alle, heuteSatz], { ...nachher, ohneWorkoutLogId: 'laufend' })[0].weight, 60)
+  const heuteSatz = s(addDaysToDate(KW(50), 1), 63.75, 1, 'laufend')
+  equal('D12 laufendes Training zaehlt nicht', letzteEinheit([...alle, heuteSatz], { ohneWorkoutLogId: 'laufend' })[0].weight, 62.5)
   equal('D12 nichts', letzteEinheit([], nachher), [])
   equal('D12 undefined', letzteEinheit(undefined), [])
   // Neuer Satz nach dem Deload ist wieder die letzte Einheit
-  const neu = s(addDaysToDate(KW(50), 3), 61.25)
-  equal('D12 nach neuem Training: das neue', letzteEinheit([...alle, neu], { deloadWochen: [KW(49)], heute: addDaysToDate(KW(50), 5) })[0].weight, 61.25)
+  const neu = s(addDaysToDate(KW(50), 3), 63.75)
+  equal('D12 nach neuem Training: das neue', letzteEinheit([...alle, neu])[0].weight, 63.75)
 }
 
 if (failures.length) {

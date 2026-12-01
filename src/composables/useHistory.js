@@ -4,8 +4,8 @@ import { letzteEinheit } from '../utils/deload.js'
 import { useDeloadStore } from '../stores/deload.js'
 
 /**
- * Deload-Wochen einer Person fuer die Regel "letzte Einheit". Sind sie nicht
- * lesbar, gilt die Einheit ohne Deload-Wissen (der Store hat es geloggt).
+ * Deload-Wochen einer Person fuer die Steigern-Erinnerung. Sind sie nicht
+ * lesbar, gilt die Erinnerung ohne Deload-Wissen (der Store hat es geloggt).
  */
 export async function deloadWochenVon(userId) {
   const store = useDeloadStore()
@@ -40,15 +40,15 @@ export function useHistory() {
 
   // Alle Saetze der letzten Einheit (juengstes Datum), nach Satznummer.
   // ohneWorkoutLogId laesst das laufende Workout aus — sonst waere nach dem
-  // ersten Satz von heute "die letzte Einheit" schon heute. Nach einer
-  // Deload-Woche zaehlt die Woche davor (v2.18.0, Regel letzteEinheit in
-  // utils/deload.js — dieselbe, nach der der Steigern-Merker geschrieben wird).
+  // ersten Satz von heute "die letzte Einheit" schon heute. Deload-Saetze
+  // zaehlen mit (v2.20.1, Regel letzteEinheit in utils/deload.js — dieselbe,
+  // nach der der Steigern-Merker geschrieben wird).
   async function getLastSets(exerciseId, userId, ohneWorkoutLogId = null) {
     const sets = await db.setLogs
       .where('[exerciseId+userId]')
       .equals([exerciseId, userId])
       .toArray()
-    return letzteEinheit(sets, { ohneWorkoutLogId, deloadWochen: await deloadWochenVon(userId) })
+    return letzteEinheit(sets, { ohneWorkoutLogId })
   }
 
   async function shouldIncreaseWeight(exerciseId, userId) {

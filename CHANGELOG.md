@@ -3,6 +3,30 @@
 Alle nennenswerten Aenderungen am Keto Hybrid Fitness Tracker.
 Format: Datum + Stichpunkte je Version (SemVer).
 
+## [2.20.1] — 2026-12-01
+
+### Geaendert
+- **Deload-Saetze zaehlen wie alle anderen** (Gabriel: im Deload halbiert er
+  die Saetze, geht aber an dieselbe Grenze). Bis v2.20.0 uebersprang die App
+  sie: Nach einer Deload-Woche schlug die Karte die Werte von davor vor, oft
+  leichtere. Bei user2 betraf das drei Uebungen aus der Woche 23.–29.11.
+  Jetzt kommt der Vorschlag aus dem letzten Training, auch wenn es in einer
+  Deload-Woche lag; der Steigern-Merker sitzt an denselben Saetzen.
+- Steigern-Erinnerung: Eine Steigerung in der Deload-Woche zaehlt als
+  Steigerung, 12 Wdh dort loesen den gestrichelten Ring aus. Die
+  Deload-Woche selbst zaehlt weiter nie als Woche ohne Steigerung, und in
+  ihr gibt es weiter keinen Ring.
+- Auswertung: Deload-Tage zaehlen beim Vergleich erster gegen letzter Tag
+  mit; der Zusatz "ohne Deload-Wochen" entfaellt. Gruene Baender und die
+  Markierung in der Tabelle bleiben.
+
+### Intern
+- `letzteEinheit` (utils/deload.js) ohne Deload-Wissen, `veraenderung`
+  (utils/auswertung.js) ohne dritten Wert, `stillstandWochen`
+  (utils/steigerung.js) nimmt Deload-Wochen ueber einen dritten Wert aus.
+  Vertraege `deload-test`, `steigerung-test`, `auswertung-test` angepasst.
+- Keine Datenbank-Aenderung, Trainingsdaten bleiben unberuehrt.
+
 ## [2.20.0] — 2026-11-28
 
 ### Features

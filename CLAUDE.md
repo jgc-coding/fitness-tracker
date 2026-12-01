@@ -211,15 +211,19 @@ npm run preview   # Build lokal testen (Port 4173)
   Vorschlag; eine eingetragene kuenftige Woche ersetzt ihn (`deloadStatus`).
   Erinnerung = NUR die dezent gefaerbte Zeile in `DeloadLeiste.vue` unter
   den Farbkreisen (eine je ausgewaehlter Person); das Fenster setzt fuer
-  alle oben Gewaehlten gemeinsam (`zielWert`). Wirkung: `erinnerung(...,
-  deloadWochen)` laesst Deload-Saetze weg und schweigt in der Deload-Woche;
-  "letzte Einheit" fuer Vorschlag UND Steigern-Merker kommt aus
-  `letzteEinheit` (nach dem Deload die Woche davor, in der Woche selbst
-  alles) — `getLastSets` und `toggleIncreaseNextTime` muessen dieselbe
-  Einheit meinen. History: Spalte `ist-deload`, Tages-Detail, Baender in
-  `VerlaufMini`, `veraenderung(..., deloadWochen)` ohne Deload-Tage. Der
-  alte Plan-Schalter (`deloadEnabled` & Co. an Plaenen) ist entfallen und
-  wird nicht mehr gelesen.
+  alle oben Gewaehlten gemeinsam (`zielWert`). **Deload heisst hier halbes
+  Volumen, volle Intensitaet** (Gabriel 01.12.2026, v2.20.1): Deload-Saetze
+  zaehlen ueberall wie alle anderen — Vorschlag, Steigern-Merker, "oben im
+  Bereich", Auswertung. Bis v2.20.0 wurden sie uebersprungen; die App
+  schlug nach dem Deload aeltere, leichtere Werte vor. Die Woche zaehlt
+  trotzdem als Deload: `erinnerung(..., deloadWochen)` schweigt in ihr, und
+  `stillstandWochen(..., ohneWochen)` zaehlt sie nie als Woche ohne
+  Steigerung. "Letzte Einheit" fuer Vorschlag UND Steigern-Merker kommt
+  aus `letzteEinheit` (ohne Deload-Wissen) — `getLastSets` und
+  `toggleIncreaseNextTime` muessen dieselbe Einheit meinen. History: Spalte
+  `ist-deload`, Tages-Detail, Baender in `VerlaufMini` (nur Markierung).
+  Der alte Plan-Schalter (`deloadEnabled` & Co. an Plaenen) ist entfallen
+  und wird nicht mehr gelesen.
 - **Hantel-Bildchen vor DB/BB** (Gabriel 27.11.2026, v2.19.0): Jeder
   angezeigte Uebungsname laeuft durch `components/shared/UebungsName.vue`
   (neue Anzeigestellen auch; Modal-Titel ueber den Slot `titel`). Nur reiner

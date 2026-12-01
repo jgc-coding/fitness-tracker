@@ -1113,7 +1113,8 @@ async function ladeVorschlag(exId, userId, gruppe = gruppeZuUebung(exId, userId)
       bereich,
       markiert,
       heute: getToday(),
-      // In der Deload-Woche kein Ring, ihre Saetze zaehlen nicht (v2.18.0)
+      // In der Deload-Woche kein Ring, sie zaehlt nicht als Stillstand;
+      // ihre Saetze zaehlen mit (v2.20.1)
       deloadWochen: await deloadWochenVon(userId)
     })
     steigernStand[exId][userId] = { markiert, faellig: r.faellig, grund: r.grund, wochen: r.wochen, max: bereich.max }

@@ -157,18 +157,21 @@ export function stillstandZaehler(einheiten) {
  * Einheit, die NACH der Woche der letzten Steigerung (bzw. des letzten
  * Neuanfangs) und VOR der Woche von `heute` liegen. Die laufende Woche ist nie
  * voll; eine Steigerung heute setzt auf 0. Ohne Einheiten 0.
+ * `ohneWochen` (Montage, v2.20.1): Deload-Wochen zaehlen nie als Woche ohne
+ * Steigerung — ihre Saetze stehen aber in `einheiten` wie alle anderen.
  */
-export function stillstandWochen(einheiten, heute) {
+export function stillstandWochen(einheiten, heute, ohneWochen = []) {
   const liste = einheiten || []
   const zaehler = stillstandZaehler(liste)
   if (zaehler === 0) return 0
   const seit = liste.slice(liste.length - zaehler)
   const steigerungsWoche = mondayOf(seit[0].date)
   const laufendeWoche = mondayOf(heute)
+  const ohne = new Set(ohneWochen || [])
   const wochen = new Set()
   for (const einheit of seit.slice(1)) {
     const woche = mondayOf(einheit.date)
-    if (woche > steigerungsWoche && woche < laufendeWoche) wochen.add(woche)
+    if (woche > steigerungsWoche && woche < laufendeWoche && !ohne.has(woche)) wochen.add(woche)
   }
   return wochen.size
 }
@@ -194,9 +197,11 @@ export function obenImBereich(saetze, bereich) {
  *              Merker `increaseNextTime` an der letzten Einheit der Uebung
  *   heute      'YYYY-MM-DD' (lokal); fehlt = heute laut Geraeteuhr
  *   deloadWochen  Montage der Deload-Wochen der Person (v2.18.0, utils/deload.js):
- *              deren Saetze zaehlen nicht (sonst saehe die Woche danach wie
- *              eine Steigerung aus und die leichten Gewichte wie ein
- *              Neuanfang), und liegt heute in einer, gibt es keine Erinnerung
+ *              liegt heute in einer, gibt es keine Erinnerung, und eine
+ *              Deload-Woche zaehlt nie als Woche ohne Steigerung. Ihre Saetze
+ *              zaehlen wie alle anderen (Gabriel 01.12.2026, v2.20.1: im Deload
+ *              sinkt das Volumen, nicht die Intensitaet) — eine Steigerung
+ *              dort ist eine Steigerung, 12 Wdh dort loesen "oben" aus.
  * Liefert { faellig, grund: 'oben' | 'stillstand' | null, wochen }.
  * "oben" geht vor "stillstand". Heute zaehlt mit, sobald ein Satz da ist
  * (eine Steigerung heute nimmt die Erinnerung weg, 12 Wdh heute loesen sie aus).
@@ -204,9 +209,8 @@ export function obenImBereich(saetze, bereich) {
 export function erinnerung({ setLogs, gruppe, exerciseId, userId, bereich = null, aktiv = true, markiert, heute = getToday(), deloadWochen = [] } = {}) {
   const ring = gruppe && gruppe.length ? gruppe : [exerciseId]
   const deload = new Set(deloadWochen || [])
-  const saetze = deload.size ? (setLogs || []).filter(s => !s || !deload.has(mondayOf(s.date))) : setLogs
-  const einheiten = einheitenDerGruppe(saetze, ring, userId)
-  const wochen = stillstandWochen(einheiten, heute)
+  const einheiten = einheitenDerGruppe(setLogs, ring, userId)
+  const wochen = stillstandWochen(einheiten, heute, deload)
   const nichts = { faellig: false, grund: null, wochen }
 
   if (aktiv === false || deload.has(mondayOf(heute))) return nichts
