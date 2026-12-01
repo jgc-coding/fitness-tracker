@@ -2,6 +2,12 @@
 
 ## Stand
 
+- **v2.20.1 Deload-Saetze zaehlen mit (01.12.2026, Commit `a13d6b9`, NOCH
+  NICHT GEPUSHT):** Gabriel deloadet ueber das Volumen, nicht ueber das
+  Gewicht. Gate gruen, Browser-Tests v218 (angepasst), v2171, v219, v215,
+  v216 gruen. Push/Deploy erst nach Gabriels laufendem Training (Handy
+  evtl. noch auf 2.19 mit altem Sofort-Update) — danach `/save-state clean`.
+
 - **v2.20.0 Update per Knopf (28.11.2026, live, per `version.json` geprueft):**
   Die App sucht beim Start, beim Zurueckholen (hoechstens 1x/Minute), stuendlich
   und von Hand; eine neue Version wartet fertig geladen, oben steht "Version x
