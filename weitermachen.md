@@ -1,52 +1,55 @@
-# Weitermachen — Stand 2026-12-01 (v2.21.0)
+# Weitermachen — Stand 2026-12-03 (v2.21.1)
 
 ## Stand
 
-- **v2.20.1 und v2.21.0 live (01.12.2026, ein Update):** Deploy-Lauf gruen,
-  `version.json` meldet 2.21.0, das neue Bild liefert 200. Rueckkehrpunkt
-  vor dieser Sitzung: `e0b4814`. Commits `a13d6b9` (v2.20.1) und `76c60ac`
-  (v2.21.0), beide getaggt und gepusht.
-- **v2.20.1 Deload-Saetze zaehlen mit:** Gabriel deloadet ueber das Volumen
-  (halbe Saetze, volle Intensitaet). Anlass: Seine Analyse-Frage ("hatte ich
-  schon hoehere Gewichte?") — die Daten von user2 waren heil, aber die
-  Deload-Woche 23.–29.11. blendete chest supported row 110, DB incline 34
-  und Butterfly 56x20 beim Vorschlag aus. Regel in der CLAUDE.md
-  ("Deload-Wochen je Person"). Gate gruen, Browser-Tests v218 (auf die neue
-  Regel umgestellt), v2171, v219, v215, v216 gruen; die neuen
-  Vertragsfaelle laufen gegen den alten Code rot.
-- **v2.21.0 neue Uebung "Bulgarian Split Squats DB":** Standardliste,
-  Manifest `bulgarian-split-squat`, Bild aus `neu-17.webp` (dritter von drei
-  ChatGPT-Auftraegen, Gabriel hat es mit leicht verrutschtem Vorderfuss
-  freigegeben, besseres Bild = I10). Gate gruen, v219 und v218 gruen.
-- **Analyse-Werkzeug dieser Sitzung (nur lesend, ausserhalb des Repos):**
-  `C:\Users\chime\fittrack-analyse\holen.mjs` holt alle Collections ueber
-  `scripts/lib/cloud-rest.mjs` als JSON, `zeitreihe.js` zeigt je Uebung die
-  Saetze von user2, `workouts.js` die Trainings mit Satzzahl je Person.
-  Enthaelt Echtdaten — nie ins Repo.
-- **Rueckkehrpunkte:** `76c60ac` (v2.21.0), `a13d6b9` (v2.20.1), `e0b4814`
-  (vor v2.20.1), `aae7e16` (v2.20.0), `ae449eb` (vor v2.19.0), `60583bc`
-  (v2.18.0), `fff294e` (v2.17.1), `3884fef` (v2.17.0), `81f8cf4` (v2.16.0),
-  `c93e0cc` (v2.15.0), `8d218e3` (v2.14.1), `cc437fd` (v2.14.0), `8dcb6fe`
-  (v2.13.0); jede Version auch ueber ihren Tag. Datenbank-Schema seit v2.x
+- **v2.21.1 live (03.12.2026): neue Uebungen kommen ohne Einstellungen auf
+  alle Handys** (Wunsch Gabriel, Weg 1 von drei: Claude schreibt sie per
+  Skript in die Cloud). Neu: `scripts/uebungen-anlegen.mjs` (Trockenlauf,
+  `--jetzt`, Sicherung, atomar, Nachkontrolle), Regeln in
+  `src/utils/standardAbgleich.js`, Vertrag
+  `scripts/standardabgleich-test.mjs` (im Gate). Die beiden Knoepfe in den
+  Einstellungen nutzen dieselben Regeln und sind nur noch Notweg;
+  "Standard-Uebungen laden" setzt das Bild gleich mit. Ablauf in der
+  CLAUDE.md und im Projekt-Skill `/deploy` (Schritt 9).
+- **Geprueft:** Gate gruen, neuer Browser-Test `v2211-test.mjs` 19/19,
+  Regression `v219-test.mjs` 31/31. Trockenlauf gegen die echte Cloud:
+  "nichts zu tun" (Bulgarian Split Squats DB stand schon samt Bild drin).
+  Ein Probelauf im Speicher zeigte: Eine neu angelegte Uebung bekaeme genau
+  die Felder und Typen, die die App selbst schreibt. Deploy-Lauf gruen,
+  `version.json` meldet 2.21.1, der neue Text steckt im ausgelieferten
+  Bundle.
+- **Noch nie echt geschrieben:** Den ersten `--jetzt`-Lauf gibt es erst mit
+  der naechsten neuen Uebung (siehe Naechste Schritte 1).
+- **Rueckkehrpunkte:** `5e8c2fa` (v2.21.1), `6d6cd4f` (vor v2.21.1),
+  `76c60ac` (v2.21.0), `a13d6b9` (v2.20.1), `e0b4814` (vor v2.20.1),
+  `aae7e16` (v2.20.0), `ae449eb` (vor v2.19.0), `60583bc` (v2.18.0),
+  `fff294e` (v2.17.1), `3884fef` (v2.17.0), `81f8cf4` (v2.16.0), `c93e0cc`
+  (v2.15.0), `8d218e3` (v2.14.1), `cc437fd` (v2.14.0), `8dcb6fe` (v2.13.0);
+  jede Version auch ueber ihren Tag. Datenbank-Schema seit v2.x
   unveraendert (Dexie v4). Commit-Kennungen von vor dem 27.11. gelten nicht
   mehr; die alte Historie liegt in
   `privat\historie-vor-umschreiben-2026-11-27.bundle` (enthaelt die Namen,
   nie hochladen).
 
 ## Stolperfallen (aktuell)
-- **Gabriels Handy war am 01.12. noch auf 2.19.0:** Der Sprung auf 2.21.0
+- **Gabriels Handy war am 01.12. noch auf 2.19.0:** Der Sprung von dort
   braucht einmal den alten Weg (ganz schliessen, oeffnen, warten, ganz
-  schliessen, oeffnen). Die Leiste "Version x ist bereit" erscheint erst
-  beim Update NACH 2.21.0.
-- **ChatGPT-Gratis-Konto: drei Bilder je 24 Stunden,** am 01.12. um 18:26
-  verbraucht (wieder ab 02.12. 18:26). Chat mit den drei Bulgarian-Bildern:
-  `chatgpt.com/c/6b0f02de-8734-83ed-96ce-dca6127c5078`.
+  schliessen, oeffnen). Ab 2.21.0 erscheint die Leiste "Version x ist
+  bereit".
+- **ChatGPT-Gratis-Konto: drei Bilder je 24 Stunden.** Chat mit den drei
+  Bulgarian-Bildern: `chatgpt.com/c/6b0f02de-8734-83ed-96ce-dca6127c5078`.
+- **Analyse-Werkzeug (nur lesend, ausserhalb des Repos):**
+  `C:\Users\chime\fittrack-analyse\holen.mjs` holt alle Collections ueber
+  `scripts/lib/cloud-rest.mjs` als JSON, `zeitreihe.js` zeigt je Uebung die
+  Saetze von user2, `workouts.js` die Trainings mit Satzzahl je Person.
+  Enthaelt Echtdaten — nie ins Repo.
 - **`v215-regress.mjs` und `v216-test.mjs` starten KEINEN eigenen Server:**
   vorher `node node_modules/vite/bin/vite.js preview --port 4199 --strictPort`
-  starten (lauscht nur auf ::1), danach beenden. `v220-test`, `v219-test`,
-  `v218-test` und `v2171-test` starten ihren eigenen Server.
+  starten (lauscht nur auf ::1), danach beenden. `v2211-test`, `v220-test`,
+  `v219-test`, `v218-test` und `v2171-test` starten ihren eigenen Server.
 - **Browser-Tests liegen in `privat\browsertests\`** (gitignoriert, nur im
-  Hauptbaum): `v220-test.mjs` (Update-Weg, gut 2 min), `v219-test.mjs`
+  Hauptbaum): `v2211-test.mjs` (Knoepfe im Uebungskatalog der
+  Einstellungen), `v220-test.mjs` (Update-Weg, gut 2 min), `v219-test.mjs`
   (Hantel-Bildchen), `v218-test.mjs` (Deload-Wochen, seit 01.12. mit
   Deload ueber das Volumen), `v2171-test.mjs` (Steigern-Erinnerung),
   `v216-test.mjs` (Zyklus), `v215-regress.mjs`. `v217-test.mjs` ist
@@ -78,39 +81,44 @@
   **UserSelectModal uebernimmt nur ueber Bestaetigen** — beibehalten.
 
 ## Naechste Schritte (Claude)
-1. **Update-Weg am Handy:** prueft Gabriel erst mit dem naechsten Update
-   nach 2.21.0 (`docs/tests/v2.20.0-handy.md`, zweiter Block). Eine
-   Probe-Version nur auf Gabriels Wort.
-2. **I10 Bulgarian-Bild ohne rutschenden Vorderfuss, nur auf Zuruf:** Prompts
+1. **Erster echter Lauf von `uebungen-anlegen.mjs` mit der naechsten neuen
+   Uebung:** erst ausliefern, dann Trockenlauf (steht dort mehr als die neue
+   Uebung, erst Gabriel fragen), dann `--jetzt`. Danach Gabriel bitten zu
+   pruefen, ob sie auf beiden Handys ohne Knopf erscheint, das Bild nach dem
+   Update. Keine Gabriel-Aufgabe "Standard-Uebungen laden" mehr anlegen.
+2. **Update-Weg am Handy:** prueft Gabriel mit dem ersten Update nach 2.21.0
+   (`docs/tests/v2.20.0-handy.md`, zweiter Block) — 2.21.1 ist so ein
+   Update. Eine Probe-Version nur auf Gabriels Wort.
+3. **I10 Bulgarian-Bild ohne rutschenden Vorderfuss, nur auf Zuruf:** Prompts
    und Ergebnis in `docs/entwuerfe/bulgarian-split-squat-prompt.md`, Ideen
    fuer den naechsten Versuch in `docs/uebungsbilder-chatgpt.md`
    ("Standfuss bleibt nicht stehen"). Vor dem Herunterladen den Abstand
    Bank-Fuss je Haelfte per Canvas messen.
-3. **Hantel-Bildchen nach Gabriels Rueckmeldung nachjustieren:** Groesse und
+4. **Hantel-Bildchen nach Gabriels Rueckmeldung nachjustieren:** Groesse und
    Farbe nur in `src/components/shared/UebungsName.vue` (`.hantel-bild`),
    die Regel nur in `src/utils/hantelBild.js`.
-4. **Handy-Tests v2.10.0 bis v2.16.0 bestanden** (Gabriel 17.11.2026). Kommt
+5. **Handy-Tests v2.10.0 bis v2.16.0 bestanden** (Gabriel 17.11.2026). Kommt
    doch noch etwas: Regeln in der CLAUDE.md, Aenderungen im CHANGELOG,
    Checklisten unter `docs/tests/`.
-5. **Alte Commit-Links:** am 27.11. lieferten alte Kennungen bei GitHub
+6. **Alte Commit-Links:** am 27.11. lieferten alte Kennungen bei GitHub
    schon 404. Taucht ein alter Stand doch wieder auf, Support bitten,
    "cached views" zu entfernen.
-6. **Fruehere Versionen:** v2.9 1RM in `utils/verlauf.js`; v2.8.1
+7. **Fruehere Versionen:** v2.9 1RM in `utils/verlauf.js`; v2.8.1
    `utils/trainingGeraet.js`; v2.8 `UebungsVerlauf.vue`; v2.7
    `StartNutzerwahl.vue`, `resetActiveUsers`; v2.4 Tastatur `Modal.vue`,
    Saetze `scripts/saetze-test.mjs`; Quick-Log `buildNotificationQuickLog`,
    `public/sw-custom.js`; v2.5 `PlanningView.vue`; v2.6 Bilder nach
    `docs/uebungsbilder-chatgpt.md`. Neue Uebungen: zuerst `uebungen-cloud.mjs`.
-7. **Weitere Bilder nur auf Zuruf** (Kandidaten: Kurzhantel- und
+8. **Weitere Bilder nur auf Zuruf** (Kandidaten: Kurzhantel- und
    Schraegbank-Kurzhantel-Druecken); Herunterladen nur mit Gabriels Ja.
-8. **Vorgaben nachrechnen, sobald echte Laeufe da sind:** Ablauf in
+9. **Vorgaben nachrechnen, sobald echte Laeufe da sind:** Ablauf in
    `docs/laufplan-vorgaben.md` Abschnitt 5; Garmin-Abgleich zuerst in
    `scripts/runmatch-test.mjs`.
-9. Rueckmeldungen in die Plananpassung einbauen (`lauf-cloud.mjs holen`,
-   Regeln in `docs/laufplan-format.md` Abschnitt 5) — seit v2.12 mit
-   Zyklustag (`feedback.cycleDay`) und ungeplanten Laeufen ("Stattdessen: ...").
-10. Wdh-Luecke erneut gemeldet: Diagnose in die App bauen, nicht raten.
-11. Paket 3 des Laufplaners (Wochenbericht per Telegram) nur nach
+10. Rueckmeldungen in die Plananpassung einbauen (`lauf-cloud.mjs holen`,
+    Regeln in `docs/laufplan-format.md` Abschnitt 5) — seit v2.12 mit
+    Zyklustag (`feedback.cycleDay`) und ungeplanten Laeufen ("Stattdessen: ...").
+11. Wdh-Luecke erneut gemeldet: Diagnose in die App bauen, nicht raten.
+12. Paket 3 des Laufplaners (Wochenbericht per Telegram) nur nach
     ausdruecklicher Freigabe.
 
 ## Offen
@@ -127,11 +135,13 @@
   — das Konto bekommt nur Laeufe nach dem Verbinden (Stand 10.09.). Seit
   v2.12 auch: ein spontaner Lauf, den die Uhr dem geplanten zuordnet, laesst
   sich per "Anders gelaufen" umhaengen (nur im Test mit Testdaten belegt).
+- **V19 wartet auf Gabriels Entscheidung:** Vornamen in Commit `6d6cd4f`
+  (oeffentlich), Waechter fuers Gate vorgeschlagen.
 - Zurueckgestellt, nur auf Zuruf: **V8**, **I1**, **I5**, **I8**, **I9**,
   **I10**, **I11** — Beschreibungen in `verbesserungen.md`.
 
 ## Was Gabriel selbst tun muss
-- [ ] Beide Handys auf 2.21.0 bringen (einmal der alte Weg: App ganz schliessen, oeffnen, 30 s warten, ganz schliessen, oeffnen; Settings -> Info zeigt 2.21.0), dann auf EINEM Handy Settings -> "Standard-Uebungen laden" und "Bilder automatisch zuordnen". Danach Handy-Test docs/tests/v2.21.0-handy.md (verweist auf v2.20.1 und den ersten Block von v2.20.0) (seit 2026-12-01)
+- [ ] Beide Handys auf 2.21.1 bringen (Leiste "Version x ist bereit" antippen; ein Handy noch unter 2.21.0 braucht einmal den alten Weg: App ganz schliessen, oeffnen, 30 s warten, ganz schliessen, oeffnen; Settings -> Info zeigt 2.21.1). Danach Handy-Test docs/tests/v2.21.0-handy.md (die Uebung ist schon angelegt, die Knoepfe in den Settings braucht es nicht mehr; verweist auf v2.20.1 und den ersten Block von v2.20.0) (seit 2026-12-01)
 - [ ] In der History am Handy nachsehen, ob am 26.11. (Beine) Werte von user2 stehen — in der Cloud ist das Training leer (seit 2026-12-01)
 - [ ] Handy-Test v2.19.0: docs/tests/v2.19.0-handy.md (Hantel-Bildchen, Groesse am Handy beurteilen) (seit 2026-11-27)
 - [ ] Gerätetest v2.17.0: docs/tests/geraetetest-plan-steigern-erinnerung.md durchklicken (seit 2026-11-18)

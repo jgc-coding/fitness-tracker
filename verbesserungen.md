@@ -23,6 +23,16 @@ entschieden neu: Satzzahl je Person einstellbar (v2.4.0, Regel in der CLAUDE.md)
 - [ ] **V8** (C) Direkteingabe im Gewichts-Rad — zurueckgestellt 2026-08-16 (Gabriel)
       Tipp auf den Wert oeffnet Ziffernblock; Rad bleibt fuer Feinjustage.
       Beleg: WheelPicker.vue ohne Eingabefeld; bis zu 300 Rad-Positionen. · Aufwand: S-M
+- [ ] **V19** (B) Vornamen wieder im oeffentlichen Repo — Entscheidung Gabriel
+      Gefahr: Wer das Repo ansieht, liest in `weitermachen.md` von Commit `6d6cd4f`
+      (01.12.2026, save-state) die Vornamen der drei Nutzer — vier Tage nach der
+      Bereinigung der Historie (V15). In der aktuellen Datei sind sie seit 03.12.
+      durch user1-3 ersetzt; in diesem einen Commit stehen sie weiter.
+      Beleg: `git log -S <Vorname von user1>` findet nur `6d6cd4f`. · Aufwand: S (Waechter), M (Historie)
+      Empfehlung: ein Waechter im Pruef-Gate, der die Vornamen aus
+      `CLAUDE.local.md` in allen versionierten Dateien sucht (ohne die Datei
+      still uebersprungen); die Historie nur auf Gabriels Wort erneut umschreiben
+      (Force-Push wie am 27.11.).
 - [x] **V15** (B) Rest: die alten Vornamen stehen noch in der Git-Historie — Entscheidung Gabriel
       Gefahr: Wer im oeffentlichen Repo alte Versionen aufruft, sieht weiter, wer die drei
       Nutzer sind und wer die Zyklustage erfasst. Code, Doku und Tests sind seit v2.10.0
