@@ -1,0 +1,3 @@
+#!/bin/sh
+# Waechter (V19): auch die Commit-Nachricht ohne Vornamen und Konto-E-Mail.
+exec node ./scripts/namen-waechter.mjs --nachricht "$1"

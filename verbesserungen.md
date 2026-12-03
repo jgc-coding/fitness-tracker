@@ -23,7 +23,7 @@ entschieden neu: Satzzahl je Person einstellbar (v2.4.0, Regel in der CLAUDE.md)
 - [ ] **V8** (C) Direkteingabe im Gewichts-Rad — zurueckgestellt 2026-08-16 (Gabriel)
       Tipp auf den Wert oeffnet Ziffernblock; Rad bleibt fuer Feinjustage.
       Beleg: WheelPicker.vue ohne Eingabefeld; bis zu 300 Rad-Positionen. · Aufwand: S-M
-- [ ] **V19** (B) Vornamen wieder im oeffentlichen Repo — Entscheidung Gabriel
+- [x] **V19** (B) Vornamen wieder im oeffentlichen Repo — Entscheidung Gabriel
       Gefahr: Wer das Repo ansieht, liest in `weitermachen.md` von Commit `6d6cd4f`
       (01.12.2026, save-state) die Vornamen der drei Nutzer — vier Tage nach der
       Bereinigung der Historie (V15). In der aktuellen Datei sind sie seit 03.12.
@@ -33,6 +33,13 @@ entschieden neu: Satzzahl je Person einstellbar (v2.4.0, Regel in der CLAUDE.md)
       `CLAUDE.local.md` in allen versionierten Dateien sucht (ohne die Datei
       still uebersprungen); die Historie nur auf Gabriels Wort erneut umschreiben
       (Force-Push wie am 27.11.).
+      Erledigt am 2026-12-03 (Freigabe Gabriel): Waechter scripts/namen-waechter.mjs im
+      Gate und als Git-Hook (.githooks/, pre-commit + commit-msg); geprueft: aktueller
+      Stand gruen, Gegenproben (Name in neuer Datei, Mail vorgemerkt, Name in der
+      Nachricht) rot, aus einem Worktree gruen, ohne Quelle rot mit Grund. Historie:
+      die drei Commits ab dem save-state vom 01.12. neu aufgebaut (nur die zwei Zeilen
+      in weitermachen.md geaendert, Endstand byte-gleich), Tag v2.21.1 neu gesetzt,
+      Sicherung privat\historie-vor-umschreiben-2026-12-03.bundle.
 - [x] **V15** (B) Rest: die alten Vornamen stehen noch in der Git-Historie — Entscheidung Gabriel
       Gefahr: Wer im oeffentlichen Repo alte Versionen aufruft, sieht weiter, wer die drei
       Nutzer sind und wer die Zyklustage erfasst. Code, Doku und Tests sind seit v2.10.0

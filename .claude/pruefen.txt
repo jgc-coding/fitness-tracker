@@ -1,4 +1,5 @@
 # Schnellpruefung fuer das Done-Gate (eine Zeile = ein Befehl, # = Kommentar)
+node ./scripts/namen-waechter.mjs
 node ./scripts/laufplan-pruefen.mjs ./docs/laufplan-beispiel.json
 node ./scripts/uebungsbilder-matching-test.mjs
 node ./scripts/musclemap-pruefen.mjs

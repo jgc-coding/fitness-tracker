@@ -20,16 +20,22 @@
   Bundle.
 - **Noch nie echt geschrieben:** Den ersten `--jetzt`-Lauf gibt es erst mit
   der naechsten neuen Uebung (siehe Naechste Schritte 1).
-- **Rueckkehrpunkte:** `5e8c2fa` (v2.21.1), `6d6cd4f` (vor v2.21.1),
+- **V19 erledigt (03.12.2026):** Vornamen aus der oeffentlichen Historie
+  entfernt (drei Commits ab dem save-state vom 01.12. neu, Force-Push mit
+  Freigabe Gabriel, Tag v2.21.1 neu), Waechter `scripts/namen-waechter.mjs`
+  im Gate und als Git-Hook. Sicherung des alten Stands:
+  `privat\historie-vor-umschreiben-2026-12-03.bundle` (enthaelt die Namen,
+  nie hochladen).
+- **Rueckkehrpunkte:** `c160f4e` (v2.21.1), `19e93d2` (vor v2.21.1),
   `76c60ac` (v2.21.0), `a13d6b9` (v2.20.1), `e0b4814` (vor v2.20.1),
   `aae7e16` (v2.20.0), `ae449eb` (vor v2.19.0), `60583bc` (v2.18.0),
   `fff294e` (v2.17.1), `3884fef` (v2.17.0), `81f8cf4` (v2.16.0), `c93e0cc`
   (v2.15.0), `8d218e3` (v2.14.1), `cc437fd` (v2.14.0), `8dcb6fe` (v2.13.0);
   jede Version auch ueber ihren Tag. Datenbank-Schema seit v2.x
   unveraendert (Dexie v4). Commit-Kennungen von vor dem 27.11. gelten nicht
-  mehr; die alte Historie liegt in
-  `privat\historie-vor-umschreiben-2026-11-27.bundle` (enthaelt die Namen,
-  nie hochladen).
+  mehr, ebenso `6d6cd4f`, `5e8c2fa` und `25fe9cd` (01.-03.12.); die alten
+  Historien liegen in `privat\historie-vor-umschreiben-2026-11-27.bundle`
+  und `...-2026-12-03.bundle` (enthalten die Namen, nie hochladen).
 
 ## Stolperfallen (aktuell)
 - **Gabriels Handy war am 01.12. noch auf 2.19.0:** Der Sprung von dort
@@ -135,8 +141,6 @@
   — das Konto bekommt nur Laeufe nach dem Verbinden (Stand 10.09.). Seit
   v2.12 auch: ein spontaner Lauf, den die Uhr dem geplanten zuordnet, laesst
   sich per "Anders gelaufen" umhaengen (nur im Test mit Testdaten belegt).
-- **V19 wartet auf Gabriels Entscheidung:** Vornamen in Commit `6d6cd4f`
-  (oeffentlich), Waechter fuers Gate vorgeschlagen.
 - Zurueckgestellt, nur auf Zuruf: **V8**, **I1**, **I5**, **I8**, **I9**,
   **I10**, **I11** — Beschreibungen in `verbesserungen.md`.
 

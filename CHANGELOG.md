@@ -3,6 +3,20 @@
 Alle nennenswerten Aenderungen am Keto Hybrid Fitness Tracker.
 Format: Datum + Stichpunkte je Version (SemVer).
 
+## Intern — 2026-12-03 (ohne neue App-Version, die App ist unveraendert)
+
+- **Waechter gegen personenbezogene Daten im oeffentlichen Repo** (V19):
+  `scripts/namen-waechter.mjs` sucht die Vornamen der Nutzer und die
+  Konto-E-Mail (Quellen nur lokal: `CLAUDE.local.md`,
+  `privat\firebase-konto.json`) im Pruef-Gate und als Git-Hook vor jedem
+  Commit samt Nachricht (`.githooks/`). Anlass: ein save-state hatte am
+  01.12. Vornamen in `weitermachen.md` geschrieben, vier Tage nach der
+  Bereinigung vom 27.11.
+- Historie erneut bereinigt: die drei Commits ab dem save-state vom 01.12.
+  neu aufgebaut (nur zwei Zeilen in `weitermachen.md` anders), Tag
+  `v2.21.1` zeigt auf den neuen Release-Commit. Inhalt der App und aller
+  anderen Versionen unveraendert.
+
 ## [2.21.1] — 2026-12-03
 
 ### Geaendert

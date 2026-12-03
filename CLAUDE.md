@@ -485,7 +485,16 @@ npm run preview   # Build lokal testen (Port 4173)
   Commits nur mit der GitHub-noreply-Adresse (im Repo per `git config --local
   user.email` gesetzt, ein neuer Klon braucht das erneut). Die Historie wurde
   am 27.11.2026 von Namen und Mailadresse bereinigt; Commit-Kennungen von
-  davor gelten nicht mehr, Versionen ueber ihre Tags finden.
+  davor gelten nicht mehr, Versionen ueber ihre Tags finden. Am 03.12.2026
+  erneut (V19: ein save-state hatte Vornamen in `weitermachen.md`
+  geschrieben); neu sind die Kennungen ab dem save-state vom 01.12.
+  **Waechter** `scripts/namen-waechter.mjs` sucht die Vornamen aus
+  `CLAUDE.local.md` ("**userN** = Vorname") und die Konto-E-Mail aus
+  `privat\firebase-konto.json`: im Gate und als Git-Hook vor jedem Commit
+  samt Nachricht (`.githooks/`, eingeschaltet per `git config --local
+  core.hooksPath .githooks` — ein neuer Klon braucht das erneut). Fehlt eine
+  Quelle, schlaegt er fehl. Gilt auch fuer `weitermachen.md` und
+  `verbesserungen.md`: dort ebenfalls nur user1-3.
 - **Console-Arbeit** ueber Claude-in-Chrome: Rules-Editor ist CodeMirror 5
   (`document.querySelector('.CodeMirror').CodeMirror.setValue(...)`); der
   Anonym-Anbieter-Dialog ist nicht scrollbar — Speichern per Skript-Klick.

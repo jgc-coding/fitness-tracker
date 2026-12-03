@@ -1,0 +1,4 @@
+#!/bin/sh
+# Waechter (V19): keine Vornamen und keine Konto-E-Mail im oeffentlichen Repo.
+# Eingeschaltet per: git config --local core.hooksPath .githooks
+exec node ./scripts/namen-waechter.mjs --staged
