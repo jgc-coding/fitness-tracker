@@ -28,6 +28,30 @@ export function arg(name, standard = null) {
 
 export const hatFlagge = (name) => process.argv.includes(`--${name}`)
 
+// Heutiges Datum lokal als JJJJ-MM-TT (so steht `date` an den workoutLogs)
+export function heute() {
+  const d = new Date()
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-')
+}
+
+// Wie die App: ein Datensatz mit Merker, der nicht neuer ist als die
+// Loeschung, gilt als geloescht. `merker` = Map "collection:recordId" ->
+// Tombstone. Aeltere Skripte (uebungen-korrigieren, wdh-bereiche,
+// gewicht-pro-seite-umrechnen) haben noch eigene Kopien, bewusst nicht
+// umgebaut.
+export function lebende(liste, collection, merker, schluessel = (r) => r.id) {
+  return liste.filter(r => {
+    const t = merker.get(`${collection}:${schluessel(r)}`)
+    if (!t) return true
+    const rt = r.updatedAt || r.createdAt || null
+    return Boolean(rt && rt > t.deletedAt)
+  })
+}
+
+export function tombstoneMerker(deletions) {
+  return new Map(deletions.map(t => [`${t.collection}:${t.recordId}`, t]))
+}
+
 // apiKey und projectId stehen im Quelltext der App (kein Geheimnis, der
 // Schutz liegt in den Firestore-Regeln) — eine Stelle statt zwei
 function firebaseConfig(wurzel) {

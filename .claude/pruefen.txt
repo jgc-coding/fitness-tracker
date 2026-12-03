@@ -10,6 +10,7 @@ node ./scripts/verlauf-test.mjs
 node ./scripts/auswertung-test.mjs
 node ./scripts/training-geraet-test.mjs
 node ./scripts/uebungsdubletten-test.mjs
+node ./scripts/standardabgleich-test.mjs
 node ./scripts/planreihenfolge-test.mjs
 node ./scripts/laufplan-merge-test.mjs
 node ./scripts/runmatch-test.mjs

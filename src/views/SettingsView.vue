@@ -129,7 +129,7 @@
       <!-- Seed exercises -->
       <div class="card settings-card">
         <h2 class="settings-title">Uebungskatalog</h2>
-        <p class="settings-desc">Lade Standard-Uebungen in den Katalog. Bereits vorhandene Uebungen werden nicht doppelt angelegt. Geht nur mit Cloud-Anmeldung.</p>
+        <p class="settings-desc">Neue Standard-Uebungen kommen von selbst auf alle Handys, ihr Bild mit dem naechsten Update. Fehlt trotzdem eine, holt dieser Knopf sie nach, ohne Doppelte. Geht nur mit Cloud-Anmeldung.</p>
         <button class="btn btn-secondary btn-block" @click="seedExercises">
           Standard-Uebungen laden
         </button>
@@ -325,7 +325,7 @@ import {
 } from '../services/syncService.js'
 import { exportToJSON, importFromJSON } from '../utils/exportData.js'
 import { useExercises } from '../composables/useExercises.js'
-import { findeImageKey, eintragFuerKey } from '../utils/uebungsBilder.js'
+import { fehlendeStandardUebungen, neueStandardUebung, bildNachtrag } from '../utils/standardAbgleich.js'
 import { SATZZAHL_MAX } from '../utils/saetze.js'
 import bildKatalog from '../data/uebungskatalog.json'
 import { STANDARD_UEBUNGEN } from '../data/standardUebungen.js'
@@ -449,9 +449,10 @@ async function updateName(userId, event) {
 
 // Standardliste der Uebungen (fuer "Standard-Uebungen laden"): liegt seit
 // 24.09.2026 in src/data/standardUebungen.js, damit Vertragstest und
-// scripts/uebungen-cloud.mjs dieselbe Liste lesen
-const DEFAULT_EXERCISES = STANDARD_UEBUNGEN
-
+// scripts/uebungen-cloud.mjs dieselbe Liste lesen. Seit 03.12.2026 legt
+// Claude neue Standard-Uebungen per scripts/uebungen-anlegen.mjs direkt in
+// der Cloud an; der Knopf ist der Notweg. Beide nutzen die Regeln aus
+// utils/standardAbgleich.js (welche fehlen, welche Felder, Bild gleich mit).
 async function seedExercises() {
   // Nur mit dem Stand der Cloud vergleichen, nie allein mit diesem Geraet:
   // ein Handy, das noch nicht synchronisiert hat, haelt alles fuer neu
@@ -466,28 +467,15 @@ async function seedExercises() {
     return
   }
   const existing = [...(await db.exercises.toArray()), ...cloud]
-  const existingNames = new Set(existing.map(e => String(e.name || '').trim().toLowerCase()))
 
   let added = 0
   const now = new Date().toISOString()
 
-  for (const ex of DEFAULT_EXERCISES) {
-    if (!existingNames.has(ex.name.trim().toLowerCase())) {
-      const exercise = {
-        id: generateId(),
-        name: ex.name,
-        muscleGroup: ex.muscleGroup,
-        equipment: ex.equipment,
-        // Scheiben-Maschine mit zwei Seiten ("Pro Seite" im Rad)
-        ...(ex.proSeite ? { proSeite: true } : {}),
-        notes: '',
-        createdAt: now,
-        updatedAt: now
-      }
-      await db.exercises.add(exercise)
-      pushRecord('exercises', exercise.id, exercise)
-      added++
-    }
+  for (const ex of fehlendeStandardUebungen(STANDARD_UEBUNGEN, existing)) {
+    const exercise = neueStandardUebung(ex, bildKatalog, { id: generateId(), jetzt: now })
+    await db.exercises.add(exercise)
+    pushRecord('exercises', exercise.id, exercise)
+    added++
   }
 
   if (added > 0) {
@@ -504,25 +492,17 @@ async function seedExercises() {
 // (z.B. die Foto-Keys vor dem Wechsel auf Zeichnungen am 22.09.2026).
 // Idempotent: ein zweiter Lauf aendert nichts mehr. Findet der Name keinen
 // Treffer, bleibt ein verwaister Key stehen (zeigt die MuscleMap) — nie
-// ungefragt loeschen. Schreibweg ist updateExercise aus useExercises, damit
-// pushRecord die Cloud mitzieht.
+// ungefragt loeschen. Regel in utils/standardAbgleich.js (bildNachtrag,
+// dieselbe wie im PC-Skript). Schreibweg ist updateExercise aus
+// useExercises, damit pushRecord die Cloud mitzieht.
 async function assignImages() {
   assigningImages.value = true
   try {
-    const alle = await db.exercises.toArray()
-    let zugeordnet = 0
-    let ohneBild = 0
-    for (const ex of alle) {
-      if (ex.imageKey && eintragFuerKey(bildKatalog, ex.imageKey)) continue
-      const key = findeImageKey(bildKatalog, ex.name)
-      if (key) {
-        await updateExercise(ex.id, { imageKey: key })
-        zugeordnet++
-      } else {
-        ohneBild++
-      }
+    const { zuordnen, ohneBild } = bildNachtrag(await db.exercises.toArray(), bildKatalog)
+    for (const z of zuordnen) {
+      await updateExercise(z.id, { imageKey: z.imageKey })
     }
-    imageMessage.value = `${zugeordnet} zugeordnet, ${ohneBild} ohne Bild`
+    imageMessage.value = `${zuordnen.length} zugeordnet, ${ohneBild.length} ohne Bild`
   } catch (e) {
     console.error('Bild-Zuordnung fehlgeschlagen:', e)
     imageMessage.value = 'Zuordnung fehlgeschlagen.'

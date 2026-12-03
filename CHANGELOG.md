@@ -3,6 +3,31 @@
 Alle nennenswerten Aenderungen am Keto Hybrid Fitness Tracker.
 Format: Datum + Stichpunkte je Version (SemVer).
 
+## [2.21.1] — 2026-12-03
+
+### Geaendert
+- **Neue Uebungen kommen von selbst** (Wunsch Gabriel): Claude legt jede
+  neue Standard-Uebung nach dem Release direkt in der Cloud an. Alle
+  Handys bekommen sie ueber den normalen Abgleich, ohne Update und ohne
+  den Weg ueber die Einstellungen. Das Bild kommt mit dem naechsten
+  Update, bis dahin zeigt die Karte die Muskelgrafik.
+- Einstellungen -> Uebungskatalog: Der Text sagt jetzt, dass die Knoepfe
+  nur noch der Notweg sind. "Standard-Uebungen laden" setzt das Bild
+  gleich mit, "Bilder automatisch zuordnen" ist danach nicht mehr noetig.
+
+### Intern
+- Regeln fuer "welche Standard-Uebung fehlt", "welche Felder bekommt sie"
+  und "welches Bild fehlt" an einer Stelle: `src/utils/standardAbgleich.js`,
+  Vertrag `scripts/standardabgleich-test.mjs` (im Pruef-Gate). Die
+  Einstellungen und das neue Skript `scripts/uebungen-anlegen.mjs` nutzen
+  sie beide. Namen werden jetzt wie beim Bild-Matching verglichen (auch
+  ohne Doppelpunkt und Anfuehrungszeichen) — im Zweifel keine Dublette.
+- Das Skript legt nur an und fuellt leere Bild-Keys; es benennt nie um und
+  loescht nie. Trockenlauf ohne `--jetzt`, Sicherung, ein atomarer
+  Schritt, Nachkontrolle. Ein geloeschtes Dokument, das noch in der Cloud
+  liegt, verhindert eine Neuanlage.
+- `scripts/lib/cloud-rest.mjs`: `heute`, `lebende`, `tombstoneMerker`.
+
 ## [2.21.0] — 2026-12-01
 
 ### Features

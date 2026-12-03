@@ -23,7 +23,8 @@ Build, commit und deploy auf GitHub Pages.
 6. Annotierten Tag `vx.y.z` auf den Release-Commit setzen. Push auf `master` Branch, den Tag mit pushen.
 7. Warte auf den GitHub Actions Workflow und pruefe ob das Deployment erfolgreich war (`gh run list`). Ein gruener Workflow allein ist noch kein Beweis.
 8. Live-Beweis (`CLAUDE.md`, Abschnitt "Deploy und Umgebung"): `https://jgc-coding.github.io/fitness-tracker/` holen, im Hauptskript aus `index.html` den Namen von `assets/SettingsView-*.js` suchen, diese Datei holen. Erst wenn darin die neue Versionsnummer steht, ist der Deploy live.
-9. Zeige die finale URL: `https://jgc-coding.github.io/fitness-tracker/`. Hinweis an Gabriel: Die PWA zeigt die neue Version erst nach einem Neustart der App.
+9. Neue Standard-Uebung in diesem Release (neuer Eintrag in `src/data/standardUebungen.js`)? Erst jetzt, nach dem Live-Beweis: `node .\scripts\uebungen-anlegen.mjs` als Trockenlauf, die Liste pruefen (mehr als die neue Uebung = erst Gabriel fragen), dann mit `--jetzt`. Keine Gabriel-Aufgabe "Standard-Uebungen laden" mehr.
+10. Zeige die finale URL: `https://jgc-coding.github.io/fitness-tracker/`. Hinweis an Gabriel: Die PWA zeigt die neue Version erst nach einem Neustart der App.
 
 ## Wichtig
 - PATH muss `/c/Program Files/GitHub CLI` enthalten fuer `gh`

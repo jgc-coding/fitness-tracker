@@ -55,6 +55,7 @@ src/
   utils/                 Regeln als reine Funktionen, je ein Vertragstest in
                          scripts/ (zuerst Test, dann Regeln): saetze,
                          uebungsRing, uebungsBilder, uebungsDubletten,
+                         standardAbgleich,
                          planReihenfolge, radWerte (Vorwert ausserhalb des
                          Rasters nie still ersetzen), gewichtProSeite,
                          verlauf, auswertung, steigerung, deload, trainingGeraet,
@@ -71,7 +72,9 @@ scripts/                 Aufruf und Flags stehen im Kopf jedes Skripts.
                          Worktree --konto <Hauptbaum>; schreibende nur mit
                          --jetzt, sonst Trockenlauf): lauf-cloud,
                          uebungen-cloud (nur lesen: Bestand vs. Standardliste
-                         und Bilder), uebungen-dubletten, uebungen-korrigieren
+                         und Bilder), uebungen-anlegen (neue Standard-
+                         Uebungen samt Bild-Key, leere Bild-Keys),
+                         uebungen-dubletten, uebungen-korrigieren
                          (umbenennen/tauschen/Geraet; --zurueck nur mit
                          --gruppe), gewicht-pro-seite-umrechnen (--nutzer,
                          --bis Pflicht, --ohne, --zurueck), wdh-bereiche
@@ -312,10 +315,15 @@ npm run preview   # Build lokal testen (Port 4173)
   Katalog legt sie nur in der Datenbank an. Was `uebungen-cloud.mjs` als "nur in
   der App" zeigt, kommt mit exaktem Namen, Gruppe und Geraet in die Standardliste
   und den Bild-Vertrag (der verlangt fuer jede Standard-Uebung ein Bild).
-  Eine NEUE Standard-Uebung (z.B. Bizeps Machine, v2.13.0) erreicht die Handys
-  erst ueber "Standard-Uebungen laden", ihr Bild erst ueber "Bilder automatisch
-  zuordnen" — die Anzeige liest nur `imageKey`, nie den Namen. Beides gehoert
-  in die Gabriel-Aufgaben des Releases.
+  **Eine NEUE Standard-Uebung legt Claude nach dem Release selbst in der Cloud
+  an** (Gabriel 03.12.2026): erst ausliefern, dann
+  `scripts/uebungen-anlegen.mjs` (Trockenlauf, dann `--jetzt`). Die Handys
+  holen sie per Abgleich ohne Update; das Bild kommt mit dem naechsten Update,
+  bis dahin zeigt die Karte die MuscleMap (die Anzeige liest nur `imageKey`,
+  nie den Namen). Keine Gabriel-Aufgabe mehr. Zeigt der Trockenlauf mehr als
+  die neue Uebung, wurde eine Standard-Uebung geloescht — erst fragen. Regeln
+  fuer Skript UND die beiden Knoepfe (jetzt nur Notweg) in
+  `utils/standardAbgleich.js`, Vertrag `scripts/standardabgleich-test.mjs`.
 - **Uebung umbenennen = vier Stellen zugleich:** Standardliste, Alias im Manifest
   (alter Name bleibt Alias), Bild-Vertrag, Cloud per `uebungen-korrigieren.mjs`.
   Vertauschte Uebungen tauschen Name und Bild statt Saetze umzuhaengen. Bis alle

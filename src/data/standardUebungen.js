@@ -8,6 +8,10 @@
 // Reines JS ohne Vite-Eigenheiten: die App (SettingsView), der Vertragstest
 // und scripts/uebungen-cloud.mjs (Abgleich mit dem echten Bestand in der
 // Cloud) lesen dieselbe Liste.
+//
+// NEUE Uebung hier eintragen: nach dem Release legt Claude sie per
+// scripts/uebungen-anlegen.mjs direkt in der Cloud an (seit 03.12.2026),
+// niemand muss mehr in die Einstellungen.
 export const STANDARD_UEBUNGEN = [
   // Legs
   { name: 'Hack Squat', muscleGroup: 'legs', equipment: 'machine_weight' },
