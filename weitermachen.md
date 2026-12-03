@@ -108,7 +108,11 @@
    Checklisten unter `docs/tests/`.
 6. **Alte Commit-Links:** am 27.11. lieferten alte Kennungen bei GitHub
    schon 404. Taucht ein alter Stand doch wieder auf, Support bitten,
-   "cached views" zu entfernen.
+   "cached views" zu entfernen. **Nach V19 (03.12.) lieferten `6d6cd4f`
+   und `5e8c2fa` direkt danach noch 200** (nur per direktem Link, in
+   keinem Branch und keinem Tag). Beim naechsten Mal pruefen:
+   `gh api repos/jgc-coding/fitness-tracker/commits/6d6cd4f`; steht er
+   nach einigen Tagen noch da, Gabriel den Support-Weg vorschlagen.
 7. **Fruehere Versionen:** v2.9 1RM in `utils/verlauf.js`; v2.8.1
    `utils/trainingGeraet.js`; v2.8 `UebungsVerlauf.vue`; v2.7
    `StartNutzerwahl.vue`, `resetActiveUsers`; v2.4 Tastatur `Modal.vue`,
