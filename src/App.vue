@@ -17,6 +17,7 @@ import { onMounted } from 'vue'
 import BottomNav from './components/layout/BottomNav.vue'
 import UpdateLeiste from './components/layout/UpdateLeiste.vue'
 import { starteAppUpdate } from './composables/useAppUpdate.js'
+import { sichereSpeicher } from './composables/useSpeicherSchutz.js'
 import { initSync } from './services/syncService.js'
 import { db } from './db/dexie.js'
 import { getToday } from './utils/dateHelpers.js'
@@ -31,6 +32,7 @@ onMounted(async () => {
   // einer neuen Version — vor allem anderen, damit ein DB-Fehler unten das
   // Update nie verhindert
   starteAppUpdate()
+  sichereSpeicher()
   initSync()
 
   // Wer trainiert: jeder App-Start beginnt mit dem Standard-Nutzer (seit v2.7

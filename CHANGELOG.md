@@ -3,6 +3,38 @@
 Alle nennenswerten Aenderungen am Keto Hybrid Fitness Tracker.
 Format: Datum + Stichpunkte je Version (SemVer).
 
+## [2.22.0] — 2026-12-23
+
+Anlass: Gabriel trainiert eine Woche lang im Flugmodus.
+
+### Neu
+- **Einstellungen -> Cloud-Sync sagt die Wahrheit:** Ohne Netz steht dort
+  "Offline" statt weiter "Aktiv", und die neue Zeile "Hochladen" nennt die
+  Zahl der Aenderungen, die noch auf dem Handy warten — auch nach einem
+  Neustart. "Alles hochgeladen" erscheint nur, wenn der Server es
+  bestaetigt hat. Der Punkt oben rechts wird ohne Netz grau.
+- **Schutz vor dem Aufraeumen:** Die App bittet den Browser, die
+  Trainingsdaten auch bei vollem Handy-Speicher zu behalten. Ob er
+  zustimmt, steht unter Info in der Zeile "Daten".
+
+### Behoben
+- "Rueckgaengig" nach dem Speichern und das Loeschen im Laufplan warteten
+  ohne Netz auf die Cloud: Der Satz war zwar weg, das Rad sprang aber nicht
+  zurueck. Jetzt laeuft die Cloud im Hintergrund.
+- Scheitert der Abgleich mit der Cloud, stand das nur im Log. Jetzt steht
+  es rot in den Einstellungen, mit Diagnose-Zeile und Fehler-ID.
+- Was in den ersten Sekunden nach dem Start gespeichert wird, bevor die
+  Anmeldung geladen ist, geht jetzt sofort in die Warteschlange (vorher
+  erst beim naechsten Abgleich).
+
+### Intern
+- Regeln und Texte in `src/utils/syncAnzeige.js`, Vertrag
+  `scripts/syncanzeige-test.mjs` (im Pruef-Gate). Die Zahl kommt aus
+  Firestore (`hasPendingWrites`) plus `syncQueue`, jede Aenderung einmal.
+- Browser-Test mit Anmeldung gegen den lokalen Firebase-Emulator:
+  Trainings im Flugmodus, harte Neustarts, danach Vergleich Handy/Cloud.
+- Datenbank-Schema unveraendert.
+
 ## Intern — 2026-12-03 (ohne neue App-Version, die App ist unveraendert)
 
 - **Waechter gegen personenbezogene Daten im oeffentlichen Repo** (V19):

@@ -33,6 +33,7 @@ src/
   stores/running.js      Laufplaene, Laeufe, Import/Merge, Status-Export
   composables/useHistory.js  Spreadsheet-Daten, letzte Werte, Steigerungslogik
   composables/useAppUpdate.js  Update-Weg: Service Worker, Suchen, Einspielen
+  composables/useSpeicherSchutz.js  Bitte an den Browser, die Daten zu behalten
   components/layout/UpdateLeiste.vue  Leiste "Version x ist bereit" ueber allem
   components/shared/     Modal (Android-Back schliesst; folgt der Tastatur;
                          Slot "titel" fuer Titel mit Inhalt),
@@ -59,7 +60,8 @@ src/
                          planReihenfolge, radWerte (Vorwert ausserhalb des
                          Rasters nie still ersetzen), gewichtProSeite,
                          verlauf, auswertung, steigerung, deload, trainingGeraet,
-                         hantelBild, appUpdate, runPlanMerge, runMatch,
+                         hantelBild, appUpdate, syncAnzeige, runPlanMerge,
+                         runMatch,
                          laufEintrag, zyklusTag;
                          dazu runPlanSchema (Format),
                          intervalsApi (Browser + Node), exportData (CSV mit
@@ -103,6 +105,15 @@ npm run preview   # Build lokal testen (Port 4173)
 - **Offline-first:** Alle Reads aus IndexedDB. Writes gehen in IndexedDB und (wenn
   angemeldet) direkt nach Firestore; fehlgeschlagene Pushes landen in der `syncQueue`
   und werden nachgeholt (App-Start, online-Event, naechster Erfolg).
+- **Ohne Netz ist ein Push kein Fehler, er WARTET** (v2.22.0): `setDoc` kehrt
+  erst mit Netz zurueck. Darum nie in der Oberflaeche auf die Cloud warten —
+  `pushDelete` ist fertig, sobald der lokale Merker steht. Firestore hebt
+  wartende Schreibvorgaenge selbst auf dem Handy auf (ueberleben Neustarts).
+  Status und Zahl in den Einstellungen: Regeln und Texte NUR in
+  `utils/syncAnzeige.js` (Vertrag `scripts/syncanzeige-test.mjs`), gespeist aus
+  den Listenern (`fromCache`, `hasPendingWrites`) und der `syncQueue`.
+  "Alles hochgeladen" nur nach Bestaetigung vom Server. Hochgeladen wird nur
+  bei offener App.
 - **Kein Sync ohne Login** (Status `auth-required`, Banner im Tracking). Anonyme
   Alt-Sessions werden aktiv abgemeldet. KEINE Registrierung — Konten entstehen nur
   in der Firebase Console.
@@ -447,6 +458,10 @@ npm run preview   # Build lokal testen (Port 4173)
   Versionen und spielt GitHub Pages auf 127.0.0.1 nach (auf `*.localhost`
   registriert Chrome keinen Service Worker; dort zeigt Info dann einen
   Suchfehler — kein App-Fehler).
+- **Sync testen, ohne die echte Cloud anzufassen:**
+  `privat\browsertests\v222-test.mjs` laeuft mit Anmeldung gegen den lokalen
+  Firebase-Emulator (Projekt `demo-fittrack`, eigener Build per
+  `vite-emu.config.mjs`; Start steht im Kopf des Tests).
 - **Die Browser-Pane registriert auf `http://*.localhost` keine Service Worker**
   ("unknown error when fetching the script") — kein App-Fehler; Offline nur am Handy.
 - **Browser-Tests mit Testdaten nur auf einer frischen `*.localhost`-Subdomain**

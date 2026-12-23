@@ -229,12 +229,14 @@
             <span>Status</span>
             <span :style="syncStatus === 'error' ? { color: 'var(--color-danger)' } : null">{{ syncLabel }}</span>
           </div>
-          <div v-if="pendingPushCount > 0" class="about-row">
-            <span>Ausstehend</span>
-            <span :style="{ color: 'var(--color-danger)' }">
-              {{ pendingPushCount }} Aenderung(en) — wird automatisch nachgeholt
-            </span>
+          <!-- Was noch nicht in der Cloud ist (v2.22.0): Regeln und Texte in
+               utils/syncAnzeige.js -->
+          <div class="about-row">
+            <span>Hochladen</span>
+            <span class="hochladen-wert" :class="'ist-' + hochladen.ton" role="status">{{ hochladen.text }}</span>
           </div>
+          <p v-if="hochladen.hinweis" class="hochladen-hinweis">{{ hochladen.hinweis }}</p>
+          <p v-if="hochladen.diagnose" class="update-diagnose">{{ hochladen.diagnose }}</p>
           <div v-if="authUserEmail" class="about-row">
             <span>Konto</span>
             <span>{{ authUserEmail }}</span>
@@ -268,8 +270,12 @@
         </div>
         <div class="about-row">
           <span>Daten</span>
-          <span>Lokal (IndexedDB)</span>
+          <span>{{ DATEN_TEXT[speicherSchutz] }}</span>
         </div>
+        <p v-if="speicherSchutz === 'ungeschuetzt'" class="hochladen-hinweis">
+          Wird der Speicher sehr voll, darf der Browser sie löschen. Was schon
+          hochgeladen ist, kommt aus der Cloud zurück.
+        </p>
         <p
           v-if="updateAnzeige.text"
           class="update-status"
@@ -318,6 +324,8 @@ import {
   lastSyncAt,
   authUserEmail,
   pendingPushCount,
+  abgleichStand,
+  syncFehler,
   signIn,
   signOutSync,
   resyncAll,
@@ -331,6 +339,8 @@ import bildKatalog from '../data/uebungskatalog.json'
 import { STANDARD_UEBUNGEN } from '../data/standardUebungen.js'
 import { useAppUpdate } from '../composables/useAppUpdate.js'
 import { suchZeitText } from '../utils/appUpdate.js'
+import { hochladenAnzeige } from '../utils/syncAnzeige.js'
+import { speicherSchutz } from '../composables/useSpeicherSchutz.js'
 
 const authStore = useAuthStore()
 // Knoepfe An/Aus (An zuerst) fuer Steigern-Erinnerung und Hantel-Bildchen
@@ -355,6 +365,20 @@ function updateKnopf() {
   const aktion = updateAnzeige.value.knopf.aktion
   if (aktion === 'einspielen') update.einspielen()
   else if (aktion === 'suchen') update.suche({ vonHand: true })
+}
+
+const hochladen = computed(() => hochladenAnzeige({
+  status: syncStatus.value,
+  ausstehend: pendingPushCount.value,
+  abgleich: abgleichStand.value,
+  fehler: syncFehler.value
+}))
+
+// Geschuetzt = der Browser raeumt die Daten auch bei vollem Speicher nicht weg
+const DATEN_TEXT = {
+  geschuetzt: 'Auf diesem Gerät, geschützt',
+  ungeschuetzt: 'Auf diesem Gerät, nicht geschützt',
+  unbekannt: 'Auf diesem Gerät'
 }
 
 const loginEmail = ref('')
@@ -435,9 +459,9 @@ async function doBackupImport(event) {
 
 const syncLabel = computed(() => {
   const base = SYNC_LABELS[syncStatus.value] || syncStatus.value
-  return lastSyncAt.value
-    ? `${base} (${lastSyncAt.value.toLocaleTimeString('de-DE')})`
-    : base
+  if (!lastSyncAt.value) return base
+  const zeit = lastSyncAt.value.toLocaleTimeString('de-DE')
+  return syncStatus.value === 'synced' ? `${base} (${zeit})` : `${base} (zuletzt ${zeit})`
 })
 
 async function updateName(userId, event) {
@@ -823,6 +847,25 @@ onMounted(() => {
 }
 
 /* Update-Weg (v2.20.0) */
+.hochladen-wert {
+  text-align: right;
+}
+
+.hochladen-wert.ist-gut {
+  color: var(--color-success, #2e7d32);
+}
+
+.hochladen-wert.ist-fehler {
+  color: var(--color-danger);
+}
+
+.hochladen-hinweis {
+  padding-top: var(--space-xs);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-light);
+  line-height: 1.5;
+}
+
 .update-status {
   padding-top: var(--space-sm);
   font-size: var(--font-size-sm);

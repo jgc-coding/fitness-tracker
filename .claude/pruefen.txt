@@ -21,5 +21,6 @@ node ./scripts/steigerung-test.mjs
 node ./scripts/deload-test.mjs
 node ./scripts/hantelbild-test.mjs
 node ./scripts/appupdate-test.mjs
+node ./scripts/syncanzeige-test.mjs
 node ./scripts/pace-modell-test.mjs
 npm run build
