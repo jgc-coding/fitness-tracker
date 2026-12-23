@@ -1,7 +1,19 @@
-# Weitermachen — Stand 2026-12-03 (v2.21.1)
+# Weitermachen — Stand 2026-12-23 (v2.22.0)
 
 ## Stand
 
+- **v2.22.0 live (23.12.2026): ehrliche Sync-Anzeige** (Anlass: Gabriel
+  trainiert in der Woche nach dem 23.12. im Flugmodus). Einstellungen ->
+  Cloud-Sync zeigt "Offline" und die Zahl der wartenden Aenderungen,
+  "Alles hochgeladen" nur nach Bestaetigung vom Server; Fehler rot mit ID;
+  "Rueckgaengig" und Loeschen haengen ohne Netz nicht mehr; Bitte an den
+  Browser, die Daten zu behalten. Regeln in der CLAUDE.md und in
+  `src/utils/syncAnzeige.js`.
+- **Geprueft:** Gate gruen; neuer Browser-Test `v222-test.mjs` 37/37 mit
+  Anmeldung gegen den Firebase-Emulator (zwei Trainings im Flugmodus, harte
+  Neustarts, danach Handy und Cloud gleich); Regression v215, v216, v2171,
+  v218, v219, v220, v2211 gruen. **Nicht geprueft:** echtes Handy, und ob
+  Android den Speicherschutz gewaehrt (am PC lehnt Chrome ab).
 - **v2.21.1 live (03.12.2026): neue Uebungen kommen ohne Einstellungen auf
   alle Handys** (Wunsch Gabriel, Weg 1 von drei: Claude schreibt sie per
   Skript in die Cloud). Neu: `scripts/uebungen-anlegen.mjs` (Trockenlauf,
@@ -26,7 +38,8 @@
   im Gate und als Git-Hook. Sicherung des alten Stands:
   `privat\historie-vor-umschreiben-2026-12-03.bundle` (enthaelt die Namen,
   nie hochladen).
-- **Rueckkehrpunkte:** `c160f4e` (v2.21.1), `19e93d2` (vor v2.21.1),
+- **Rueckkehrpunkte:** `1421ae3` (v2.22.0), `2789c7d` (vor v2.22.0),
+  `c160f4e` (v2.21.1), `19e93d2` (vor v2.21.1),
   `76c60ac` (v2.21.0), `a13d6b9` (v2.20.1), `e0b4814` (vor v2.20.1),
   `aae7e16` (v2.20.0), `ae449eb` (vor v2.19.0), `60583bc` (v2.18.0),
   `fff294e` (v2.17.1), `3884fef` (v2.17.0), `81f8cf4` (v2.16.0), `c93e0cc`
@@ -53,8 +66,14 @@
   vorher `node node_modules/vite/bin/vite.js preview --port 4199 --strictPort`
   starten (lauscht nur auf ::1), danach beenden. `v2211-test`, `v220-test`,
   `v219-test`, `v218-test` und `v2171-test` starten ihren eigenen Server.
+- **`v222-test.mjs` braucht den Firebase-Emulator** (`firebase-tools@14`,
+  laeuft mit Java 17; ab Version 15 braucht er Java 21). Er lag im
+  Arbeitsordner der Sitzung und ist nicht fest installiert. Ports 4281/4282,
+  Start im Kopf des Tests.
+- **Browser-Tests einzeln oder hoechstens zu dritt starten:** zu viert lief
+  `v219-test` am 23.12. einmal rot und danach allein gruen.
 - **Browser-Tests liegen in `privat\browsertests\`** (gitignoriert, nur im
-  Hauptbaum): `v2211-test.mjs` (Knoepfe im Uebungskatalog der
+  Hauptbaum): `v222-test.mjs` (Flugmodus und Cloud), `v2211-test.mjs` (Knoepfe im Uebungskatalog der
   Einstellungen), `v220-test.mjs` (Update-Weg, gut 2 min), `v219-test.mjs`
   (Hantel-Bildchen), `v218-test.mjs` (Deload-Wochen, seit 01.12. mit
   Deload ueber das Volumen), `v2171-test.mjs` (Steigern-Erinnerung),
@@ -135,7 +154,9 @@
 - **Fuenf Trainings von user2 ohne einen Satz in der Cloud** (25.10.,
   27.10., 30.10., 12.11., 26.11., teils ueber zwei Stunden). Unklar, ob
   nichts gespeichert wurde oder das Hochladen haengt — Gabriel prueft am
-  Handy (siehe unten). Haengt es: V-Nummer und Diagnose.
+  Handy (siehe unten). Seit v2.22.0 zeigt die Zeile "Hochladen" in den
+  Einstellungen dieses Handys, ob etwas wartet oder scheitert (mit ID).
+  Haengt es: V-Nummer und Diagnose.
 - **Deload-Art je Person (I11), nur falls noetig:** Seit v2.20.1 zaehlen
   Deload-Saetze fuer alle drei. Hebt user1 oder user3 im Deload weniger
   Gewicht, saehe sie danach die leichten Werte als Vorschlag.
@@ -149,7 +170,8 @@
   **I10**, **I11** — Beschreibungen in `verbesserungen.md`.
 
 ## Was Gabriel selbst tun muss
-- [ ] Beide Handys auf 2.21.1 bringen (Leiste "Version x ist bereit" antippen; ein Handy noch unter 2.21.0 braucht einmal den alten Weg: App ganz schliessen, oeffnen, 30 s warten, ganz schliessen, oeffnen; Settings -> Info zeigt 2.21.1). Danach Handy-Test docs/tests/v2.21.0-handy.md (die Uebung ist schon angelegt, die Knoepfe in den Settings braucht es nicht mehr; verweist auf v2.20.1 und den ersten Block von v2.20.0) (seit 2026-12-01)
+- [ ] VOR der Woche im Flugmodus: Handy auf 2.22.0 bringen und docs/tests/v2.22.0-handy.md durchgehen (drei Minuten); danach Flugmodus aus und warten, bis "Alles hochgeladen" steht (seit 2026-12-23)
+- [ ] Beide Handys auf 2.22.0 bringen (Leiste "Version x ist bereit" antippen; ein Handy noch unter 2.21.0 braucht einmal den alten Weg: App ganz schliessen, oeffnen, 30 s warten, ganz schliessen, oeffnen; Settings -> Info zeigt 2.22.0). Danach Handy-Test docs/tests/v2.21.0-handy.md (die Uebung ist schon angelegt, die Knoepfe in den Settings braucht es nicht mehr; verweist auf v2.20.1 und den ersten Block von v2.20.0) (seit 2026-12-01)
 - [ ] In der History am Handy nachsehen, ob am 26.11. (Beine) Werte von user2 stehen — in der Cloud ist das Training leer (seit 2026-12-01)
 - [ ] Handy-Test v2.19.0: docs/tests/v2.19.0-handy.md (Hantel-Bildchen, Groesse am Handy beurteilen) (seit 2026-11-27)
 - [ ] Gerätetest v2.17.0: docs/tests/geraetetest-plan-steigern-erinnerung.md durchklicken (seit 2026-11-18)
