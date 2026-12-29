@@ -10,8 +10,9 @@
 - **v2.23.1 live (29.12.2026): "Update hakt" behoben** (V20). Regel in der
   CLAUDE.md ("Der Service Worker fasst Firestore nie an"). **Geprueft:** Gate
   gruen, neuer Browser-Test `v2231-test.mjs` (Update bei offener
-  Cloud-Verbindung), Regression v220, v2211, v219, v223 gruen. **Nicht
-  geprueft:** echtes Handy — zeigt sich beim Sprung von 2.23.1 auf eine neuere Version.
+  Cloud-Verbindung), Regression v220, v2211, v219, v223 gruen. **Am Handy
+  bestaetigt** (Gabriel 29.12.2026): Sprung von 2.23.1 auf 2.23.2 per Tipp
+  ohne Haken.
 - **v2.23.0 live (29.12.2026): Karte zeigt alle Saetze vom letzten Mal,
   Uebungen im Training verschieben, Vergleich passend zur Reihenfolge**
   (I12-I14, Freigabe Gabriel). Dazu flacherer Kopf und flachere Karten.
@@ -142,9 +143,7 @@
    Uebung, erst Gabriel fragen), dann `--jetzt`. Danach Gabriel bitten zu
    pruefen, ob sie auf beiden Handys ohne Knopf erscheint, das Bild nach dem
    Update. Keine Gabriel-Aufgabe "Standard-Uebungen laden" mehr anlegen.
-2. **Update-Weg am Handy:** beim ersten Update von 2.23.1 oder neuer aus Gabriel fragen, ob
-   "Aktualisieren" ohne Haken lief (`docs/tests/v2.20.0-handy.md`, zweiter
-   Block). Eine Probe-Version nur auf Gabriels Wort.
+2. **Update-Weg am Handy: bestaetigt** (Gabriel 29.12.2026, siehe Stand).
 3. **I10 Bulgarian-Bild ohne rutschenden Vorderfuss, nur auf Zuruf:** Prompts
    und Ergebnis in `docs/entwuerfe/bulgarian-split-squat-prompt.md`, Ideen
    fuer den naechsten Versuch in `docs/uebungsbilder-chatgpt.md`
@@ -201,7 +200,7 @@
   **I10**, **I11** — Beschreibungen in `verbesserungen.md`.
 
 ## Was Gabriel selbst tun muss
-- [ ] Alle Handys auf 2.23.2 bringen (hakt es ein letztes Mal: App ganz schliessen, neu oeffnen; Settings -> Info zeigt 2.23.2) und im naechsten Training docs/tests/v2.23.0-handy.md durchgehen (seit 2026-12-29)
+- [ ] Die uebrigen Handys auf 2.23.2 bringen, das von user2 ist fertig (hakt es ein letztes Mal: App ganz schliessen, neu oeffnen; Settings -> Info zeigt 2.23.2) und im naechsten Training docs/tests/v2.23.0-handy.md durchgehen (seit 2026-12-29)
 - [ ] VOR der Woche im Flugmodus: Handy auf 2.22.0 bringen und docs/tests/v2.22.0-handy.md durchgehen (drei Minuten); danach Flugmodus aus und warten, bis "Alles hochgeladen" steht (seit 2026-12-23)
 - [ ] Beide Handys auf 2.22.0 bringen (Leiste "Version x ist bereit" antippen; ein Handy noch unter 2.21.0 braucht einmal den alten Weg: App ganz schliessen, oeffnen, 30 s warten, ganz schliessen, oeffnen; Settings -> Info zeigt 2.22.0). Danach Handy-Test docs/tests/v2.21.0-handy.md (die Uebung ist schon angelegt, die Knoepfe in den Settings braucht es nicht mehr; verweist auf v2.20.1 und den ersten Block von v2.20.0) (seit 2026-12-01)
 - [ ] In der History am Handy nachsehen, ob am 26.11. (Beine) Werte von user2 stehen — in der Cloud ist das Training leer (seit 2026-12-01)
