@@ -306,7 +306,7 @@ export const useRunningStore = defineStore('running', () => {
   /** Nur selbst eingetragene Laeufe; mit Tombstone fuer den Cloud-Sync. */
   async function loescheLauf(id) {
     const lauf = await db.runSessions.get(id)
-    if (!darfLoeschen(lauf)) throw eingabeFehler(['Dieser Lauf laesst sich nicht loeschen.'])
+    if (!darfLoeschen(lauf)) throw eingabeFehler(['Dieser Lauf lässt sich nicht löschen.'])
     await db.runSessions.delete(id)
     sessions.value = sessions.value.filter(s => s.id !== id)
     await pushDelete('runSessions', id)
@@ -342,7 +342,7 @@ export const useRunningStore = defineStore('running', () => {
     try {
       data = typeof jsonText === 'string' ? JSON.parse(jsonText) : jsonText
     } catch (e) {
-      return { ok: false, errors: [`datei: Kein gueltiges JSON (${e.message})`], diff: null }
+      return { ok: false, errors: [`datei: Kein gültiges JSON (${e.message})`], diff: null }
     }
 
     const checked = validateRunPlanFile(data)
@@ -474,7 +474,7 @@ export const useRunningStore = defineStore('running', () => {
     const wanted = Array.isArray(userIds) ? userIds : [userIds]
 
     const zeilen = [
-      'FitTrack Lauf-Rueckmeldungen',
+      'FitTrack Lauf-Rückmeldungen',
       `Stand ${formatDate(heute)} · Zeitraum ${formatDate(von)} bis ${formatDate(heute)}`
     ]
     let gesamt = 0
@@ -492,7 +492,7 @@ export const useRunningStore = defineStore('running', () => {
       zeilen.push('')
       zeilen.push(`${nameOf(userId)}${plan ? ` — ${plan.name}` : ''}`)
       if (mitFeedback.length === 0) {
-        zeilen.push('  Keine Rueckmeldung in diesem Zeitraum.')
+        zeilen.push('  Keine Rückmeldung in diesem Zeitraum.')
       }
 
       for (const s of mitFeedback) {
@@ -521,13 +521,13 @@ export const useRunningStore = defineStore('running', () => {
       }
 
       if (ohneFeedback.length > 0) {
-        zeilen.push(`  Erledigt ohne Rueckmeldung: ${ohneFeedback.length}`)
+        zeilen.push(`  Erledigt ohne Rückmeldung: ${ohneFeedback.length}`)
       }
     }
 
     if (gesamt === 0) {
       zeilen.push('')
-      zeilen.push('Es gibt in diesem Zeitraum noch keine Rueckmeldungen.')
+      zeilen.push('Es gibt in diesem Zeitraum noch keine Rückmeldungen.')
     }
     return { text: zeilen.join('\n'), count: gesamt }
   }

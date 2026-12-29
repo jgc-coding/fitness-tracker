@@ -1,11 +1,11 @@
 export const MUSCLE_GROUPS = [
   { id: 'chest', label: 'Brust' },
-  { id: 'back', label: 'Ruecken' },
+  { id: 'back', label: 'Rücken' },
   { id: 'shoulders', label: 'Schultern' },
   { id: 'legs', label: 'Beine' },
   { id: 'arms', label: 'Arme' },
   { id: 'core', label: 'Core' },
-  { id: 'full_body', label: 'Ganzkoerper' }
+  { id: 'full_body', label: 'Ganzkörper' }
 ]
 
 export const EQUIPMENT_TYPES = [
@@ -14,7 +14,7 @@ export const EQUIPMENT_TYPES = [
   { id: 'cable', label: 'Kabelzug' },
   { id: 'machine_weight', label: 'Maschine (Gewichte)' },
   { id: 'machine_cable', label: 'Maschine (Kabel)' },
-  { id: 'bodyweight', label: 'Koerpergewicht' },
+  { id: 'bodyweight', label: 'Körpergewicht' },
   { id: 'kettlebell', label: 'Kettlebell' },
   { id: 'band', label: 'Widerstandsband' },
   { id: 'other', label: 'Sonstiges' }
@@ -34,6 +34,6 @@ export const USERS = [
 ]
 
 export const PLAN_TYPES = [
-  { id: 'weekly', label: 'Woechentlich', description: 'Jede Woche gleicher Plan' },
+  { id: 'weekly', label: 'Wöchentlich', description: 'Jede Woche gleicher Plan' },
   { id: 'alternating', label: 'Alternierend', description: 'Woche A/B im Wechsel' }
 ]

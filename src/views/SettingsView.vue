@@ -28,7 +28,7 @@
           <span class="user-label-id">Standard-Nutzer</span>
           <p class="settings-desc">
             Wer beim Eintragen der Gewichte und in der History zuerst
-            ausgewaehlt ist. Die Einstellung gilt nur auf diesem Geraet.
+            ausgewählt ist. Die Einstellung gilt nur auf diesem Gerät.
           </p>
           <div class="user-toggle">
             <button
@@ -47,14 +47,14 @@
         <!-- Saetze je Uebung und Person (Gabriel 26.09.2026): gesynct, gilt
              also auf allen Geraeten -->
         <div class="default-user">
-          <span class="user-label-id">Saetze je Uebung</span>
+          <span class="user-label-id">Sätze je Übung</span>
           <p class="settings-desc">
-            Bei 1 wird wie bisher ein Wert je Uebung eingetragen. Ab 2 erfasst
-            die Person jeden Satz einzeln. Die Einstellung gilt auf allen Geraeten.
+            Bei 1 wird wie bisher ein Wert je Übung eingetragen. Ab 2 erfasst
+            die Person jeden Satz einzeln. Die Einstellung gilt auf allen Geräten.
           </p>
           <div v-for="user in authStore.users" :key="user.id" class="satz-zeile">
             <span class="satz-name" :style="{ borderLeftColor: user.color }">{{ user.name }}</span>
-            <div class="user-toggle satz-auswahl" role="group" :aria-label="`Saetze je Uebung fuer ${user.name}`">
+            <div class="user-toggle satz-auswahl" role="group" :aria-label="`Sätze je Übung für ${user.name}`">
               <button
                 v-for="n in SATZZAHL_MAX"
                 :key="n"
@@ -76,11 +76,11 @@
           <p class="settings-desc">
             Die App erinnert ans Steigern, wenn eine Person dreimal nacheinander
             gleich geblieben ist oder beim letzten Mal oben im Wdh-Bereich war.
-            Die Einstellung gilt auf allen Geraeten.
+            Die Einstellung gilt auf allen Geräten.
           </p>
           <div v-for="user in authStore.users" :key="user.id" class="satz-zeile">
             <span class="satz-name" :style="{ borderLeftColor: user.color }">{{ user.name }}</span>
-            <div class="user-toggle satz-auswahl" role="group" :aria-label="`Steigern-Erinnerung fuer ${user.name}`">
+            <div class="user-toggle satz-auswahl" role="group" :aria-label="`Steigern-Erinnerung für ${user.name}`">
               <button
                 v-for="wahl in ERINNERUNG_WAHL"
                 :key="wahl.text"
@@ -101,15 +101,15 @@
         <div class="default-user">
           <span class="user-label-id">Hantel-Bildchen</span>
           <p class="settings-desc">
-            Ein kleines Bild vor den Kuerzeln hilft beim Merken:
+            Ein kleines Bild vor den Kürzeln hilft beim Merken:
             <UebungsName name="DB" immer /> ist die Kurzhantel (Dumbbell),
             <UebungsName name="BB" immer /> die Langhantel (Barbell). Es
-            erscheint, wenn eine der ausgewaehlten Personen es an hat. Die
-            Einstellung gilt auf allen Geraeten.
+            erscheint, wenn eine der ausgewählten Personen es an hat. Die
+            Einstellung gilt auf allen Geräten.
           </p>
           <div v-for="user in authStore.users" :key="user.id" class="satz-zeile">
             <span class="satz-name" :style="{ borderLeftColor: user.color }">{{ user.name }}</span>
-            <div class="user-toggle satz-auswahl" role="group" :aria-label="`Hantel-Bildchen fuer ${user.name}`">
+            <div class="user-toggle satz-auswahl" role="group" :aria-label="`Hantel-Bildchen für ${user.name}`">
               <button
                 v-for="wahl in ERINNERUNG_WAHL"
                 :key="wahl.text"
@@ -128,15 +128,15 @@
 
       <!-- Seed exercises -->
       <div class="card settings-card">
-        <h2 class="settings-title">Uebungskatalog</h2>
-        <p class="settings-desc">Neue Standard-Uebungen kommen von selbst auf alle Handys, ihr Bild mit dem naechsten Update. Fehlt trotzdem eine, holt dieser Knopf sie nach, ohne Doppelte. Geht nur mit Cloud-Anmeldung.</p>
+        <h2 class="settings-title">Übungskatalog</h2>
+        <p class="settings-desc">Neue Standard-Übungen kommen von selbst auf alle Handys, ihr Bild mit dem nächsten Update. Fehlt trotzdem eine, holt dieser Knopf sie nach, ohne Doppelte. Geht nur mit Cloud-Anmeldung.</p>
         <button class="btn btn-secondary btn-block" @click="seedExercises">
-          Standard-Uebungen laden
+          Standard-Übungen laden
         </button>
         <p v-if="seedMessage" class="seed-message">{{ seedMessage }}</p>
         <p class="settings-desc" style="margin-top: var(--space-md)">
-          Ordnet Uebungen anhand ihres Namens automatisch eine Zeichnung zu.
-          Bereits gesetzte, gueltige Bilder bleiben unangetastet.
+          Ordnet Übungen anhand ihres Namens automatisch eine Zeichnung zu.
+          Bereits gesetzte, gültige Bilder bleiben unangetastet.
         </p>
         <button class="btn btn-secondary btn-block" @click="assignImages" :disabled="assigningImages">
           {{ assigningImages ? 'Wird zugeordnet...' : 'Bilder automatisch zuordnen' }}
@@ -159,7 +159,7 @@
         <h2 class="settings-title">Backup</h2>
         <p class="settings-desc">
           Sichert alle Daten (beide Nutzer) als JSON-Datei. Der Import
-          ergaenzt und aktualisiert nur — vorhandene neuere Eintraege bleiben
+          ergänzt und aktualisiert nur — vorhandene neuere Einträge bleiben
           unangetastet.
         </p>
         <button class="btn btn-secondary btn-block" @click="doBackupExport">
@@ -195,7 +195,7 @@
         <template v-if="syncStatus === 'auth-required'">
           <p class="settings-desc">
             Melde dich mit dem gemeinsamen Fitness-Konto an, damit beide
-            Handys ihre Daten teilen. Ohne Anmeldung laeuft die App normal
+            Handys ihre Daten teilen. Ohne Anmeldung läuft die App normal
             weiter — nur eben ohne Abgleich.
           </p>
           <form @submit.prevent="doSignIn">
@@ -299,7 +299,7 @@
              Aenderungshinweis zurueck hierher — Vorlage und Historie in
              public/uebungsbilder/LIZENZ.md. -->
         <p class="bildnachweis">
-          Uebungsbilder und Muskelgrafik sind KI-generiert.
+          Übungsbilder und Muskelgrafik sind KI-generiert.
         </p>
         <!-- Hantel-Bildchen (v2.19.0): CC0 verlangt keinen Nachweis, die
              Projektregel nennt trotzdem jede ausgelieferte Bildquelle -->
@@ -398,10 +398,10 @@ const SYNC_LABELS = {
 // Firebase auth error codes -> readable German messages
 const LOGIN_ERRORS = {
   'auth/invalid-credential': 'E-Mail oder Passwort ist falsch.',
-  'auth/invalid-email': 'Das ist keine gueltige E-Mail-Adresse.',
+  'auth/invalid-email': 'Das ist keine gültige E-Mail-Adresse.',
   'auth/user-disabled': 'Dieses Konto wurde deaktiviert.',
   'auth/too-many-requests': 'Zu viele Versuche — bitte kurz warten.',
-  'auth/network-request-failed': 'Keine Verbindung — bitte spaeter erneut versuchen.'
+  'auth/network-request-failed': 'Keine Verbindung — bitte später erneut versuchen.'
 }
 
 async function doSignIn() {
@@ -448,7 +448,7 @@ async function doBackupImport(event) {
     await authStore.loadHantelBilder()
     resyncAll() // bringt neue lokale Daten in die Cloud (falls angemeldet)
     backupError.value = false
-    backupMessage.value = `Import fertig: ${imported} uebernommen, ${skipped} unveraendert.`
+    backupMessage.value = `Import fertig: ${imported} übernommen, ${skipped} unverändert.`
   } catch (e) {
     console.error('Backup import error:', e)
     backupError.value = true
@@ -486,7 +486,7 @@ async function seedExercises() {
     cloud = await holeCloudUebungen()
   } catch (e) {
     console.warn('[Fitness Tracker] [WARN] Standard-Uebungen nicht geladen, Cloud nicht erreichbar:', e?.code || e?.message)
-    seedMessage.value = 'Geht nur mit Cloud-Anmeldung und Internet — sonst entstehen doppelte Uebungen.'
+    seedMessage.value = 'Geht nur mit Cloud-Anmeldung und Internet — sonst entstehen doppelte Übungen.'
     setTimeout(() => { seedMessage.value = '' }, 6000)
     return
   }
@@ -503,9 +503,9 @@ async function seedExercises() {
   }
 
   if (added > 0) {
-    seedMessage.value = `${added} Uebungen hinzugefuegt!`
+    seedMessage.value = `${added} Übungen hinzugefügt!`
   } else {
-    seedMessage.value = 'Alle Uebungen bereits vorhanden.'
+    seedMessage.value = 'Alle Übungen bereits vorhanden.'
   }
 
   setTimeout(() => { seedMessage.value = '' }, 3000)

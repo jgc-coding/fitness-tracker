@@ -104,6 +104,13 @@ npm run build     # Produktions-Build nach /dist — so laeuft der Deploy
 npm run preview   # Build lokal testen (Port 4173)
 ```
 
+## Texte in der App
+- **Sichtbare Texte mit echten Umlauten** (v2.23.2), Kommentare, Logs und
+  Kennungen (`'laeuft'`, `saetze_<userId>`) ohne. Waechter
+  `scripts/umlaute-test.mjs` im Gate; schlaegt er bei einem richtigen Wort an
+  ("Mauer"), kommt es dort in `ERLAUBT`. Aendert sich ein Text, die
+  Browser-Tests in `privat\browsertests\` danach absuchen.
+
 ## Architektur: Kraft-Training
 - **Offline-first:** Alle Reads aus IndexedDB. Writes gehen in IndexedDB und (wenn
   angemeldet) direkt nach Firestore; fehlgeschlagene Pushes landen in der `syncQueue`

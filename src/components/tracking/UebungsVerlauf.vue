@@ -39,14 +39,14 @@
     </div>
 
     <p v-if="ladeFehler" class="verlauf-leer">
-      Der Verlauf liess sich nicht laden. Bitte die Ansicht schliessen und neu oeffnen.
+      Der Verlauf ließ sich nicht laden. Bitte die Ansicht schließen und neu öffnen.
     </p>
     <p v-else-if="!geladen" class="verlauf-leer">Lade ...</p>
     <div v-else-if="alleTage.length === 0" class="verlauf-leer">
-      Noch keine Eintraege fuer {{ nutzer?.name }} bei dieser Uebung.
+      Noch keine Einträge für {{ nutzer?.name }} bei dieser Übung.
     </div>
     <div v-else-if="punkte.length === 0" class="verlauf-leer">
-      <p>Keine Eintraege in diesem Zeitraum. Letzter Eintrag: {{ datumLang(alleTage[alleTage.length - 1].date) }}.</p>
+      <p>Keine Einträge in diesem Zeitraum. Letzter Eintrag: {{ datumLang(alleTage[alleTage.length - 1].date) }}.</p>
       <button type="button" class="btn btn-secondary" @click="zeitraum = 'alle'">Alle anzeigen</button>
     </div>
 
@@ -76,7 +76,7 @@
           <svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true">
             <line x1="1" y1="5" x2="23" y2="5" class="verlauf-linie verlauf-linie-1rm" :style="{ stroke: nutzer?.color }" />
           </svg>
-          geschaetztes 1RM
+          geschätztes 1RM
         </span>
       </div>
 
@@ -146,7 +146,7 @@
       </svg>
 
       <!-- Tabelle: alle Werte lesbar, juengste zuerst; Tipp markiert den Punkt -->
-      <h3 class="verlauf-abschnitt">Eintraege ({{ punkte.length }})</h3>
+      <h3 class="verlauf-abschnitt">Einträge ({{ punkte.length }})</h3>
       <ul class="verlauf-liste">
         <li
           v-for="(p, i) in listeNeuZuerst"
@@ -169,7 +169,7 @@
             :class="{ 'is-errechnet': zyklusAm(p.date).errechnet }"
           >{{ zyklusText(p.date) }}</div>
           <div v-if="p.saetze.length > 1 || ausgelassenAm(p.date).length" class="verlauf-zeile-saetze">
-            {{ p.saetze.length }} {{ p.saetze.length === 1 ? 'Satz' : 'Saetze' }}: {{ p.saetze.map(satzText).join(' · ') }}<template
+            {{ p.saetze.length }} {{ p.saetze.length === 1 ? 'Satz' : 'Sätze' }}: {{ p.saetze.map(satzText).join(' · ') }}<template
               v-if="ausgelassenAm(p.date).length"
             > · {{ satzListeText(ausgelassenAm(p.date)) }} ausgelassen</template>
           </div>
@@ -418,7 +418,7 @@ const diagrammBeschreibung = computed(() => {
   const letzter = punkte.value[n - 1]
   return `${einheit.value === 'kg' ? 'Gewichtsverlauf' : 'Wiederholungen'} von ${nutzer.value?.name}: ` +
     `${n} Trainingstage vom ${datumLang(erster.date)} bis ${datumLang(letzter.date)}, zuletzt ${wertText(letzter)}` +
-    (zeigtEinRM.value && letzter.e1rm !== null ? `, geschaetztes 1RM etwa ${einRMText(letzter)} kg` : '') +
+    (zeigtEinRM.value && letzter.e1rm !== null ? `, geschätztes 1RM etwa ${einRMText(letzter)} kg` : '') +
     '. Alle Werte stehen in der Liste darunter.'
 })
 </script>

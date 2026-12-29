@@ -74,20 +74,20 @@ export async function holeAktivitaeten(zugang, von, bis) {
     antwort = await fetch(url, { headers: { authorization: `Basic ${basicAuth(apiKey)}` } })
   } catch (e) {
     throw new IntervalsFehler(
-      'Offline oder Dienst nicht erreichbar. Der naechste Abgleich holt alles nach.',
+      'Offline oder Dienst nicht erreichbar. Der nächste Abgleich holt alles nach.',
       `Netzwerkfehler: ${e?.message || 'unbekannt'}`
     )
   }
 
   if (antwort.status === 401 || antwort.status === 403) {
     throw new IntervalsFehler(
-      'Schluessel oder Athleten-Id stimmen nicht.',
+      'Schlüssel oder Athleten-Id stimmen nicht.',
       `HTTP ${antwort.status}`
     )
   }
   if (!antwort.ok) {
     throw new IntervalsFehler(
-      'intervals.icu antwortet gerade nicht richtig. Bitte spaeter erneut versuchen.',
+      'intervals.icu antwortet gerade nicht richtig. Bitte später erneut versuchen.',
       `HTTP ${antwort.status}`
     )
   }
@@ -98,7 +98,7 @@ export async function holeAktivitaeten(zugang, von, bis) {
   } catch (e) {
     throw new IntervalsFehler(
       'Die Antwort von intervals.icu war unlesbar.',
-      `Kein gueltiges JSON: ${e?.message || 'unbekannt'}`
+      `Kein gültiges JSON: ${e?.message || 'unbekannt'}`
     )
   }
   if (!Array.isArray(daten)) {

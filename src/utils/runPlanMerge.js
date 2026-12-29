@@ -65,7 +65,7 @@ function pick(obj, fields) {
  */
 export function computeImportDiff(localPlans, localSessions, file, today = getToday(), now = new Date().toISOString()) {
   if (!file || file.format !== FORMAT_NAME || !Array.isArray(file.plans)) {
-    throw new Error('computeImportDiff: Die Datei wurde nicht geprueft (validateRunPlanFile zuerst aufrufen).')
+    throw new Error('computeImportDiff: Die Datei wurde nicht geprüft (validateRunPlanFile zuerst aufrufen).')
   }
 
   const plansToPut = []
@@ -225,11 +225,11 @@ export function computeImportDiff(localPlans, localSessions, file, today = getTo
 
 /** Ein Satz fuer die Vorschau, z.B. "3 neu · 41 aktualisiert · 12 erledigte bleiben". */
 export function describeDiff(summary) {
-  if (!summary || summary.unchanged) return 'Keine Aenderung — die Datei entspricht dem aktuellen Stand.'
+  if (!summary || summary.unchanged) return 'Keine Änderung — die Datei entspricht dem aktuellen Stand.'
   const parts = []
-  if (summary.plansNew) parts.push(`${summary.plansNew} ${plural(summary.plansNew, 'Plan', 'Plaene')} neu`)
-  if (summary.plansUpdated) parts.push(`${summary.plansUpdated} ${plural(summary.plansUpdated, 'Plan', 'Plaene')} aktualisiert`)
-  if (summary.sessionsNew) parts.push(`${summary.sessionsNew} ${plural(summary.sessionsNew, 'Lauf', 'Laeufe')} neu`)
+  if (summary.plansNew) parts.push(`${summary.plansNew} ${plural(summary.plansNew, 'Plan', 'Pläne')} neu`)
+  if (summary.plansUpdated) parts.push(`${summary.plansUpdated} ${plural(summary.plansUpdated, 'Plan', 'Pläne')} aktualisiert`)
+  if (summary.sessionsNew) parts.push(`${summary.sessionsNew} ${plural(summary.sessionsNew, 'Lauf', 'Läufe')} neu`)
   if (summary.sessionsUpdated) parts.push(`${summary.sessionsUpdated} aktualisiert`)
   if (summary.sessionsDeleted) parts.push(`${summary.sessionsDeleted} entfernt`)
   if (summary.sessionsProtected) parts.push(`${summary.sessionsProtected} erledigte bleiben`)

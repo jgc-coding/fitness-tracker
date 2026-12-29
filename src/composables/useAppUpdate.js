@@ -75,7 +75,7 @@ function beobachteDownload(reg) {
     if (sw.state === 'activated' && phase.value === 'laedt') phase.value = 'ruhe'
     if (sw.state === 'redundant' && phase.value === 'laedt') {
       phase.value = 'ruhe'
-      merkeFehler('neue Version nicht vollstaendig geladen', null, 'Download abgebrochen')
+      merkeFehler('neue Version nicht vollständig geladen', null, 'Download abgebrochen')
     }
   })
 }
@@ -146,8 +146,8 @@ export async function einspielen() {
   einspielenTimer = setTimeout(() => {
     if (phase.value !== 'einspielen') return
     phase.value = 'einspielen-fehler'
-    merkeFehler('keine Uebernahme der neuen Version', null,
-      `keine Uebernahme nach ${EINSPIELEN_FRIST_MS / 1000} s`)
+    merkeFehler('keine Übernahme der neuen Version', null,
+      `keine Übernahme nach ${EINSPIELEN_FRIST_MS / 1000} s`)
   }, EINSPIELEN_FRIST_MS)
   try {
     await einspielenAnSw?.()

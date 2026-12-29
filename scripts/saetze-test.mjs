@@ -312,10 +312,10 @@ pruefe('doppelte Satznummer: der spaeter eingetragene Satz',
 
 console.log('[saetze-test] Vorlesetext der Felder:')
 pruefe('letztes Mal und heute getrennt',
-  satzFelderText(satzFelder(3, [satz(1, 42.5, 6)], [], dreiGleich)) === 'Heute 42.5 × 6. Letztes Mal 40 × 8, 40 × 7. 1 von 3 Saetzen gespeichert')
+  satzFelderText(satzFelder(3, [satz(1, 42.5, 6)], [], dreiGleich)) === 'Heute 42.5 × 6. Letztes Mal 40 × 8, 40 × 7. 1 von 3 Sätzen gespeichert')
 pruefe('ausgelassene genannt',
-  satzFelderText(satzFelder(3, [satz(1, 40, 9), satz(2, 40, 8)], [3], dreiGleich)) === 'Heute 40 × 9, 40 × 8. 2 von 3 Saetzen gespeichert, 1 ausgelassen')
-pruefe('ohne Werte', satzFelderText(satzFelder(3, [], [], [])) === 'Noch keine Werte. 0 von 3 Saetzen gespeichert')
+  satzFelderText(satzFelder(3, [satz(1, 40, 9), satz(2, 40, 8)], [3], dreiGleich)) === 'Heute 40 × 9, 40 × 8. 2 von 3 Sätzen gespeichert, 1 ausgelassen')
+pruefe('ohne Werte', satzFelderText(satzFelder(3, [], [], [])) === 'Noch keine Werte. 0 von 3 Sätzen gespeichert')
 
 console.log('[saetze-test] Eine Einheit in einer Zeile:')
 pruefe('gleiches Gewicht einmal', einheitText(dreiGleich, 3) === '40× 8 · 8 · 7')

@@ -159,11 +159,11 @@ export function ordneZu(laeufe, sessions, optionen) {
 export function beschreibe(summary) {
   const teile = []
   if (summary.zugeordnet > 0) {
-    teile.push(summary.zugeordnet === 1 ? '1 Lauf abgeglichen' : `${summary.zugeordnet} Laeufe abgeglichen`)
+    teile.push(summary.zugeordnet === 1 ? '1 Lauf abgeglichen' : `${summary.zugeordnet} Läufe abgeglichen`)
   }
   if (summary.ergaenzt > 0) {
-    teile.push(summary.ergaenzt === 1 ? '1 ungeplanter Lauf ergaenzt' : `${summary.ergaenzt} ungeplante Laeufe ergaenzt`)
+    teile.push(summary.ergaenzt === 1 ? '1 ungeplanter Lauf ergänzt' : `${summary.ergaenzt} ungeplante Läufe ergänzt`)
   }
-  if (teile.length === 0) return 'Keine neuen Laeufe.'
+  if (teile.length === 0) return 'Keine neuen Läufe.'
   return `${teile.join(', ')}.`
 }

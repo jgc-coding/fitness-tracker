@@ -3,6 +3,19 @@
 Alle nennenswerten Aenderungen am Keto Hybrid Fitness Tracker.
 Format: Datum + Stichpunkte je Version (SemVer).
 
+## [2.23.2] — 2026-12-29
+
+### Geaendert
+- **Echte Umlaute in allen Texten der App** (I16): "Übung", "Sätze",
+  "nächsten" statt "Uebung", "Saetze", "naechsten" — auch auf den Knoepfen
+  des Sperrbildschirms, in den Fehlermeldungen und in der CSV-Kopfzeile.
+  Gespeicherte Daten und Kennungen sind unveraendert.
+
+### Intern
+- Neuer Waechter `scripts/umlaute-test.mjs` im Pruef-Gate, der alle
+  sichtbaren Texte liest (`scripts/lib/sichtbare-texte.mjs`).
+- Datenbank-Schema unveraendert.
+
 ## [2.23.1] — 2026-12-29
 
 Anlass: Gabriel meldet, dass "Aktualisieren" oft mit "Update hakt" endet.

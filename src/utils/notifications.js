@@ -25,7 +25,7 @@ export function showWorkoutNotification(dayTitle, exerciseLines, extra = {}) {
   // Vorrang; Android zeigt meist nur 2 Actions. "Oeffnen" ist verzichtbar,
   // weil ein Tap auf die Notification selbst die App oeffnet.
   const actions = (extra.actions || []).slice(0, 2)
-  if (actions.length < 2) actions.push({ action: 'open', title: 'Oeffnen' })
+  if (actions.length < 2) actions.push({ action: 'open', title: 'Öffnen' })
 
   // Close existing notification first
   dismissWorkoutNotification()

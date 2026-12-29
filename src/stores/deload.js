@@ -64,7 +64,7 @@ export const useDeloadStore = defineStore('deload', () => {
    */
   async function setzen(userIds, montag, an) {
     if (!istMontag(montag) || typeof an !== 'boolean' || !Array.isArray(userIds) || userIds.length === 0) {
-      throw new Error(`Deload ungueltig: ${JSON.stringify({ userIds, montag, an })}`)
+      throw new Error(`Deload ungültig: ${JSON.stringify({ userIds, montag, an })}`)
     }
     const updatedAt = new Date().toISOString()
     for (const userId of userIds) {

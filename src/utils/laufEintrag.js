@@ -72,8 +72,8 @@ export function pruefeEingabe(eingabe, maschinenNotiz = '') {
   const fehler = []
   const e = eingabe || {}
 
-  if (!isValidDateString(e.date)) fehler.push('Bitte ein Datum waehlen.')
-  if (!SPONTAN_ARTEN.some(t => t.id === e.type)) fehler.push('Bitte waehlen, was fuer ein Lauf es war.')
+  if (!isValidDateString(e.date)) fehler.push('Bitte ein Datum wählen.')
+  if (!SPONTAN_ARTEN.some(t => t.id === e.type)) fehler.push('Bitte wählen, was für ein Lauf es war.')
 
   const km = zahlOderNull(e.km)
   const minutes = zahlOderNull(e.minutes)
@@ -158,10 +158,10 @@ export function baueSpontanLauf(eingabe, optionen) {
  */
 export function ersetzeGeplantenLauf(geplant, eingabe, behandlung, optionen) {
   if (!geplant || geplant.unplanned === true) {
-    return { ok: false, fehler: ['Nur ein geplanter Lauf laesst sich ersetzen.'], neu: null, geplantUpdates: null }
+    return { ok: false, fehler: ['Nur ein geplanter Lauf lässt sich ersetzen.'], neu: null, geplantUpdates: null }
   }
   if (behandlung !== BEHANDLUNG_AUSGELASSEN && behandlung !== BEHANDLUNG_OFFEN) {
-    return { ok: false, fehler: ['Bitte waehlen, was mit dem geplanten Lauf passiert.'], neu: null, geplantUpdates: null }
+    return { ok: false, fehler: ['Bitte wählen, was mit dem geplanten Lauf passiert.'], neu: null, geplantUpdates: null }
   }
 
   const warErledigt = geplant.status === 'done'
@@ -207,7 +207,7 @@ export function ersetzeGeplantenLauf(geplant, eingabe, behandlung, optionen) {
  */
 export function bearbeiteSpontanLauf(lauf, eingabe) {
   if (!lauf || lauf.unplanned !== true) {
-    return { ok: false, fehler: ['Nur ein ungeplanter Lauf laesst sich so bearbeiten.'], updates: null }
+    return { ok: false, fehler: ['Nur ein ungeplanter Lauf lässt sich so bearbeiten.'], updates: null }
   }
   const geprueft = pruefeEingabe(eingabe, lauf.actual?.note || '')
   if (!geprueft.ok) return { ok: false, fehler: geprueft.fehler, updates: null }

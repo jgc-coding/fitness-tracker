@@ -109,7 +109,7 @@ async function handleQuickLog(userId, data) {
   // Meldung sagt es und behaelt nur "Workout beenden" und "Oeffnen".
   if (item && await istVeraltet(data.dbName, item.set)) {
     const [, mm, dd] = String(item.set.date).split('-')
-    data.error = 'Training vom ' + dd + '.' + mm + '. - bitte die App oeffnen.'
+    data.error = 'Training vom ' + dd + '.' + mm + '. - bitte die App öffnen.'
     data.queues = {}
     data.userOrder = []
     await showCompactNotification(data)
@@ -164,7 +164,7 @@ async function showCompactNotification(data) {
     const name = (data.userNames && data.userNames[userId]) || userId
     const q = (data.queues && data.queues[userId]) || []
     if (q.length > 0) {
-      lines.push(name + ': als Naechstes ' + q[0].label)
+      lines.push(name + ': als Nächstes ' + q[0].label)
       // Nur EIN Quick-Log-Knopf — Platz 2 gehoert "Workout beenden".
       // Gleiche Regel wie TrackingView.buildNotificationActions.
       if (actions.length === 0) {
@@ -178,7 +178,7 @@ async function showCompactNotification(data) {
   if (data.error) lines.unshift(data.error)
 
   const finalActions = actions.slice(0, 2)
-  if (finalActions.length < 2) finalActions.push({ action: 'open', title: 'Oeffnen' })
+  if (finalActions.length < 2) finalActions.push({ action: 'open', title: 'Öffnen' })
 
   await self.registration.showNotification(data.title || 'Workout', {
     body: lines.join('\n'),

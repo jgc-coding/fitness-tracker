@@ -92,7 +92,7 @@ function abgleich(laeufe, sessions, optionen = {}) {
   const schonDrin = session({ status: 'done', source: 'intervals', externalId: `${ATHLET}:i1` })
   const r = abgleich([lauf()], [schonDrin])
   equal('Regel 2: zweiter Abgleich aendert nichts', [r.patches.length, r.neue.length, r.summary.schonDa], [0, 0, 1])
-  equal('Regel 2: Text sagt es', r.text, 'Keine neuen Laeufe.')
+  equal('Regel 2: Text sagt es', r.text, 'Keine neuen Läufe.')
 }
 
 // --- Regel 5: fertige Laeufe werden nie zurueckgesetzt ------------------------
@@ -186,7 +186,7 @@ function abgleich(laeufe, sessions, optionen = {}) {
   equal('Ungeplant: Name der Aktivitaet als Titel', n.title, 'Feierabendrunde')
   equal('Ungeplant: keine Planwerte', n.planned, { km: null, minutes: null, loops: null })
   equal('Ungeplant: haengt am aktiven Plan', n.planId, 'plan-a')
-  equal('Ungeplant: Text nennt es', r.text, '1 ungeplanter Lauf ergaenzt.')
+  equal('Ungeplant: Text nennt es', r.text, '1 ungeplanter Lauf ergänzt.')
 }
 
 // --- Runden-Lauf: Gesamtzeit statt Bewegungszeit ------------------------------
@@ -217,8 +217,8 @@ function abgleich(laeufe, sessions, optionen = {}) {
     minutenFuer(lauf({ minutenBewegung: null, minutenGesamt: 61 }), 'easy'), 61)
   equal('zeitNotiz: ohne zweiten Wert leer', zeitNotiz(lauf({ minutenGesamt: null }), 'easy'), '')
   equal('beschreibe: beides', beschreibe({ zugeordnet: 2, ergaenzt: 1, schonDa: 0 }),
-    '2 Laeufe abgeglichen, 1 ungeplanter Lauf ergaenzt.')
-  equal('beschreibe: nichts', beschreibe({ zugeordnet: 0, ergaenzt: 0, schonDa: 3 }), 'Keine neuen Laeufe.')
+    '2 Läufe abgeglichen, 1 ungeplanter Lauf ergänzt.')
+  equal('beschreibe: nichts', beschreibe({ zugeordnet: 0, ergaenzt: 0, schonDa: 3 }), 'Keine neuen Läufe.')
 }
 
 // --- Zusammenspiel mit der echten Antwortform ---------------------------------

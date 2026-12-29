@@ -68,10 +68,10 @@ const hinweis = computed(() => {
   // Das Datum endet schon auf einen Punkt ("01.10.").
   if (quelle.value === 'errechnet' && herkunft) return herkunft
   if (quelle.value === 'eigen' && vorschlag.value && Number(props.modelValue) !== vorschlag.value.tag) {
-    return `Korrigiert — errechnet waere Tag ${vorschlag.value.tag}.`
+    return `Korrigiert — errechnet wäre Tag ${vorschlag.value.tag}.`
   }
   if (quelle.value === 'gespeichert') return 'Eingetragen. Optional.'
-  if (!hatWert.value) return 'Kein Eintrag in der Naehe zum Rechnen. Optional.'
+  if (!hatWert.value) return 'Kein Eintrag in der Nähe zum Rechnen. Optional.'
   return 'Optional.'
 })
 

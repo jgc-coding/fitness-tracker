@@ -54,7 +54,7 @@
           <table>
             <thead>
               <tr>
-                <th class="col-exercise sticky-col">Uebung</th>
+                <th class="col-exercise sticky-col">Übung</th>
                 <th class="col-max sticky-max">Max</th>
                 <!-- Tages-Detail (P12): Kopfzelle antippbar, Punkt markiert
                      Tage mit vorhandener Notiz oder Zyklustag -->
@@ -221,7 +221,7 @@
       <div class="export-options">
         <button class="card export-option" @click="doExport('csv')">
           <strong>CSV Export</strong>
-          <span>Fuer Excel / Google Sheets</span>
+          <span>Für Excel / Google Sheets</span>
         </button>
         <button class="card export-option" @click="doExport('json')">
           <strong>JSON Export</strong>

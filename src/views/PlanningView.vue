@@ -9,7 +9,7 @@
     <div class="container page-content">
       <EmptyState
         v-if="plansStore.plans.length === 0"
-        title="Keine Trainingsplaene"
+        title="Keine Trainingspläne"
         description="Erstelle deinen ersten Trainingsplan."
       >
         <button class="btn btn-primary" style="margin-top: 12px" @click="showCreatePlan = true">
@@ -24,7 +24,7 @@
             <div class="plan-header">
               <div>
                 <h2 class="plan-name">{{ plan.name }}</h2>
-                <span class="plan-type">{{ plan.type === 'weekly' ? 'Woechentlich' : 'Alternierend (A/B)' }}</span>
+                <span class="plan-type">{{ plan.type === 'weekly' ? 'Wöchentlich' : 'Alternierend (A/B)' }}</span>
               </div>
               <div class="plan-actions">
                 <button
@@ -152,11 +152,11 @@
                 {{ sortierFehler.text }}
               </p>
               <p v-else-if="(day.exercises || []).length > 1" class="sortier-hinweis">
-                Lange druecken und ziehen, um die Reihenfolge zu aendern
+                Lange drücken und ziehen, um die Reihenfolge zu ändern
               </p>
 
               <button class="btn btn-ghost btn-sm" @click="openExercisePicker(day)">
-                + Uebung hinzufuegen
+                + Übung hinzufügen
               </button>
             </div>
 
@@ -164,7 +164,7 @@
               class="btn btn-secondary btn-block"
               @click="addDay(plan)"
             >
-              + Trainingstag hinzufuegen
+              + Trainingstag hinzufügen
             </button>
           </div>
         </div>
@@ -191,7 +191,7 @@
       </div>
       <p v-if="tageFehler" class="sortier-hinweis fehler" role="alert">{{ tageFehler }}</p>
       <p v-else class="sortier-hinweis">
-        Zeile ziehen, um die Reihenfolge zu aendern. So stehen die Tage auch beim Trainingsstart.
+        Zeile ziehen, um die Reihenfolge zu ändern. So stehen die Tage auch beim Trainingsstart.
       </p>
       <button class="btn btn-primary btn-block tage-fertig" @click="showTageSortieren = false">
         Fertig
@@ -234,16 +234,16 @@
         Speichern
       </button>
       <button class="btn btn-secondary btn-block danger-text" @click="confirmDeletePlan">
-        Plan loeschen
+        Plan löschen
       </button>
     </Modal>
 
     <!-- Exercise Picker Modal -->
-    <Modal v-model="showExercisePicker" title="Uebung waehlen" fullHeight>
+    <Modal v-model="showExercisePicker" title="Übung wählen" fullHeight>
       <input
         v-model="pickerSearch"
         type="text"
-        placeholder="Uebung suchen..."
+        placeholder="Übung suchen..."
         class="search-input"
       />
       <div class="sort-tabs">
@@ -258,7 +258,7 @@
         </button>
       </div>
       <div v-if="pickerDiffCount !== 0" class="added-hint">
-        {{ pickerDiffCount > 0 ? `${pickerDiffCount} Uebung(en) hinzugefuegt` : `${-pickerDiffCount} Uebung(en) entfernt` }}
+        {{ pickerDiffCount > 0 ? `${pickerDiffCount} Übung(en) hinzugefügt` : `${-pickerDiffCount} Übung(en) entfernt` }}
       </div>
       <div class="swap-list">
         <template v-for="group in groupedPickerExercises" :key="group.label">
@@ -280,7 +280,7 @@
       </div>
       <div class="picker-footer">
         <button class="btn btn-primary btn-block" @click="finishPicker">
-          Fertig ({{ pickerSelectedIds.length }} ausgewaehlt)
+          Fertig ({{ pickerSelectedIds.length }} ausgewählt)
         </button>
       </div>
     </Modal>
@@ -291,13 +291,13 @@
       <input
         v-model="altSearch"
         type="text"
-        placeholder="Uebung suchen..."
+        placeholder="Übung suchen..."
         class="search-input"
       />
       <div class="alt-hint" :class="{ 'at-max': altSelectedIds.length >= MAX_ALTERNATIVEN }">
         {{ altSelectedIds.length >= MAX_ALTERNATIVEN
-          ? 'Maximum erreicht (4 Alternativen) — erst eine abwaehlen'
-          : `${altSelectedIds.length} von ${MAX_ALTERNATIVEN} Alternativen ausgewaehlt` }}
+          ? 'Maximum erreicht (4 Alternativen) — erst eine abwählen'
+          : `${altSelectedIds.length} von ${MAX_ALTERNATIVEN} Alternativen ausgewählt` }}
       </div>
       <div class="swap-list">
         <template v-for="group in groupedAltExercises" :key="group.label">
@@ -322,7 +322,7 @@
       </div>
       <div class="picker-footer">
         <button class="btn btn-primary btn-block" @click="finishAltPicker">
-          Fertig ({{ altSelectedIds.length }} ausgewaehlt)
+          Fertig ({{ altSelectedIds.length }} ausgewählt)
         </button>
       </div>
     </Modal>
@@ -359,7 +359,7 @@ const pickerSortBy = ref('name') // 'name' | 'muscle' | 'equipment'
 const sortOptions = [
   { id: 'name', label: 'A–Z' },
   { id: 'muscle', label: 'Muskelgruppe' },
-  { id: 'equipment', label: 'Geraet' }
+  { id: 'equipment', label: 'Gerät' }
 ]
 
 const filteredPickerExercises = computed(() => {
@@ -431,7 +431,7 @@ async function savePlanEdit() {
 }
 
 async function confirmDeletePlan() {
-  if (confirm('Plan wirklich loeschen? Alle Trainingstage werden ebenfalls geloescht.')) {
+  if (confirm('Plan wirklich löschen? Alle Trainingstage werden ebenfalls gelöscht.')) {
     await plansStore.deletePlan(editPlanId.value)
     showEditPlan.value = false
   }
@@ -454,7 +454,7 @@ async function updateDayTitle(day, event) {
 }
 
 async function deleteDay(dayId) {
-  if (confirm('Trainingstag loeschen?')) {
+  if (confirm('Trainingstag löschen?')) {
     await plansStore.deleteTrainingDay(dayId)
   }
 }
@@ -562,7 +562,7 @@ const groupedAltExercises = computed(() => {
     result.push({ label: `Gleiche Muskelgruppe (${getMuscleLabel(base.muscleGroup)})`, items: same })
   }
   if (rest.length) {
-    result.push({ label: same.length ? 'Weitere Uebungen' : '', items: rest })
+    result.push({ label: same.length ? 'Weitere Übungen' : '', items: rest })
   }
   return result
 })
@@ -829,7 +829,7 @@ function oeffneTageSortieren(plan) {
 
 function anzahlUebungen(day) {
   const n = (day.exercises || []).length
-  return n === 1 ? '1 Uebung' : `${n} Uebungen`
+  return n === 1 ? '1 Übung' : `${n} Übungen`
 }
 
 function tagZeilenStil(idx) {

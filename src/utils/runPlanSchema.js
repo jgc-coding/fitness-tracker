@@ -24,7 +24,7 @@ export const RUN_SESSION_TYPES = [
   { id: 'backtoback', label: 'Back-to-back', symbol: '👣', needsPlanned: true },
   { id: 'loops', label: 'Runden', symbol: '🔄', needsPlanned: true },
   { id: 'tempo', label: 'Tempo', symbol: '⚡', needsPlanned: true },
-  { id: 'hills', label: 'Huegel', symbol: '⛰️', needsPlanned: true },
+  { id: 'hills', label: 'Hügel', symbol: '⛰️', needsPlanned: true },
   { id: 'walk', label: 'Gehen', symbol: '🚶', needsPlanned: true },
   { id: 'strength', label: 'Kraft', symbol: '🏋️', needsPlanned: false },
   { id: 'race', label: 'Wettkampf', symbol: '🏁', needsPlanned: false },
@@ -61,10 +61,10 @@ export const TARGET_LABEL_MAX = 24
  * ist subjektiv gemeint ("wie hat es sich angefuehlt"), nicht per Puls berechnet.
  */
 export const RUN_EFFORT_SCALE = [
-  { value: 1, label: 'sehr locker', hint: 'koennte ewig so weiterlaufen' },
-  { value: 2, label: 'locker', hint: 'angenehm, Reden faellt leicht' },
-  { value: 3, label: 'mittel', hint: 'spuerbar, aber gut kontrolliert' },
-  { value: 4, label: 'hart', hint: 'Reden faellt schwer, hat gekostet' },
+  { value: 1, label: 'sehr locker', hint: 'könnte ewig so weiterlaufen' },
+  { value: 2, label: 'locker', hint: 'angenehm, Reden fällt leicht' },
+  { value: 3, label: 'mittel', hint: 'spürbar, aber gut kontrolliert' },
+  { value: 4, label: 'hart', hint: 'Reden fällt schwer, hat gekostet' },
   { value: 5, label: 'maximal', hint: 'alles gegeben, mehr ging nicht' }
 ]
 
@@ -160,7 +160,7 @@ function validateTargets(raw, S, err) {
   }
   if (raw.length === 0) return null
   if (raw.length > TARGETS_MAX) {
-    err(`${S}.targets`, `hoechstens ${TARGETS_MAX} Vorgaben je Lauf, gefunden ${raw.length}`)
+    err(`${S}.targets`, `höchstens ${TARGETS_MAX} Vorgaben je Lauf, gefunden ${raw.length}`)
     return null
   }
 
@@ -174,7 +174,7 @@ function validateTargets(raw, S, err) {
 
     let label = typeof entry.label === 'string' ? entry.label.trim() : ''
     if (label.length > TARGET_LABEL_MAX) {
-      err(`${T}.label`, `hoechstens ${TARGET_LABEL_MAX} Zeichen, sonst passt es nicht ins Lauf-Blatt`)
+      err(`${T}.label`, `höchstens ${TARGET_LABEL_MAX} Zeichen, sonst passt es nicht ins Lauf-Blatt`)
       label = label.slice(0, TARGET_LABEL_MAX)
     }
 
@@ -189,7 +189,7 @@ function validateTargets(raw, S, err) {
     if ((hr.hrFrom === null) !== (hr.hrTo === null)) {
       err(T, 'ein Pulsbereich braucht beide Grenzen (hrFrom und hrTo) oder keine')
     } else if (hr.hrFrom !== null && hr.hrFrom > hr.hrTo) {
-      err(T, `Pulsbereich laeuft rueckwaerts (${hr.hrFrom} bis ${hr.hrTo})`)
+      err(T, `Pulsbereich läuft rückwärts (${hr.hrFrom} bis ${hr.hrTo})`)
     }
 
     const pace = { paceFrom: null, paceTo: null }
@@ -205,7 +205,7 @@ function validateTargets(raw, S, err) {
     if ((pace.paceFrom === null) !== (pace.paceTo === null)) {
       err(T, 'ein Tempobereich braucht beide Grenzen (paceFrom und paceTo) oder keine')
     } else if (pace.paceFrom !== null && pace.paceFrom > pace.paceTo) {
-      err(T, `Tempobereich laeuft rueckwaerts — paceFrom ist die SCHNELLERE Grenze (${entry.paceFrom} bis ${entry.paceTo})`)
+      err(T, `Tempobereich läuft rückwärts — paceFrom ist die SCHNELLERE Grenze (${entry.paceFrom} bis ${entry.paceTo})`)
     }
 
     if (hr.hrFrom === null && pace.paceFrom === null) {
@@ -236,7 +236,7 @@ export function validateRunPlanFile(input) {
   const err = (path, message) => errors.push(`${path}: ${message}`)
 
   if (!isPlainObject(input)) {
-    return { ok: false, errors: ['datei: Die Datei enthaelt kein JSON-Objekt.'], value: null }
+    return { ok: false, errors: ['datei: Die Datei enthält kein JSON-Objekt.'], value: null }
   }
   if (input.format !== FORMAT_NAME) {
     err('format', `erwartet "${FORMAT_NAME}", gefunden ${JSON.stringify(input.format)}`)
@@ -283,7 +283,7 @@ export function validateRunPlanFile(input) {
       if (rawPlan.goal.date === null || rawPlan.goal.date === undefined || rawPlan.goal.date === '') {
         goal.date = null
       } else if (!isValidDateString(rawPlan.goal.date)) {
-        err(`${P}.goal.date`, 'kein gueltiges Datum (YYYY-MM-DD)')
+        err(`${P}.goal.date`, 'kein gültiges Datum (YYYY-MM-DD)')
       } else goal.date = rawPlan.goal.date
       goal.target = typeof rawPlan.goal.target === 'string' ? rawPlan.goal.target : ''
     }
@@ -307,8 +307,8 @@ export function validateRunPlanFile(input) {
         if (!isNonEmptyString(rawPhase.name)) err(`${F}.name`, 'fehlt oder ist leer')
         const fromOk = isValidDateString(rawPhase.from)
         const toOk = isValidDateString(rawPhase.to)
-        if (!fromOk) err(`${F}.from`, 'kein gueltiges Datum (YYYY-MM-DD)')
-        if (!toOk) err(`${F}.to`, 'kein gueltiges Datum (YYYY-MM-DD)')
+        if (!fromOk) err(`${F}.from`, 'kein gültiges Datum (YYYY-MM-DD)')
+        if (!toOk) err(`${F}.to`, 'kein gültiges Datum (YYYY-MM-DD)')
         if (fromOk && toOk && rawPhase.from > rawPhase.to) {
           err(F, `Beginn ${rawPhase.from} liegt nach dem Ende ${rawPhase.to}`)
         }
@@ -336,7 +336,7 @@ export function validateRunPlanFile(input) {
           return
         }
         if (!isValidDateString(rawWeek.start)) {
-          err(`${W}.start`, 'kein gueltiges Datum (YYYY-MM-DD)')
+          err(`${W}.start`, 'kein gültiges Datum (YYYY-MM-DD)')
         } else if (!isMonday(rawWeek.start)) {
           err(`${W}.start`, `${rawWeek.start} ist kein Montag (Wochen beginnen montags)`)
         } else if (weekStarts.has(rawWeek.start)) {
@@ -411,7 +411,7 @@ function validateSession(raw, S, err, sessionIds, rawPlan) {
   else if (sessionIds.has(raw.id)) err(`${S}.id`, `Kennung "${raw.id}" kommt in der Datei mehrfach vor`)
   else sessionIds.add(raw.id)
 
-  if (!isValidDateString(raw.date)) err(`${S}.date`, 'kein gueltiges Datum (YYYY-MM-DD)')
+  if (!isValidDateString(raw.date)) err(`${S}.date`, 'kein gültiges Datum (YYYY-MM-DD)')
 
   if (!TYPE_IDS.includes(raw.type)) {
     err(`${S}.type`, `unbekannte Lauf-Art ${JSON.stringify(raw.type)} (erlaubt: ${TYPE_IDS.join(', ')})`)
@@ -501,7 +501,7 @@ function validateSession(raw, S, err, sessionIds, rawPlan) {
 
   let originalDate = null
   if (raw.originalDate !== undefined && raw.originalDate !== null && raw.originalDate !== '') {
-    if (!isValidDateString(raw.originalDate)) err(`${S}.originalDate`, 'kein gueltiges Datum (YYYY-MM-DD)')
+    if (!isValidDateString(raw.originalDate)) err(`${S}.originalDate`, 'kein gültiges Datum (YYYY-MM-DD)')
     else originalDate = raw.originalDate
   }
 

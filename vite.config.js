@@ -55,7 +55,7 @@ export default defineConfig({
         id: '/fitness-tracker/',
         name: 'Keto Hybrid Fitness Tracker',
         short_name: 'FitTrack',
-        description: 'Kraftsport Tracker fuer zwei',
+        description: 'Kraftsport Tracker für zwei',
         theme_color: '#911f2f',
         background_color: '#f3f6f7',
         display: 'standalone',

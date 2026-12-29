@@ -7,7 +7,7 @@
     class="muscle-map"
     :style="{ width: size + 'px', height: hoehe + 'px' }"
     role="img"
-    aria-label="Muskelgrafik: Vorderseite und Rueckseite"
+    aria-label="Muskelgrafik: Vorderseite und Rückseite"
   >
     <img class="grundfigur" :src="grundfigurUrl" alt="" draggable="false" />
     <span

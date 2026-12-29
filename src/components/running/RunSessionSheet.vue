@@ -157,7 +157,7 @@
           Erledigt
         </button>
         <button v-else class="btn btn-primary btn-block" @click="openFeedback">
-          {{ session.feedback ? 'Rueckmeldung aendern' : 'Wie war es?' }}
+          {{ session.feedback ? 'Rückmeldung ändern' : 'Wie war es?' }}
         </button>
         <button v-if="session.unplanned" class="btn btn-secondary btn-block" @click="mode = 'bearbeiten'">
           Bearbeiten
@@ -175,7 +175,7 @@
           class="btn btn-ghost btn-block"
           @click="doReset"
         >
-          Zurueck auf geplant
+          Zurück auf geplant
         </button>
       </div>
 

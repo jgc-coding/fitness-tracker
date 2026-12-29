@@ -11,7 +11,7 @@
       <input
         v-model="search"
         type="text"
-        placeholder="Uebung suchen..."
+        placeholder="Übung suchen..."
         class="search-input"
       />
 
@@ -22,25 +22,25 @@
           <option v-for="m in muscleGroups" :key="m.id" :value="m.id">{{ m.label }}</option>
         </select>
         <select v-model="filterEquipment" class="filter-select">
-          <option value="">Alle Geraete</option>
+          <option value="">Alle Geräte</option>
           <option v-for="e in equipmentTypes" :key="e.id" :value="e.id">{{ e.label }}</option>
         </select>
       </div>
 
       <EmptyState
         v-if="!loading && filteredExercises.length === 0 && exercises.length === 0"
-        title="Keine Uebungen"
-        description="Fuege deine erste Uebung hinzu."
+        title="Keine Übungen"
+        description="Füge deine erste Übung hinzu."
       >
         <button class="btn btn-primary" style="margin-top: 12px" @click="showAddExercise = true">
-          Uebung hinzufuegen
+          Übung hinzufügen
         </button>
       </EmptyState>
 
       <EmptyState
         v-else-if="filteredExercises.length === 0"
         title="Keine Ergebnisse"
-        description="Keine Uebungen gefunden fuer diese Filter."
+        description="Keine Übungen gefunden für diese Filter."
       />
 
       <!-- Exercise list -->
@@ -69,33 +69,33 @@
       </div>
 
       <div v-if="exercises.length > 0" class="exercise-count">
-        {{ filteredExercises.length }} von {{ exercises.length }} Uebungen
+        {{ filteredExercises.length }} von {{ exercises.length }} Übungen
       </div>
     </div>
 
     <!-- Add Exercise Modal -->
-    <Modal v-model="showAddExercise" title="Neue Uebung">
+    <Modal v-model="showAddExercise" title="Neue Übung">
       <div class="form-group">
         <label>Name</label>
-        <input v-model="newExerciseName" type="text" class="form-input" placeholder="z.B. Bankdruecken" />
+        <input v-model="newExerciseName" type="text" class="form-input" placeholder="z.B. Bankdrücken" />
       </div>
       <div class="form-group">
         <label>Muskelgruppe</label>
         <select v-model="newExerciseMuscle" class="form-input">
-          <option value="">Waehlen...</option>
+          <option value="">Wählen...</option>
           <option v-for="m in muscleGroups" :key="m.id" :value="m.id">{{ m.label }}</option>
         </select>
       </div>
       <div class="form-group">
         <label>Equipment</label>
         <select v-model="newExerciseEquipment" class="form-input">
-          <option value="">Waehlen...</option>
+          <option value="">Wählen...</option>
           <option v-for="e in equipmentTypes" :key="e.id" :value="e.id">{{ e.label }}</option>
         </select>
       </div>
       <div class="form-group">
         <label>Notizen (optional)</label>
-        <input v-model="newExerciseNotes" type="text" class="form-input" placeholder="z.B. langsame Ausfuehrung" />
+        <input v-model="newExerciseNotes" type="text" class="form-input" placeholder="z.B. langsame Ausführung" />
       </div>
       <div class="form-group">
         <label>Bild</label>
@@ -110,12 +110,12 @@
         @click="saveNewExercise"
         :disabled="!newExerciseName || !newExerciseMuscle || !newExerciseEquipment"
       >
-        Hinzufuegen
+        Hinzufügen
       </button>
     </Modal>
 
     <!-- Edit Exercise Modal -->
-    <Modal v-model="showEditExercise" title="Uebung bearbeiten">
+    <Modal v-model="showEditExercise" title="Übung bearbeiten">
       <div class="form-group">
         <label>Name</label>
         <input v-model="editName" type="text" class="form-input" />
@@ -156,7 +156,7 @@
         Speichern
       </button>
       <button class="btn btn-secondary btn-block danger-text" @click="confirmDeleteExercise">
-        Loeschen
+        Löschen
       </button>
     </Modal>
 
@@ -277,8 +277,8 @@ async function confirmDeleteExercise() {
   // weil Zeilen dort nur aus dem Katalog entstehen (Saetze bleiben in der DB).
   const usageCount = await db.setLogs.filter(s => s.exerciseId === editId.value).count()
   const frage = usageCount > 0
-    ? `Diese Uebung hat ${usageCount} Trainingseintraege. Beim Loeschen verschwinden sie aus History und Export. Trotzdem loeschen?`
-    : 'Uebung wirklich loeschen?'
+    ? `Diese Übung hat ${usageCount} Trainingseinträge. Beim Löschen verschwinden sie aus History und Export. Trotzdem löschen?`
+    : 'Übung wirklich löschen?'
   if (confirm(frage)) {
     await deleteExercise(editId.value)
     showEditExercise.value = false

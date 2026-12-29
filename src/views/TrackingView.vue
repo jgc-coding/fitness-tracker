@@ -33,13 +33,13 @@
             @click="startWorkout(day)"
           >
             <span class="day-title">{{ day.title }}</span>
-            <span class="day-exercises">{{ day.exercises.length }} Uebungen</span>
+            <span class="day-exercises">{{ day.exercises.length }} Übungen</span>
           </button>
 
           <!-- Individual training — always available, independent of the plan -->
           <button class="card day-card day-card-custom" @click="openCustomPicker">
             <span class="day-title">Individuelles Training</span>
-            <span class="day-exercises">Uebungen frei waehlen</span>
+            <span class="day-exercises">Übungen frei wählen</span>
           </button>
         </div>
 
@@ -107,7 +107,7 @@
                dem Titel). Tipp oeffnet den Dialog. -->
           <button
             class="user-avatare"
-            :aria-label="`Wer trainiert: ${aktiveNamen}. Tippen zum Aendern`"
+            :aria-label="`Wer trainiert: ${aktiveNamen}. Tippen zum Ändern`"
             :title="`Wer trainiert: ${aktiveNamen}`"
             @click="showUserSelect = true"
           >
@@ -190,7 +190,7 @@
                     class="star-btn"
                     :class="{ active: karte.istStandard }"
                     :aria-pressed="karte.istStandard"
-                    title="Diese Uebung als Standard fuer alle merken"
+                    title="Diese Übung als Standard für alle merken"
                     @click.stop="merkeStandard(karte.index)"
                   >&#9733;</button>
                 </div>
@@ -201,7 +201,7 @@
                  29.12.2026). Der Plan bleibt, wie er ist. -->
             <button
               class="btn-icon karten-griff"
-              aria-label="Uebung tauschen, gedrueckt halten und ziehen zum Verschieben"
+              aria-label="Übung tauschen, gedrückt halten und ziehen zum Verschieben"
               title="Tippen: tauschen. Halten und ziehen: verschieben"
               @click.stop="openSwap(karte.index)"
               @touchstart.passive="starteZiehen($event, karte.index)"
@@ -314,11 +314,11 @@
         <div class="workout-werkzeuge">
           <button
             class="btn btn-secondary werkzeug-btn werkzeug-haupt"
-            aria-label="Uebung hinzufuegen"
+            aria-label="Übung hinzufügen"
             @click="showQuickAdd = true"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            Uebung
+            Übung
           </button>
           <button
             class="btn btn-secondary werkzeug-btn"
@@ -387,11 +387,11 @@
              in DIESEM Satz geschafft hat. Ein Satz: die Empfehlung wie bisher. -->
         <div v-if="pickerSlots > 1 && pickerLetztesMal" class="picker-rec">
           Letztes Mal, Satz {{ pickerSatz }}: {{ pickerLetztesMal.weight }}kg<template v-if="pickerLetztesMal.reps != null"> x {{ pickerLetztesMal.reps }}</template>
-          <span v-if="pickerQuelle === 'vorschlag' && pickerShouldIncrease" class="increase-hint"> &#8593; erhoeht</span>
+          <span v-if="pickerQuelle === 'vorschlag' && pickerShouldIncrease" class="increase-hint"> &#8593; erhöht</span>
         </div>
         <div v-else-if="pickerSlots <= 1 && pickerRecommendation" class="picker-rec">
           Empfehlung: {{ pickerRecommendation.weight }}kg<template v-if="pickerLastReps != null"> x {{ pickerLastReps }}</template>
-          <span v-if="pickerShouldIncrease" class="increase-hint"> &#8593; erhoeht</span>
+          <span v-if="pickerShouldIncrease" class="increase-hint"> &#8593; erhöht</span>
         </div>
 
         <!-- Uebung liegt heute anders als letztes Mal: der Wert aus dieser
@@ -480,7 +480,7 @@
             <span v-if="!rueckgaengig.fehler" :key="rueckgaengig.nr" class="rueckgaengig-zeit" aria-hidden="true"></span>
           </div>
           <p v-else-if="authStore.activeUsers.length > 1" class="picker-hint">
-            Tippe oben auf einen Namen, um fuer diese Person einzutragen.
+            Tippe oben auf einen Namen, um für diese Person einzutragen.
           </p>
         </div>
       </div>
@@ -546,7 +546,7 @@
     </Modal>
 
     <!-- Day Selector Modal -->
-    <Modal v-model="showDaySelector" title="Trainingstag waehlen">
+    <Modal v-model="showDaySelector" title="Trainingstag wählen">
       <div class="day-cards">
         <button
           v-for="day in availableDays"
@@ -555,18 +555,18 @@
           @click="switchDay(day)"
         >
           <span class="day-title">{{ day.title }}</span>
-          <span class="day-exercises">{{ day.exercises.length }} Uebungen</span>
+          <span class="day-exercises">{{ day.exercises.length }} Übungen</span>
         </button>
       </div>
     </Modal>
 
     <!-- Exercise Swap Modal -->
-    <Modal v-model="showSwapModal" title="Uebung tauschen" fullHeight>
+    <Modal v-model="showSwapModal" title="Übung tauschen" fullHeight>
       <!-- Schritt 2: nur heute oder dauerhaft in den Plan uebernehmen? -->
       <div v-if="swapTargetId" class="swap-confirm">
         <p class="swap-confirm-text">
           <strong><UebungsName :name="getExerciseName(swapTargetId)" /></strong> statt
-          <UebungsName :name="swapOriginalName" /> — nur fuer heute oder dauerhaft im Plan?
+          <UebungsName :name="swapOriginalName" /> — nur für heute oder dauerhaft im Plan?
         </p>
         <button class="btn btn-primary btn-block" @click="applySwap(false)">Nur heute</button>
         <button
@@ -581,7 +581,7 @@
 
       <!-- Schritt 1: Ersatz waehlen — gleiche Muskelgruppe zuerst -->
       <template v-else>
-        <input v-model="swapSearch" type="text" placeholder="Uebung suchen..." class="search-input" />
+        <input v-model="swapSearch" type="text" placeholder="Übung suchen..." class="search-input" />
         <div class="swap-list">
           <template v-for="section in swapSections" :key="section.label">
             <div v-if="section.items.length && section.label" class="swap-section-label">{{ section.label }}</div>
@@ -595,8 +595,8 @@
     </Modal>
 
     <!-- Quick Add Exercise Modal — passende Muskelgruppen zuerst -->
-    <Modal v-model="showQuickAdd" title="Uebung hinzufuegen" fullHeight>
-      <input v-model="quickAddSearch" type="text" placeholder="Uebung suchen..." class="search-input" />
+    <Modal v-model="showQuickAdd" title="Übung hinzufügen" fullHeight>
+      <input v-model="quickAddSearch" type="text" placeholder="Übung suchen..." class="search-input" />
       <div class="swap-list">
         <template v-for="section in quickAddSections" :key="section.label">
           <div v-if="section.items.length && section.label" class="swap-section-label">{{ section.label }}</div>
@@ -610,7 +610,7 @@
 
     <!-- Individual Training: multi-select exercise picker -->
     <Modal v-model="showCustomPicker" title="Individuelles Training" fullHeight>
-      <input v-model="customSearch" type="text" placeholder="Uebung suchen..." class="search-input" />
+      <input v-model="customSearch" type="text" placeholder="Übung suchen..." class="search-input" />
       <div class="swap-list">
         <button
           v-for="ex in filteredCustomExercises"
@@ -1311,8 +1311,8 @@ const currentCycleDay = computed(() => {
 
 // Vorlesetext der Zyklustag-Zeile: sagt, was ein Tipp tut
 const zyklusLabel = computed(() => {
-  if (currentCycleDay.value != null) return `Zyklustag ${currentCycleDay.value}, tippen zum Aendern`
-  if (zyklusErrechnet.value) return `Zyklustag errechnet ${zyklusErrechnet.value.tag}, tippen zum Bestaetigen`
+  if (currentCycleDay.value != null) return `Zyklustag ${currentCycleDay.value}, tippen zum Ändern`
+  if (zyklusErrechnet.value) return `Zyklustag errechnet ${zyklusErrechnet.value.tag}, tippen zum Bestätigen`
   return 'Zyklustag eintragen'
 })
 
@@ -1660,7 +1660,7 @@ async function oeffneWieder() {
     await workoutStore.setzeAusgelassen(exId, userId, ohneSatz(workoutStore.ausgelasseneSaetze(exId, userId), n))
   } catch (err) {
     console.error('[Fitness Tracker] [ERROR] Wieder oeffnen fehlgeschlagen:', exId, userId, n, err)
-    zeigeRueckgaengigFehler(`${err?.name || 'Fehler'} · Oeffnen ${exId}`, 'Wieder öffnen hat nicht geklappt. Bitte noch einmal tippen.')
+    zeigeRueckgaengigFehler(`${err?.name || 'Fehler'} · Öffnen ${exId}`, 'Wieder öffnen hat nicht geklappt. Bitte noch einmal tippen.')
     return
   }
   radVorbelegen()

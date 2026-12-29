@@ -9,7 +9,7 @@
     <div v-if="exercise && ansicht === 'verlauf'" ref="inhaltEl" class="detail-content">
       <button type="button" class="btn btn-ghost detail-zurueck" @click="zeigeAnsicht('uebung')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-        Zurueck zur Uebung
+        Zurück zur Übung
       </button>
       <UebungsVerlauf :exercise-id="exercise.id" :start-user-id="verlaufStartNutzer" />
     </div>
@@ -18,13 +18,13 @@
     <div v-else-if="exercise && ansicht === 'bereich' && entwurf" ref="inhaltEl" class="detail-content">
       <button type="button" class="btn btn-ghost detail-zurueck" @click="bereichFertig">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-        Zurueck zur Uebung
+        Zurück zur Übung
       </button>
       <h3 class="detail-abschnitt bereich-titel" :style="{ color: entwurfNutzer?.color }">
-        Wdh-Bereich fuer {{ entwurfNutzer?.name }}
+        Wdh-Bereich für {{ entwurfNutzer?.name }}
       </h3>
       <p class="bereich-erklaerung">
-        Erreicht die Person in allen Saetzen die obere Zahl, erinnert die App ans Steigern.
+        Erreicht die Person in allen Sätzen die obere Zahl, erinnert die App ans Steigern.
       </p>
       <div class="bereich-raeder">
         <WheelPicker v-model="entwurf.min" :values="WDH_WERTE" label="Von" unit="Wdh" />
@@ -81,7 +81,7 @@
           type="button"
           class="bereich-zeile"
           :style="{ borderLeftColor: user.color }"
-          :aria-label="`Wdh-Bereich fuer ${user.name}: ${bereichText(user.id)} Wdh, aendern`"
+          :aria-label="`Wdh-Bereich für ${user.name}: ${bereichText(user.id)} Wdh, ändern`"
           @click="oeffneBereich(user.id)"
         >
           <span class="bereich-name" :style="{ color: user.color }">{{ user.name }}</span>
@@ -98,7 +98,7 @@
 
       <!-- Notiz je Nutzer (exerciseNotes, Dexie v4): alle drei Nutzer,
            Standard-Nutzer zuoberst, Nutzerfarbe am linken Rand -->
-      <h3 class="detail-abschnitt">Persoenliche Notizen</h3>
+      <h3 class="detail-abschnitt">Persönliche Notizen</h3>
       <div
         v-for="user in geordneteNutzer"
         :key="user.id"
@@ -113,7 +113,7 @@
           v-model="notizTexte[user.id]"
           rows="2"
           class="nutzer-notiz-feld"
-          :placeholder="'Notiz fuer ' + user.name + '...'"
+          :placeholder="'Notiz für ' + user.name + '...'"
         ></textarea>
       </div>
 

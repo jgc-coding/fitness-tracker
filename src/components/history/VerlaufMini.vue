@@ -175,7 +175,7 @@ const beschreibung = computed(() => {
   const letzter = props.punkte[n - 1]
   return `${props.name}: ${n} Trainingstage vom ${datumKurz(erster.date)} bis ${datumKurz(letzter.date)}, ` +
     `zuerst ${wertText(erster)}, zuletzt ${wertText(letzter)}` +
-    (zeigtEinRM.value && letzter.e1rm !== null ? `, geschaetztes 1RM etwa ${formatZahl(Math.round(letzter.e1rm))} kg` : '')
+    (zeigtEinRM.value && letzter.e1rm !== null ? `, geschätztes 1RM etwa ${formatZahl(Math.round(letzter.e1rm))} kg` : '')
 })
 </script>
 

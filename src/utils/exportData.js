@@ -31,12 +31,12 @@ export async function exportToCSV(userId = null) {
   // Build CSV rows grouped by muscle group
   const muscleOrder = ['legs', 'chest', 'back', 'shoulders', 'arms', 'core', 'full_body']
   const muscleLabels = {
-    legs: 'Beine', chest: 'Brust', back: 'Ruecken', shoulders: 'Schultern',
-    arms: 'Arme', core: 'Core', full_body: 'Ganzkoerper'
+    legs: 'Beine', chest: 'Brust', back: 'Rücken', shoulders: 'Schultern',
+    arms: 'Arme', core: 'Core', full_body: 'Ganzkörper'
   }
 
   // Header row: Uebung | Max | Date1 kg | Date1 Reps | Date2 kg | Date2 Reps | ...
-  const headerCells = ['Uebung', 'Max']
+  const headerCells = ['Übung', 'Max']
   for (const date of dates) {
     const label = formatDate(date)
     headerCells.push(`${label} kg`, `${label} Reps`)
@@ -120,7 +120,7 @@ export async function importFromJSON(jsonText) {
   try {
     data = JSON.parse(jsonText)
   } catch {
-    throw new Error('Die Datei ist kein gueltiges JSON.')
+    throw new Error('Die Datei ist kein gültiges JSON.')
   }
   if (!data || typeof data !== 'object' || !Array.isArray(data.exercises)) {
     throw new Error('Das ist kein Fitness-Tracker-Backup (Struktur unbekannt).')

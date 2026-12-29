@@ -339,7 +339,7 @@ function startSyncSession() {
     optionen,
     (snap) => handleDeletionsSnapshot(snap),
     (err) => {
-      merkeFehler('Listener fuer deletions', err)
+      merkeFehler('Listener für deletions', err)
       phase.value = 'error'
     }
   )
@@ -353,7 +353,7 @@ function startSyncSession() {
       optionen,
       (snap) => handleSnapshot(name, keyField, snap),
       (err) => {
-        merkeFehler(`Listener fuer ${name}`, err)
+        merkeFehler(`Listener für ${name}`, err)
         phase.value = 'error'
       }
     )
@@ -449,7 +449,7 @@ async function loescheInCloud(tombstone) {
     ])
     lastSyncAt.value = new Date()
   } catch (err) {
-    merkeFehler(`Loeschen von ${collection}/${recordId}`, err)
+    merkeFehler(`Löschen von ${collection}/${recordId}`, err)
     await enqueueRetry(collection, recordId, 'delete')
   }
 }

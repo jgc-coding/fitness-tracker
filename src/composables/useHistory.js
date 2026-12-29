@@ -106,8 +106,8 @@ export function useHistory() {
     // Group exercises by muscle group, only include those with data
     const muscleOrder = ['legs', 'chest', 'back', 'shoulders', 'arms', 'core', 'full_body']
     const muscleLabels = {
-      legs: 'Beine', chest: 'Brust', back: 'Ruecken', shoulders: 'Schultern',
-      arms: 'Arme', core: 'Core', full_body: 'Ganzkoerper'
+      legs: 'Beine', chest: 'Brust', back: 'Rücken', shoulders: 'Schultern',
+      arms: 'Arme', core: 'Core', full_body: 'Ganzkörper'
     }
 
     const groups = []

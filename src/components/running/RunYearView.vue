@@ -36,7 +36,7 @@
           </div>
           <div class="fact">
             <span class="fact-value">{{ doneCount }}/{{ totalCount }}</span>
-            <span class="fact-label">Laeufe</span>
+            <span class="fact-label">Läufe</span>
           </div>
         </div>
         <p class="goal-meta">
@@ -75,8 +75,8 @@
       </div>
 
       <p v-if="unplannedWeeks" class="year-hint">
-        {{ unplannedWeeks }} Woche(n) ohne Wochenziel — Claude kann sie beim naechsten
-        Anpassen ergaenzen.
+        {{ unplannedWeeks }} Woche(n) ohne Wochenziel — Claude kann sie beim nächsten
+        Anpassen ergänzen.
       </p>
     </template>
   </div>

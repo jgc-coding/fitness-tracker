@@ -346,7 +346,7 @@ export function satzFelderText(felder) {
   if (werte('letztes')) teile.push(`Letztes Mal ${werte('letztes')}`)
   if (teile.length === 0) teile.push('Noch keine Werte')
   const aus = anzahl('ausgelassen')
-  teile.push(`${anzahl('heute')} von ${felder.slots} Saetzen gespeichert${aus ? `, ${aus} ausgelassen` : ''}`)
+  teile.push(`${anzahl('heute')} von ${felder.slots} Sätzen gespeichert${aus ? `, ${aus} ausgelassen` : ''}`)
   return teile.join('. ')
 }
 

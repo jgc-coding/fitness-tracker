@@ -24,7 +24,7 @@
       :disabled="selected.length === 0"
       @click="confirm"
     >
-      Bestaetigen
+      Bestätigen
     </button>
   </Modal>
 </template>

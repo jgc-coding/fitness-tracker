@@ -2,11 +2,11 @@
   <div class="spontan-form">
     <!-- Loeschen bestaetigen ersetzt das Formular (nie zwei Fenster uebereinander) -->
     <template v-if="loeschenFragen">
-      <p class="form-title">Diesen Lauf wirklich loeschen?</p>
+      <p class="form-title">Diesen Lauf wirklich löschen?</p>
       <p class="form-hint">Er verschwindet auf allen Handys.</p>
       <div class="form-actions">
         <button type="button" class="btn btn-secondary" :disabled="busy" @click="loeschenFragen = false">Nein</button>
-        <button type="button" class="btn btn-primary" :disabled="busy" @click="loeschen">Loeschen</button>
+        <button type="button" class="btn btn-primary" :disabled="busy" @click="loeschen">Löschen</button>
       </div>
     </template>
 
@@ -137,7 +137,7 @@
         class="btn btn-ghost btn-block"
         @click="loeschenFragen = true"
       >
-        Lauf loeschen
+        Lauf löschen
       </button>
     </template>
   </div>

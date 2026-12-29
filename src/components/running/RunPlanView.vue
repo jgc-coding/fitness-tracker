@@ -15,19 +15,19 @@
           <template v-if="card.plan.goal?.target"> · {{ card.plan.goal.target }}</template>
         </p>
         <div class="plan-facts">
-          <span>{{ card.sessionCount }} Laeufe</span>
+          <span>{{ card.sessionCount }} Läufe</span>
           <span>{{ card.doneCount }} erledigt</span>
           <span v-if="card.importedAt">importiert {{ card.importedAt }}</span>
         </div>
         <p v-if="card.next" class="plan-next">
-          Naechster Lauf: {{ weekdayShort(card.next.date) }} {{ formatDayShort(card.next.date) }} ·
+          Nächster Lauf: {{ weekdayShort(card.next.date) }} {{ formatDayShort(card.next.date) }} ·
           {{ card.next.title }}
         </p>
         <p v-if="card.olderPlans > 0" class="plan-older">
-          {{ card.olderPlans }} frueherer Plan bleibt als Geschichte erhalten.
+          {{ card.olderPlans }} früherer Plan bleibt als Geschichte erhalten.
         </p>
         <button class="btn btn-ghost btn-block delete-btn" @click="removePlan(card.plan)">
-          Plan loeschen
+          Plan löschen
         </button>
       </template>
       <p v-else class="plan-empty">Noch kein Plan importiert.</p>
@@ -37,13 +37,13 @@
     <div class="card plan-card">
       <h2 class="card-title">Plan importieren</h2>
       <p class="card-desc">
-        Die Datei kommt von Claude. Sie wird zuerst geprueft, danach siehst du eine
-        Vorschau — geschrieben wird erst nach deiner Bestaetigung.
+        Die Datei kommt von Claude. Sie wird zuerst geprüft, danach siehst du eine
+        Vorschau — geschrieben wird erst nach deiner Bestätigung.
       </p>
 
       <template v-if="!preview">
         <button class="btn btn-secondary btn-block" @click="fileInput?.click()">
-          Datei waehlen
+          Datei wählen
         </button>
         <input
           ref="fileInput"
@@ -56,14 +56,14 @@
           v-model="pastedText"
           class="paste-area"
           rows="4"
-          placeholder="... oder JSON hier einfuegen"
+          placeholder="... oder JSON hier einfügen"
         ></textarea>
         <button
           class="btn btn-primary btn-block"
           :disabled="!pastedText.trim()"
           @click="checkText(pastedText)"
         >
-          Pruefen
+          Prüfen
         </button>
       </template>
 
@@ -83,13 +83,13 @@
             :disabled="applying || preview.summary.unchanged"
             @click="applyPreview"
           >
-            {{ applying ? 'Wird uebernommen...' : 'Uebernehmen' }}
+            {{ applying ? 'Wird übernommen...' : 'Übernehmen' }}
           </button>
         </div>
       </div>
 
       <div v-if="errors.length > 0" class="error-box">
-        <p class="error-title">Die Datei passt nicht zum Format — es wurde nichts geaendert.</p>
+        <p class="error-title">Die Datei passt nicht zum Format — es wurde nichts geändert.</p>
         <ul class="error-list">
           <li v-for="line in errors.slice(0, 8)" :key="line">{{ line }}</li>
         </ul>
@@ -119,7 +119,7 @@
         </button>
       </div>
       <button class="btn btn-ghost btn-block feedback-btn" @click="copyFeedback">
-        Nur Rueckmeldungen kopieren
+        Nur Rückmeldungen kopieren
       </button>
       <p class="export-hint">
         Kurzer Text der letzten acht Wochen mit Anstrengung und Notizen — passt in
@@ -134,9 +134,9 @@
     <div class="card plan-card">
       <h2 class="card-title">Verbindung intervals.icu</h2>
       <p class="card-desc">
-        Holt fertige Laeufe von der Uhr und setzt den Haken samt Ist-Werten
-        selbst. Athleten-Id und Schluessel bleiben auf diesem Geraet - jeder
-        traegt hier seinen eigenen Zugang ein.
+        Holt fertige Läufe von der Uhr und setzt den Haken samt Ist-Werten
+        selbst. Athleten-Id und Schlüssel bleiben auf diesem Gerät - jeder
+        trägt hier seinen eigenen Zugang ein.
       </p>
 
       <div v-for="karte in intervalsKarten" :key="karte.userId" class="intervals-user">
@@ -155,7 +155,7 @@
               :disabled="busyUser === karte.userId"
               @click="jetztAbgleichen(karte.userId)"
             >
-              {{ busyUser === karte.userId ? 'Laeuft...' : 'Jetzt abgleichen' }}
+              {{ busyUser === karte.userId ? 'Läuft...' : 'Jetzt abgleichen' }}
             </button>
             <button class="btn btn-ghost" @click="verbindungEntfernen(karte.userId)">
               Entfernen
@@ -179,14 +179,14 @@
             type="password"
             autocomplete="off"
             spellcheck="false"
-            placeholder="API-Schluessel"
+            placeholder="API-Schlüssel"
           />
           <button
             class="btn btn-primary btn-block"
             :disabled="busyUser === karte.userId || !eingabeVollstaendig(karte.userId)"
             @click="verbinden(karte.userId)"
           >
-            {{ busyUser === karte.userId ? 'Wird geprueft...' : 'Verbinden und testen' }}
+            {{ busyUser === karte.userId ? 'Wird geprüft...' : 'Verbinden und testen' }}
           </button>
         </template>
 
@@ -277,7 +277,7 @@ async function onFileChosen(event) {
     console.error('[FitTrack] [ERROR] Laufplan-Datei nicht lesbar:', e)
     resetFeedback()
     messageIsError.value = true
-    message.value = 'Die Datei liess sich nicht lesen. Bitte erneut versuchen.'
+    message.value = 'Die Datei ließ sich nicht lesen. Bitte erneut versuchen.'
   }
 }
 
@@ -305,10 +305,10 @@ function buildPreviewLines(diff) {
     const owner = authStore.getUserName(plan.userId)
     lines.push(`${owner}: Plan "${plan.name}"${plan.isActive ? ' (wird aktiv)' : ' (wird inaktiv)'}`)
   }
-  if (diff.summary.sessionsNew) lines.push(`${diff.summary.sessionsNew} neue Laeufe`)
-  if (diff.summary.sessionsUpdated) lines.push(`${diff.summary.sessionsUpdated} Laeufe angepasst`)
-  if (diff.summary.sessionsDeleted) lines.push(`${diff.summary.sessionsDeleted} geplante Laeufe in der Zukunft entfernt`)
-  if (diff.summary.sessionsProtected) lines.push(`${diff.summary.sessionsProtected} erledigte oder ausgelassene Laeufe bleiben unveraendert`)
+  if (diff.summary.sessionsNew) lines.push(`${diff.summary.sessionsNew} neue Läufe`)
+  if (diff.summary.sessionsUpdated) lines.push(`${diff.summary.sessionsUpdated} Läufe angepasst`)
+  if (diff.summary.sessionsDeleted) lines.push(`${diff.summary.sessionsDeleted} geplante Läufe in der Zukunft entfernt`)
+  if (diff.summary.sessionsProtected) lines.push(`${diff.summary.sessionsProtected} erledigte oder ausgelassene Läufe bleiben unverändert`)
   return lines
 }
 
@@ -329,22 +329,22 @@ async function applyPreview() {
   } catch (e) {
     console.error('[FitTrack] [ERROR] Laufplan-Import fehlgeschlagen:', e)
     messageIsError.value = true
-    message.value = `Der Import ist fehlgeschlagen, es wurde nichts geaendert. Technische Ursache: ${e?.message || 'unbekannt'}`
+    message.value = `Der Import ist fehlgeschlagen, es wurde nichts geändert. Technische Ursache: ${e?.message || 'unbekannt'}`
   }
   applying.value = false
 }
 
 async function removePlan(plan) {
   const count = running.sessionsForPlan(plan.id).length
-  if (!confirm(`Plan "${plan.name}" wirklich loeschen? ${count} Laeufe werden mit entfernt.`)) return
+  if (!confirm(`Plan "${plan.name}" wirklich löschen? ${count} Läufe werden mit entfernt.`)) return
   try {
     await running.deletePlan(plan.id)
     messageIsError.value = false
-    message.value = 'Plan geloescht.'
+    message.value = 'Plan gelöscht.'
   } catch (e) {
     console.error('[FitTrack] [ERROR] Plan loeschen fehlgeschlagen:', e)
     messageIsError.value = true
-    message.value = 'Loeschen fehlgeschlagen. Bitte erneut versuchen.'
+    message.value = 'Löschen fehlgeschlagen. Bitte erneut versuchen.'
   }
 }
 
@@ -360,7 +360,7 @@ async function copyStatus() {
   exportIsError.value = false
   try {
     await navigator.clipboard.writeText(statusJson())
-    exportMessage.value = 'In die Zwischenablage kopiert — jetzt bei Claude einfuegen.'
+    exportMessage.value = 'In die Zwischenablage kopiert — jetzt bei Claude einfügen.'
   } catch (e) {
     console.error('[FitTrack] [WARN] Kopieren nicht moeglich:', e)
     exportIsError.value = true
@@ -381,8 +381,8 @@ async function copyFeedback() {
   try {
     await navigator.clipboard.writeText(text)
     exportMessage.value = count > 0
-      ? `${count} ${count === 1 ? 'Rueckmeldung' : 'Rueckmeldungen'} kopiert — jetzt bei Claude einfuegen.`
-      : 'Kopiert — in den letzten acht Wochen gibt es allerdings noch keine Rueckmeldung.'
+      ? `${count} ${count === 1 ? 'Rückmeldung' : 'Rückmeldungen'} kopiert — jetzt bei Claude einfügen.`
+      : 'Kopiert — in den letzten acht Wochen gibt es allerdings noch keine Rückmeldung.'
   } catch (e) {
     // Zwischenablage gesperrt (kommt in manchen Browsern vor): dann wenigstens
     // als Datei ausgeben, statt den Text verschwinden zu lassen.
@@ -479,11 +479,11 @@ async function verbinden(userId) {
   try {
     await running.testeIntervals(athleteId, apiKey)
     if (!running.speichereZugang(userId, athleteId, apiKey)) {
-      melde(userId, 'Der Zugang liess sich auf diesem Geraet nicht speichern.', true)
+      melde(userId, 'Der Zugang ließ sich auf diesem Gerät nicht speichern.', true)
       return
     }
     eingabe.value[userId] = { athleteId: '', apiKey: '' }
-    melde(userId, 'Verbindung steht. Laeufe werden ab jetzt automatisch geholt.')
+    melde(userId, 'Verbindung steht. Läufe werden ab jetzt automatisch geholt.')
     await jetztAbgleichen(userId)
   } catch (e) {
     console.warn(`[FitTrack] [WARN] intervals: Test fehlgeschlagen - ID ${e?.id || '?'}`)
@@ -498,8 +498,8 @@ async function jetztAbgleichen(userId) {
   try {
     const ergebnis = await running.syncFromIntervals(userId, { force: true })
     if (ergebnis.ok) melde(userId, ergebnis.text)
-    else if (ergebnis.grund === 'offline') melde(userId, 'Offline - der naechste Abgleich holt alles nach.', true)
-    else if (ergebnis.grund === 'kein-zugang') melde(userId, 'Fuer diesen Nutzer ist kein Zugang hinterlegt.', true)
+    else if (ergebnis.grund === 'offline') melde(userId, 'Offline - der nächste Abgleich holt alles nach.', true)
+    else if (ergebnis.grund === 'kein-zugang') melde(userId, 'Für diesen Nutzer ist kein Zugang hinterlegt.', true)
   } catch (e) {
     console.warn(`[FitTrack] [WARN] intervals: Abgleich fehlgeschlagen - ID ${e?.id || '?'}`)
     melde(userId, e?.satz || 'Der Abgleich ist fehlgeschlagen.', true, e?.zeile || '')
