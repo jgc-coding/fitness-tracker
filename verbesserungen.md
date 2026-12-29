@@ -67,11 +67,6 @@ entschieden neu: Satzzahl je Person einstellbar (v2.4.0, Regel in der CLAUDE.md)
       Erledigt am 2026-11-18: behoben in src/views/TrackingView.vue onSwMessage (loadRecommendations nach loadSets); geprueft mit privat/browsertests/v217-test.mjs, Abschnitt "Quick-Log vom Sperrbildschirm", 50/50 gruen; ohne Reparatur 48/50 (die zwei V18-Pruefungen rot)
 
 ## Ideen
-- **I16** (Feinschliff) Echte Umlaute in allen Oberflaechentexten — Aufwand: S
-      Nutzen: In den Einstellungen, der History und auf dem Startbildschirm
-      steht noch "Uebung", "Saetze", "naechsten", daneben Texte mit echten
-      Umlauten. Abgrenzung: nur sichtbare Texte; Browser-Tests, die danach
-      suchen, mitziehen.
 - **I15** (Feinschliff) Planung auf den gemeinsamen Zieh-Baustein umstellen — Aufwand: S-M
       Nutzen: `PlanningView.vue` hat den Zieh-Ablauf noch einmal selbst; eine
       hohe Gruppe (mit Alternativen) tauscht dort beim Hochziehen erst spaet
@@ -111,6 +106,9 @@ entschieden neu: Satzzahl je Person einstellbar (v2.4.0, Regel in der CLAUDE.md)
 (noch nichts — V8/I1/I5 sind zurueckgestellt, nicht abgelehnt)
 
 ## Erledigt
+- **I16** (Feinschliff) Echte Umlaute in allen Oberflaechentexten — erledigt in
+  v2.23.2 (29.12.2026, Freigabe Gabriel): 213 Stellen, Waechter
+  `scripts/umlaute-test.mjs` im Gate.
 - **V20** (B) "Update hakt" beim Tipp auf "Aktualisieren" — erledigt in
   v2.23.1 (29.12.2026, gemeldet von Gabriel). Ursache bewiesen: Die Firestore-
   Regel im Service Worker hielt ihn ueber die Dauerverbindung fest; ohne
