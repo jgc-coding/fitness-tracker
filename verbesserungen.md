@@ -67,7 +67,7 @@ entschieden neu: Satzzahl je Person einstellbar (v2.4.0, Regel in der CLAUDE.md)
       Erledigt am 2026-11-18: behoben in src/views/TrackingView.vue onSwMessage (loadRecommendations nach loadSets); geprueft mit privat/browsertests/v217-test.mjs, Abschnitt "Quick-Log vom Sperrbildschirm", 50/50 gruen; ohne Reparatur 48/50 (die zwei V18-Pruefungen rot)
 
 ## Ideen
-- **I13** (Erweiterung) Vorwert passend zur Reihenfolge des Tages — wartet auf Gabriels Wahl (A/B/C) · Aufwand: M
+- **I13** (Erweiterung) Vorwert passend zur Reihenfolge des Tages — Gabriel waehlt A (29.12.2026), Bau wartet auf sein Ja zum Kompakt-Entwurf · Aufwand: M
       Nutzen: Kommt eine Uebung heute frueher oder spaeter dran als beim
       letzten Mal, passt der Vorwert nicht. Kein neues Speichern noetig: die
       Reihenfolge steckt in `createdAt` der Saetze (alle 669 haben es).
@@ -80,6 +80,13 @@ entschieden neu: Satzzahl je Person einstellbar (v2.4.0, Regel in der CLAUDE.md)
       Grenze: user2 speichert im Mittel nur 2 Uebungen je Training, die App
       kennt dessen Reihenfolge darum nur teilweise. Schnell nacheinander
       Nachgetragenes (unter 2 min je Uebung) nicht als Reihenfolge werten.
+- **I14** (Erweiterung) Uebungen im Training mit dem Finger verschieben — Wunsch Gabriel 29.12.2026 · Aufwand: M
+      Nutzen: Pfeil-Symbol der Karte halten und ziehen, Antippen bleibt
+      "Uebung tauschen". Gilt nur fuer das heutige Training (Liste am
+      workoutLog, `persistWorkoutExercises`), der Plan bleibt. Die Reihenfolge
+      der Karten ist damit das Signal fuer I13, auch fuer Uebungen, die
+      niemand speichert. Zieh-Code gibt es in `PlanningView.vue`; Wisch
+      (Alternative) und Nachklick-Schutz muessen weiter gehen.
 - **I12** (Erweiterung) Karte zeigt alle Saetze vom letzten Mal — bestellt von Gabriel 29.12.2026, wird mit I13 zusammen gebaut · Aufwand: S-M
       Nutzen: Wer mehrere Saetze erfasst (user1), sieht auf der Karte nur
       Satz 1. Je Satz ein Feld statt der Punkte, zu zweit je Person eine
@@ -87,6 +94,13 @@ entschieden neu: Satzzahl je Person einstellbar (v2.4.0, Regel in der CLAUDE.md)
       `satzAusEinheit` nehmen (die fuellt Luecken mit dem Satz davor).
       Entwurf: `privat\entwuerfe\` (Blatt 1). Haengt an der Satzzahl der
       Person, nicht an der Kennung.
+      Kompakt-Fassung (29.12.2026, Sorge Gabriel: zu viel Scrollen), ersetzt
+      die eigene Zeile je Person: gleiches Gewicht nur einmal ("40x 8 8 8"),
+      Personen nebeneinander, Umbruch nur bei gemischten Gewichten; Alternative,
+      Stern und Notiz als zweite Zeile unter dem Namen; Trainingsname in die
+      Kopfleiste, Datum und Zyklustag in eine Zeile. Gemessen bei 360x780 mit
+      `privat\entwuerfe\kompakt.mjs`: Karte 77 statt 84-126 px; Push 6 von 6
+      statt 4 von 6 Uebungen sichtbar, Legs 7 von 8 statt 5 von 8.
 - **I11** (Erweiterung) Deload-Art je Person (weniger Saetze oder weniger Gewicht) — Aufwand: S-M
       Nutzen: Seit v2.20.1 zaehlen Deload-Saetze fuer alle wie normale
       Saetze (Gabriel deloadet ueber das Volumen). Hebt eine Person im

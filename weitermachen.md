@@ -108,7 +108,8 @@
 ## Naechste Schritte (Claude)
 0. **Bestellt am 29.12.2026: I12 (Karte zeigt alle Saetze vom letzten Mal),
    zusammen mit I13 (Vorwert passend zur Reihenfolge) in einer Version.**
-   I12 ist fest zugesagt, bei I13 waehlt Gabriel zwischen A, B und C.
+   Dazu I14 (Uebungen im Training verschieben). I13: Gabriel waehlt A. Offen
+   ist sein Ja zum Kompakt-Entwurf (Bilder 3 bis 5), dann bauen.
    Entwuerfe in `privat\entwuerfe\`, Befunde in `verbesserungen.md`.
 1. **Erster echter Lauf von `uebungen-anlegen.mjs` mit der naechsten neuen
    Uebung:** erst ausliefern, dann Trockenlauf (steht dort mehr als die neue
