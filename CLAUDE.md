@@ -481,6 +481,11 @@ npm run preview   # Build lokal testen (Port 4173)
   (registriert den Service Worker, `starteAppUpdate` in App.vue). Gabriel
   hat automatisches Einspielen bewusst abgelehnt (Zeitfenster nach Uhrzeit
   geht bei einer geschlossenen Web-App ohnehin nicht).
+- **Der Service Worker fasst Firestore nie an** (v2.23.1): keine
+  `runtimeCaching`-Regel, auch nicht `NetworkOnly`. Die Dauerverbindung hielte
+  ihn beschaeftigt, und Chrome laesst die neue Version so lange nicht
+  uebernehmen ("Update hakt", nur bei angemeldeter App). Test mit offener
+  Verbindung: `privat\browsertests\v2231-test.mjs`.
 - **Live pruefen ohne Browser:** `https://<pages>/fitness-tracker/version.json`
   nennt die ausgelieferte Version (nicht im Precache, Nummer aus
   package.json). GitHub Pages liefert bis zu 10 min den alten Stand. Im

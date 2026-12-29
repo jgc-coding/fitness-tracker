@@ -141,6 +141,11 @@ check('U6 registerType prompt', /registerType:\s*'prompt'/.test(config))
 check('U6 kein skipWaiting true', !/skipWaiting:\s*true/.test(config))
 check('U6 version.json wird gebaut', /fileName:\s*'version\.json'/.test(config))
 check('U6 version.json nicht im Precache', !/globPatterns:[^\n]*json/.test(config))
+// Der Service Worker darf keine Anfrage an fremde Server selbst beantworten:
+// die Dauerverbindung zu Firestore hielt ihn sonst fest, und das Einspielen
+// hing, solange die App angemeldet war (v2.23.1). Kommentare zaehlen nicht.
+const ohneKommentare = config.replace(/^\s*\/\/.*$/gm, '')
+check('U6 keine Laufzeit-Regel im Service Worker', !/runtimeCaching/.test(ohneKommentare))
 
 // --- Ergebnis ---------------------------------------------------------------
 if (failures.length) {

@@ -3,6 +3,25 @@
 Alle nennenswerten Aenderungen am Keto Hybrid Fitness Tracker.
 Format: Datum + Stichpunkte je Version (SemVer).
 
+## [2.23.1] — 2026-12-29
+
+Anlass: Gabriel meldet, dass "Aktualisieren" oft mit "Update hakt" endet.
+
+### Behoben
+- **Updates haengen nicht mehr, solange die App mit der Cloud verbunden ist**
+  (V20): Die Dauerverbindung zu Firestore lief durch den Service Worker der
+  alten Version. Der war damit nie fertig, und Chrome laesst die neue Version
+  erst uebernehmen, wenn der alte nichts mehr zu tun hat. Die Verbindung geht
+  jetzt direkt ins Netz.
+- **Einmal noch der alte Weg:** Der Sprung AUF 2.23.1 kann noch haken, weil
+  dabei der alte Service Worker laeuft. Dann die App ganz schliessen und neu
+  oeffnen.
+
+### Intern
+- Laufzeit-Regel fuer Firestore aus `vite.config.js` entfernt, der Vertrag
+  `scripts/appupdate-test.mjs` haelt sie draussen.
+- Datenbank-Schema unveraendert.
+
 ## [2.23.0] — 2026-12-29
 
 Anlass: Wunsch von Gabriel fuer user1 (alle Saetze sehen, Reihenfolge

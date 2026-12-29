@@ -43,13 +43,13 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webp}'],
         // Inject our notificationclick handler into the generated SW so tapping
         // the workout notification opens/focuses the app (see public/sw-custom.js).
-        importScripts: ['sw-custom.js'],
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/firestore\.googleapis\.com/,
-            handler: 'NetworkOnly'
-          }
-        ]
+        importScripts: ['sw-custom.js']
+        // Bewusst KEINE eigene Regel fuer Firestore (bis v2.23.0 stand hier
+        // eine mit NetworkOnly): damit liefe die Dauerverbindung zur Cloud
+        // durch den Service Worker, er waere nie fertig, und Chrome laesst
+        // die neue Version erst uebernehmen, wenn der alte nichts mehr zu
+        // tun hat -- "Update hakt". Ohne Regel geht die Anfrage direkt ins
+        // Netz und wird ebenso wenig zwischengespeichert.
       },
       manifest: {
         id: '/fitness-tracker/',
