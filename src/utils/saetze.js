@@ -281,3 +281,84 @@ export function ausgelasseneEintraege(logs = [], saetze = []) {
   }
   return ergebnis
 }
+
+// --- Felder je Satz auf der Karte (v2.23.0, Wunsch Gabriel 29.12.2026) ------
+// Wer mehrere Saetze erfasst, sieht auf der Karte JEDEN Satz: heute
+// gespeicherte und die offenen mit dem Wert von letztem Mal. Gleiches Gewicht
+// hintereinander steht nur einmal ("40× 8 8 7"). Fehlte ein Satz letztes Mal,
+// bleibt sein Feld leer — hier NIE satzAusEinheit nehmen, das fuellt Luecken.
+
+function genauSatz(saetze, n) {
+  const gleich = (saetze || []).filter(s => s.setNumber === n)
+  return gleich.length > 0 ? neuester(gleich) : null
+}
+
+// null bei einem Satz je Uebung, sonst { gruppen, leer, slots }:
+//   gruppen  [{ weight, heute, felder: [{ n, reps, zustand }] }]
+//   zustand  'heute' | 'letztes' | 'ausgelassen' | 'leer'
+//   leer     weder heute noch letztes Mal etwas — die Karte zeigt "--"
+// `gewichtAus` rechnet die Steigerung auf Werte von letztem Mal (wie im Rad).
+export function satzFelder(slots, saetzeHeute = [], ausgelassen = [], letzte = [], gewichtAus = (g) => g) {
+  if (slots <= 1) return null
+  const weg = new Set(wirksamAusgelassen(ausgelassen, saetzeHeute))
+  const gruppen = []
+  let leer = true
+  for (let n = 1; n <= slots; n++) {
+    const heute = genauSatz(saetzeHeute, n)
+    const davor = genauSatz(letzte, n)
+    let weight = null
+    let feld
+    if (heute) {
+      weight = heute.weight
+      feld = { n, reps: heute.reps, zustand: 'heute' }
+    } else if (weg.has(n)) {
+      feld = { n, reps: null, zustand: 'ausgelassen' }
+    } else if (davor) {
+      weight = gewichtAus(davor.weight)
+      feld = { n, reps: davor.reps, zustand: 'letztes' }
+    } else {
+      feld = { n, reps: null, zustand: 'leer' }
+    }
+    if (feld.zustand !== 'leer') leer = false
+    let gruppe = gruppen[gruppen.length - 1]
+    // Felder ohne Gewicht haengen an der Gruppe davor; steht davor noch
+    // keine mit Gewicht, uebernimmt die Gruppe das naechste
+    if (!gruppe || (weight != null && gruppe.weight != null && gruppe.weight !== weight)) {
+      gruppe = { weight: null, heute: false, felder: [] }
+      gruppen.push(gruppe)
+    }
+    if (gruppe.weight == null) gruppe.weight = weight
+    if (heute) gruppe.heute = true
+    gruppe.felder.push(feld)
+  }
+  return { gruppen, leer, slots }
+}
+
+// Dasselbe als Satz fuer Vorleseprogramme
+export function satzFelderText(felder) {
+  if (!felder) return ''
+  const werte = (zustand) => felder.gruppen
+    .flatMap(g => g.felder.filter(f => f.zustand === zustand).map(f => `${g.weight} × ${f.reps ?? '?'}`))
+    .join(', ')
+  const anzahl = (zustand) => felder.gruppen.flatMap(g => g.felder).filter(f => f.zustand === zustand).length
+  const teile = []
+  if (werte('heute')) teile.push(`Heute ${werte('heute')}`)
+  if (werte('letztes')) teile.push(`Letztes Mal ${werte('letztes')}`)
+  if (teile.length === 0) teile.push('Noch keine Werte')
+  const aus = anzahl('ausgelassen')
+  teile.push(`${anzahl('heute')} von ${felder.slots} Saetzen gespeichert${aus ? `, ${aus} ausgelassen` : ''}`)
+  return teile.join('. ')
+}
+
+// Eine Einheit in einer kurzen Zeile: "40× 8 · 8 · 7", bei gemischten
+// Gewichten "19×6 · 26×7", ein einzelner Satz "35 × 8"
+export function einheitText(saetze = [], satzZahl) {
+  const liste = satzZahl > 1
+    ? [...new Set(saetze.map(s => s.setNumber))].sort((a, b) => a - b).map(n => genauSatz(saetze, n))
+    : [letzterSatz(saetze)].filter(Boolean)
+  if (liste.length === 0) return ''
+  const wdh = (s) => s.reps ?? '?'
+  if (liste.length === 1) return `${liste[0].weight} × ${wdh(liste[0])}`
+  if (liste.every(s => s.weight === liste[0].weight)) return `${liste[0].weight}× ${liste.map(wdh).join(' · ')}`
+  return liste.map(s => `${s.weight}×${wdh(s)}`).join(' · ')
+}

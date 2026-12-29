@@ -1,8 +1,9 @@
 // Umsortieren der Uebungen eines Trainingstags und der Trainingstage eines
-// Plans (reine Funktionen).
+// Plans, seit v2.23.0 auch der Karten im laufenden Training (reine Funktionen).
 // Vertrag: scripts/planreihenfolge-test.mjs — zuerst Test, dann Regeln.
 // Die Gesten (Uebungen: lange druecken und ziehen; Tage: im Fenster
-// "Reihenfolge" ziehen) stecken in PlanningView.vue.
+// "Reihenfolge" ziehen) stecken in PlanningView.vue, die fuer die Karten in
+// composables/useZiehSortieren.js.
 
 // Neue Liste, in der der Eintrag von Platz `von` an Platz `nach` steht.
 // Eintraege wandern als Ganzes (Alternativen, Standards, Saetze, Notiz).
@@ -23,6 +24,19 @@ export function zielIndex(mitten, zentrum, von) {
   let platz = 0
   mitten.forEach((mitte, i) => {
     if (i !== von && mitte < zentrum) platz++
+  })
+  return platz
+}
+
+// Dasselbe nach der VORDEREN Kante der gezogenen Karte: nach oben zaehlt ihre
+// Oberkante, nach unten ihre Unterkante. Bei verschieden hohen Eintraegen
+// noetig — mit der Mitte muesste man eine hohe Karte ueber den Listenanfang
+// hinaus ziehen, bis sie den Platz einer niedrigen bekommt.
+export function zielNachKante(mitten, oben, unten, von) {
+  let platz = von
+  mitten.forEach((mitte, i) => {
+    if (i < von && oben < mitte) platz--
+    if (i > von && unten > mitte) platz++
   })
   return platz
 }

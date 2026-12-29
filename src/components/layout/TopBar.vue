@@ -72,9 +72,18 @@ const syncTitle = computed(() => {
 
 .top-bar-title {
   flex: 1;
+  min-width: 0;
   text-align: center;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
+  /* Lange Trainingsnamen (seit v2.23.0 stehen sie hier): hoechstens zwei
+     Zeilen, dann "…" */
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .top-bar-right {

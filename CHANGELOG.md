@@ -3,6 +3,45 @@
 Alle nennenswerten Aenderungen am Keto Hybrid Fitness Tracker.
 Format: Datum + Stichpunkte je Version (SemVer).
 
+## [2.23.0] — 2026-12-29
+
+Anlass: Wunsch von Gabriel fuer user1 (alle Saetze sehen, Reihenfolge
+wechseln), so kompakt wie moeglich.
+
+### Neu
+- **Die Karte zeigt alle Saetze vom letzten Mal** (I12): Wer mehrere Saetze
+  je Uebung erfasst, sieht je Satz ein Feld mit den Wiederholungen, das
+  Gewicht steht davor und bei gleichem Gewicht nur einmal ("40x 8 8 7").
+  Gefuellt = heute gespeichert, kursiv = letztes Mal, gestrichelt = letztes
+  Mal nicht gemacht, durchgestrichen = heute ausgelassen. Mit einem Satz je
+  Uebung bleibt die Anzeige wie bisher.
+- **Uebungen im Training verschieben** (I14): das Pfeil-Symbol der Karte
+  gedrueckt halten und ziehen. Antippen tauscht weiter die Uebung. Gilt nur
+  fuer das heutige Training, der Plan bleibt.
+- **Vergleich passend zur Reihenfolge** (I13): Liegt eine Uebung heute anders
+  als beim letzten Mal (als erste ihrer Muskelgruppe oder nach einer anderen),
+  steht darunter eine Zeile mit dem letzten Wert aus derselben Lage, auch im
+  Rad. Der Vorschlag selbst bleibt unveraendert.
+
+### Geaendert
+- **Weniger scrollen:** Der Name des Trainings steht in der Kopfleiste, Datum,
+  Zyklustag und Deload in einer Zeile. Notiz und Alternative stehen klein
+  unter dem Uebungsnamen. Bei 360 x 780 zu zweit sind bei Push und Pull alle
+  sechs Uebungen ohne Scrollen zu sehen.
+
+### Behoben
+- Ein Satz vom Sperrbildschirm, der ankam, waehrend das Training noch lud,
+  erschien weder auf der Karte noch unter "Hochladen" (gespeichert war er).
+- Eine Alternative, die per "dauerhaft tauschen" zur ersten Wahl wurde, stand
+  danach zusaetzlich noch unter den Alternativen.
+
+### Intern
+- Regeln `utils/trainingsLage.js` (Vertrag `scripts/trainingslage-test.mjs`,
+  im Pruef-Gate), `satzFelder` in `utils/saetze.js`, `zielNachKante` in
+  `utils/planReihenfolge.js`; Zieh-Baustein
+  `composables/useZiehSortieren.js`.
+- Datenbank-Schema unveraendert.
+
 ## [2.22.0] — 2026-12-23
 
 Anlass: Gabriel trainiert eine Woche lang im Flugmodus.

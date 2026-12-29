@@ -34,6 +34,8 @@ src/
   composables/useHistory.js  Spreadsheet-Daten, letzte Werte, Steigerungslogik
   composables/useAppUpdate.js  Update-Weg: Service Worker, Suchen, Einspielen
   composables/useSpeicherSchutz.js  Bitte an den Browser, die Daten zu behalten
+  composables/useZiehSortieren.js  Halten und Ziehen einer Liste (Karten im Training)
+  composables/useTrainingsLage.js  liest die Werte fuer utils/trainingsLage.js
   components/layout/UpdateLeiste.vue  Leiste "Version x ist bereit" ueber allem
   components/shared/     Modal (Android-Back schliesst; folgt der Tastatur;
                          Slot "titel" fuer Titel mit Inhalt),
@@ -60,6 +62,7 @@ src/
                          planReihenfolge, radWerte (Vorwert ausserhalb des
                          Rasters nie still ersetzen), gewichtProSeite,
                          verlauf, auswertung, steigerung, deload, trainingGeraet,
+                         trainingsLage,
                          hantelBild, appUpdate, syncAnzeige, runPlanMerge,
                          runMatch,
                          laufEintrag, zyklusTag;
@@ -157,6 +160,34 @@ npm run preview   # Build lokal testen (Port 4173)
 - **Workout-Abweichungen liegen am Log:** Tausch/Quick-Add schreiben die Liste als
   `exercises`-Override an den `workoutLog` (persistWorkoutExercises); Resume nutzt
   das Override, sonst die Plan-Liste. Individuelle Trainings: `isCustom` im Log.
+- **Karte im Training (Gabriel 29.12.2026, v2.23.0): so flach wie moeglich**,
+  damit zu zweit moeglichst alle Uebungen ohne Scrollen passen. Name des
+  Trainings in der TopBar; Datum, Zyklustag und Deload in EINER Zeile;
+  Uebungsname einzeilig mit "…", Notiz (bricht um, nie abschneiden),
+  Alternative und Stern klein darunter; Personen nebeneinander, Umbruch nur,
+  wenn es nicht passt. Neues auf der Karte immer in Hoehe messen.
+  Wer mehrere Saetze erfasst, sieht je Satz ein Feld (`satzFelder` in
+  `utils/saetze.js`): heute, sonst letztes Mal; letztes Mal nicht gemacht =
+  leeres Feld, NIE mit dem Satz davor auffuellen (das tut nur der Vorschlag
+  im Rad). Gleiches Gewicht steht nur einmal davor.
+- **Uebungen im Training verschieben** (v2.23.0): Pfeil-Symbol der Karte
+  halten (300 ms) und ziehen, Antippen bleibt "Uebung tauschen". Ablauf NUR in
+  `useZiehSortieren.js`: Touch- und Maus-Events, bewusst KEIN `touch-action:
+  none` (dort scrollt der Daumen), Zielplatz nach der vorderen Kante
+  (`zielNachKante`, sonst tauscht eine hohe Karte zu spaet). Gilt nur fuer
+  heute: `verschiebeKarte` schreibt die Liste an den workoutLog, der Plan
+  bleibt. Der Karten-Index ist damit NICHT der Plan-Platz — den liefert
+  `planPositionFuer`.
+- **Vergleich nach Reihenfolge** (Gabriel 29.12.2026, Variante A, v2.23.0):
+  Regeln NUR in `utils/trainingsLage.js` (Vertrag
+  `scripts/trainingslage-test.mjs`). Lage = "erste" Uebung ihrer
+  Muskelgruppe oder "nach" einer anderen, aus der Zeit der gespeicherten
+  Saetze (`createdAt`, alle Personen), fuer nicht Gespeichertes aus dem Platz
+  der Karte; schnell Nachgetragenes zaehlt nicht als Reihenfolge. Weicht die
+  Lage heute von der letzten Einheit ab, steht unter den Werten eine Zeile mit
+  dem letzten Wert aus derselben Lage (hoechstens 70 Tage alt), auch im Rad.
+  Unklar = keine Zeile. Der Vorwert aendert sich nie, die App rechnet keinen
+  Abschlag (Rueckrechnung an echten Daten: Tauschen traf kaum besser).
 - **Zuletzt benutzt:** `saveSet` stempelt `lastUsedAt`; Tausch-/Add-/Custom-Listen
   sortieren danach, die Tausch-Liste zeigt die gleiche Muskelgruppe zuerst.
 - **Quick-Log aus der Notification:** je Nutzer eine Warteschlange fertiger
@@ -164,7 +195,9 @@ npm run preview   # Build lokal testen (Port 4173)
   schreibt sie per Knopf direkt in IndexedDB + syncQueue, auch ohne offene App.
   Nur fuer ein Training von heute (oder eines, das vor < 6 h begann,
   `istVeraltet`); ein App-Start ohne offenes Training von heute entfernt die
-  Meldung (App.vue, V17) — viele Trainings werden nie beendet.
+  Meldung (App.vue, V17) — viele Trainings werden nie beendet. Der Empfaenger
+  (`onSwMessage`) wird in `onMounted` VOR dem ersten `await` angemeldet: jede
+  Ladezeit davor verschluckt Meldungen (29.12.2026, `v222-test`).
 - **Nur ZWEI Notification-Knoepfe (Android):** Platz 1 Quick-Log des Standard-
   Nutzers (leer -> naechster rueckt nach), Platz 2 "Workout beenden"
   (`data.workoutLogId`, danach `workout-finished` an offene Fenster). Die Regel
@@ -254,6 +287,7 @@ npm run preview   # Build lokal testen (Port 4173)
   Alternativen an. Touch- und Maus-Events, KEINE Pointer-Events (nur ein
   nicht-passiver `touchmove` stoppt das Scrollen). Gescrollt wird `.app-main`.
   `eintraege(day)` zeigt die Reihenfolge aus `gespeichert`, bis der Store sie hat.
+  Eigener Ablauf in `PlanningView.vue`, nicht `useZiehSortieren` (I15).
 - **Trainingstage umsortieren** (Gabriel 05.10.2026): eigenes Fenster
   "Reihenfolge" mit nur den Tagesnamen, Ziehen OHNE Halten (`touch-action:
   none` an den Zeilen), jedes Loslassen speichert. Platz = `dayOrder`; nach
@@ -297,8 +331,7 @@ npm run preview   # Build lokal testen (Port 4173)
   ein (`zyklusPatch` -> `brauchtZyklusStempel`/`zyklusStempel`) — nichts tun
   gilt als Bestaetigung. Wer schon drin ist, wird nie neu gestempelt (sonst
   kaeme ein entfernter Tag zurueck). Der Tag steht ganz oben im Training
-  (`.zyklus-zeile`, Tipp = Rad mit "Tag 1 — neuer Zyklus"), nicht mehr in der
-  Werkzeugzeile. Anzeige in History-Tabelle (eigene Zeile, nur bei der
+  neben dem Datum (`.zyklus-zeile`, Tipp = Rad mit "Tag 1 — neuer Zyklus"). Anzeige in History-Tabelle (eigene Zeile, nur bei der
   Person), Tages-Detail und Uebungsverlauf ueber `zyklusTageFuerDaten`:
   gespeichert dunkel, errechnet blass mit "≈" — errechnete Werte nur
   zeigen, nie nachtraeglich speichern. `cycleDays` IMMER als flache
@@ -367,11 +400,10 @@ npm run preview   # Build lokal testen (Port 4173)
   Plan-Liste startet damit (`startMitStandard` in `mitBasis`). Ein Standard auf
   einer entfernten Alternative wirkt nicht mehr. Eine Wechsel-Zeile je Karte, der
   Knopf nennt das ZIEL, nie die aktuelle Uebung. Der Karten-Schluessel darf beim
-  Ringwechsel NICHT wechseln (sonst keine Schiebe-Animation) — darum aus
-  `basisExerciseId` + Index, nie aus `exerciseId`. Karten-Layout
-  Variante A (Gabriel 26.09.): Vorschaubild neben dem Titel, je Person ein Bereich
-  mit Farbkreis, zu zweit nebeneinander, sonst je eine Zeile; allein steht die
-  Wechsel-Zeile rechts neben dem Wert (`.karte-1`). Jeder Wechsel laeuft den
+  Ringwechsel und beim Verschieben NICHT wechseln (sonst keine Animation) —
+  darum `kartenSchluessel` aus `basisExerciseId` + Zaehler bei Doppelten, nie
+  aus `exerciseId` oder dem Index. Die Wechsel-Zeile steht unter dem
+  Uebungsnamen (`.exercise-zusatz`). Jeder Wechsel laeuft den
   Tausch-Weg (persist, Empfehlungen, Notification). Der 400-ms-Nachklick-Schutz
   (`istWischNachklick`) faengt das click nach einem Wisch ab — nicht entfernen.
   `alternativen`, `userExerciseIds`, `bevorzugt` als frische Kopien persistieren.

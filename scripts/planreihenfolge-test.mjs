@@ -9,7 +9,7 @@
 // Aufruf:  node ./scripts/planreihenfolge-test.mjs
 
 import {
-  verschiebe, zielIndex, versatz, sortiereTage, neueTagesPlaetze, naechsterTagesPlatz
+  verschiebe, zielIndex, zielNachKante, versatz, sortiereTage, neueTagesPlaetze, naechsterTagesPlatz
 } from '../src/utils/planReihenfolge.js'
 
 let fehler = 0
@@ -52,6 +52,18 @@ pruefe('unbekannter Startplatz: Liste unveraendert', ids(verschiebe(liste, 7, 0)
 // Vier Gruppen, 50 px hoch, Mitten bei 25/75/125/175 (Gruppe 2 mit
 // Alternativen waere hoeher — zielIndex arbeitet mit den gemessenen Mitten)
 const mitten = [25, 75, 125, 175]
+
+console.log('[planreihenfolge-test] Zielplatz nach der vorderen Kante (Karten im Training, v2.23.0):')
+// Karten verschieden hoch: 77 / 129 / 77 px, 5 px Abstand -> Kanten 0-77, 82-211, 216-293
+const kartenMitten = [38.5, 146.5, 254.5]
+pruefe('ohne Bewegung bleibt der Platz', zielNachKante(kartenMitten, 82, 211, 1) === 1)
+pruefe('hohe Karte bis an den Anfang der Liste gezogen -> Platz 0 (mit Mitten waere es noch 1)',
+  zielNachKante(kartenMitten, 0, 129, 1) === 0 && zielIndex(kartenMitten, 64.5, 1) === 1)
+pruefe('Oberkante knapp unter der Mitte des Nachbarn -> noch kein Wechsel', zielNachKante(kartenMitten, 40, 169, 1) === 1)
+pruefe('nach unten: Unterkante ueber der Mitte des Nachbarn -> ein Platz tiefer', zielNachKante(kartenMitten, 130, 259, 1) === 2)
+pruefe('knapp davor -> noch kein Wechsel', zielNachKante(kartenMitten, 120, 249, 1) === 1)
+pruefe('erste ganz nach unten -> letzter Platz', zielNachKante(kartenMitten, 400, 477, 0) === 2)
+pruefe('letzte ganz nach oben -> Platz 0', zielNachKante(kartenMitten, -50, 27, 2) === 0)
 
 console.log('[planreihenfolge-test] Zielplatz beim Ziehen:')
 pruefe('ohne Bewegung bleibt der Platz', zielIndex(mitten, 125, 2) === 2)

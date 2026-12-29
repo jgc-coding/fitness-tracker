@@ -26,7 +26,10 @@ import {
   satzStand,
   satzKurz,
   satzListeText,
-  ausgelasseneEintraege
+  ausgelasseneEintraege,
+  satzFelder,
+  satzFelderText,
+  einheitText
 } from '../src/utils/saetze.js'
 
 let fehler = 0
@@ -267,6 +270,59 @@ const f6 = quickLogFolge(3, [satz(1, 42, 10)], vorschlagJeSatz, [3])
 pruefe('Satz 3 ausgelassen: nur noch Satz 2', f6.map(e => e.setNumber).join(',') === '2')
 pruefe('alles gespeichert oder ausgelassen: leere Folge',
   quickLogFolge(3, [satz(1, 42, 10), satz(2, 42, 9)], vorschlagJeSatz, [3]).length === 0)
+
+console.log('[saetze-test] Felder je Satz auf der Karte (v2.23.0):')
+// Kurzschrift: "40:8h,8,8" = Gruppe 40 kg, Satz 1 heute, 2 und 3 letztes Mal;
+// "x" = ausgelassen, "-" = letztes Mal nicht gemacht
+const felderKurz = (f) => f.gruppen.map(g => `${g.weight ?? ''}:` + g.felder.map(x =>
+  x.zustand === 'heute' ? `${x.reps}h` : x.zustand === 'letztes' ? `${x.reps}` : x.zustand === 'ausgelassen' ? 'x' : '-'
+).join(',')).join(' ')
+const dreiGleich = [satz(1, 40, 8), satz(2, 40, 8), satz(3, 40, 7)]
+pruefe('gleiches Gewicht steht nur einmal', felderKurz(satzFelder(3, [], [], dreiGleich)) === '40:8,8,7')
+pruefe('letztes Mal nur 2 Saetze: der dritte bleibt leer, keine erfundene Zahl',
+  felderKurz(satzFelder(3, [], [], dreiGleich.slice(0, 2))) === '40:8,8,-')
+pruefe('zwei Gewichte: zwei Gruppen in Satz-Reihenfolge',
+  felderKurz(satzFelder(3, [], [], [satz(1, 25, 9), satz(2, 25, 6), satz(3, 22.5, 6)])) === '25:9,6 22.5:6')
+pruefe('gleiches Gewicht nur aufeinanderfolgend zusammen',
+  felderKurz(satzFelder(3, [], [], [satz(1, 20, 9), satz(2, 25, 6), satz(3, 20, 8)])) === '20:9 25:6 20:8')
+pruefe('Reihenfolge in der Datenbank ist egal',
+  felderKurz(satzFelder(3, [], [], [dreiGleich[2], dreiGleich[0], dreiGleich[1]])) === '40:8,8,7')
+pruefe('heute gespeicherter Satz ersetzt den von letztem Mal',
+  felderKurz(satzFelder(3, [satz(1, 40, 9)], [], dreiGleich)) === '40:9h,8,7')
+pruefe('heute schwerer: eigene Gruppe, der Rest bleibt letztes Mal',
+  felderKurz(satzFelder(3, [satz(1, 42.5, 6)], [], dreiGleich)) === '42.5:6h 40:8,7')
+pruefe('heute ausgelassen steht an seiner Stelle',
+  felderKurz(satzFelder(3, [satz(1, 40, 9), satz(2, 40, 8)], [3], dreiGleich)) === '40:9h,8h,x')
+pruefe('ausgelassen, aber doch gespeichert: gespeichert gewinnt',
+  felderKurz(satzFelder(3, [satz(3, 40, 6)], [3], dreiGleich)) === '40:8,8,6h')
+pruefe('fehlt letztes Mal Satz 1, steht das Gewicht trotzdem vorn',
+  felderKurz(satzFelder(3, [], [], [satz(2, 40, 8), satz(3, 40, 7)])) === '40:-,8,7')
+pruefe('Steigerung gilt nur fuer die Werte von letztem Mal',
+  felderKurz(satzFelder(3, [satz(1, 40, 9)], [], dreiGleich, g => g + 1.25)) === '40:9h 41.25:8,7')
+pruefe('0 kg (Koerpergewicht) ist ein Gewicht', felderKurz(satzFelder(2, [], [], [satz(1, 0, 12)])) === '0:12,-')
+pruefe('Gruppe weiss, ob heute etwas darin steht',
+  satzFelder(3, [satz(1, 42.5, 6)], [], dreiGleich).gruppen.map(g => g.heute).join(',') === 'true,false')
+pruefe('noch nie gemacht: leer', satzFelder(3, [], [], []).leer === true)
+pruefe('noch nie gemacht, aber heute ausgelassen: nicht leer', satzFelder(3, [], [1, 2, 3], []).leer === false)
+pruefe('mit Werten: nicht leer', satzFelder(3, [], [], dreiGleich).leer === false)
+pruefe('ein Satz je Uebung: keine Felder', satzFelder(1, [], [], dreiGleich) === null)
+pruefe('mehr Saetze als eingestellt: nur die eingestellten', felderKurz(satzFelder(2, [], [], dreiGleich)) === '40:8,8')
+pruefe('doppelte Satznummer: der spaeter eingetragene Satz',
+  felderKurz(satzFelder(2, [], [], [satz(1, 40, 8, '2026-09-26T10:00:00.000Z'), satz(1, 45, 5, '2026-09-26T11:00:00.000Z')])) === '45:5,-')
+
+console.log('[saetze-test] Vorlesetext der Felder:')
+pruefe('letztes Mal und heute getrennt',
+  satzFelderText(satzFelder(3, [satz(1, 42.5, 6)], [], dreiGleich)) === 'Heute 42.5 × 6. Letztes Mal 40 × 8, 40 × 7. 1 von 3 Saetzen gespeichert')
+pruefe('ausgelassene genannt',
+  satzFelderText(satzFelder(3, [satz(1, 40, 9), satz(2, 40, 8)], [3], dreiGleich)) === 'Heute 40 × 9, 40 × 8. 2 von 3 Saetzen gespeichert, 1 ausgelassen')
+pruefe('ohne Werte', satzFelderText(satzFelder(3, [], [], [])) === 'Noch keine Werte. 0 von 3 Saetzen gespeichert')
+
+console.log('[saetze-test] Eine Einheit in einer Zeile:')
+pruefe('gleiches Gewicht einmal', einheitText(dreiGleich, 3) === '40× 8 · 8 · 7')
+pruefe('gemischte Gewichte je Satz', einheitText([satz(2, 26, 7), satz(1, 19, 6), satz(3, 28, 7)], 3) === '19×6 · 26×7 · 28×7')
+pruefe('ein einzelner Satz', einheitText([satz(1, 35, 8)], 3) === '35 × 8')
+pruefe('Referenzwert-Nutzer: der zuletzt eingetragene Satz', einheitText([satz(1, 35, 8), satz(2, 40, 6)], 1) === '40 × 6')
+pruefe('ohne Saetze leer', einheitText([], 3) === '')
 
 if (fehler > 0) {
   console.error(`[saetze-test] ROT: ${fehler} Pruefung(en) fehlgeschlagen`)

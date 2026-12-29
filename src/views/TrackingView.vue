@@ -1,6 +1,8 @@
 <template>
   <div class="tracking-view">
-    <TopBar title="Tracking">
+    <!-- Im laufenden Training steht oben der Trainingstag (v2.23.0): spart die
+         eigene Titelzeile darunter -->
+    <TopBar :title="workoutStore.isWorkoutActive ? (currentDay?.title || 'Workout') : 'Tracking'">
       <template #right>
         <button v-if="workoutStore.isWorkoutActive" class="btn btn-ghost" @click="showDaySelector = true">
           Tag wechseln
@@ -53,14 +55,41 @@
 
       <!-- Active workout -->
       <div v-else class="workout-active">
+        <!-- Eine Zeile Kopf (v2.23.0, Gabriel 29.12.2026: so wenig scrollen wie
+             moeglich): Datum, Zyklustag, Deload links, Farbkreise rechts.
+             Passt links nicht alles nebeneinander, rutscht es in eine zweite
+             Zeile. -->
         <div class="workout-header">
-          <div class="workout-titel">
-            <h2>{{ currentDay?.title || 'Workout' }}</h2>
+          <div class="workout-info">
             <span class="workout-date">{{ formattedDate }}</span>
+            <!-- Zyklustag (v2.16.0, Gabriel 14.11.2026): Beim Start steht der
+                 errechnete Tag schon drin (Stempel im Store) — nichts tun gilt
+                 als Bestaetigung, ein Tipp korrigiert. Blass mit "≈" nur, wenn
+                 das Training keinen Tag traegt (alter Stand, bewusst entfernt).
+                 Nur wenn die Zyklus-Person mittrainiert. -->
+            <button
+              v-if="zyklusUser"
+              type="button"
+              class="zyklus-zeile"
+              :style="{ '--user-color': zyklusUser.color }"
+              :aria-label="zyklusLabel"
+              @click="openCycleModal"
+            >
+              <span class="zyklus-punkt" aria-hidden="true"></span>
+              <span v-if="currentCycleDay != null" class="zyklus-wert">Zyklustag {{ currentCycleDay }}</span>
+              <span v-else-if="zyklusErrechnet" class="zyklus-wert zyklus-errechnet">Zyklustag ≈ {{ zyklusErrechnet.tag }}</span>
+              <span v-else class="zyklus-wert zyklus-errechnet">Zyklustag eintragen</span>
+            </button>
             <!-- Deload-Woche (v2.18.0): nur bei den Personen, die sie
                  eingetragen haben; ersetzt das alte Banner aus der Planung -->
-            <span v-if="deloadImTraining.length" class="deload-chip" :title="`Deload-Woche: ${deloadImTraining.map(u => u.name).join(', ')}`">
-              Deload-Woche
+            <span
+              v-if="deloadImTraining.length"
+              class="deload-chip"
+              role="img"
+              :aria-label="deloadLabel"
+              :title="deloadLabel"
+            >
+              Deload
               <template v-if="deloadImTraining.length < authStore.activeUsers.length">
                 <span
                   v-for="user in deloadImTraining"
@@ -92,36 +121,18 @@
           </button>
         </div>
 
-        <!-- Zyklustag ganz oben (v2.16.0, Gabriel 14.11.2026; vorher ein
-             Knopf in der Werkzeugzeile): Beim Start steht der errechnete Tag
-             schon drin (Stempel im Store) — nichts tun gilt als Bestaetigung,
-             ein Tipp korrigiert. Blass mit "≈" nur, wenn das Training keinen
-             Tag traegt (alter Stand, bewusst entfernt). Nur wenn die
-             Zyklus-Person mittrainiert. -->
-        <button
-          v-if="zyklusUser"
-          type="button"
-          class="zyklus-zeile"
-          :style="{ '--user-color': zyklusUser.color }"
-          @click="openCycleModal"
-        >
-          <span class="zyklus-punkt" aria-hidden="true"></span>
-          <span v-if="currentCycleDay != null" class="zyklus-wert">Zyklustag {{ currentCycleDay }}</span>
-          <span v-else-if="zyklusErrechnet" class="zyklus-wert zyklus-errechnet">Zyklustag ≈ {{ zyklusErrechnet.tag }}</span>
-          <span v-else class="zyklus-wert zyklus-errechnet">Zyklustag eintragen</span>
-          <span class="zyklus-aktion">{{ currentCycleDay != null ? 'ändern' : (zyklusErrechnet ? 'bestätigen' : '') }}</span>
-        </button>
-
         <!-- Uebungsliste, kompakt (Variante A aus zwei Skizzen, Gabriel
-             26.09.2026): Kopf mit kleinem Vorschaubild, darunter je Person
-             ein Bereich. Die Werte je Person rechnet `kartenZeilen` vor.
-             Schluessel = geplante Uebung: der Ringwechsel setzt seit v2.10
-             `exerciseId`, die Karte muss trotzdem bleiben (Schiebe-Animation). -->
+             26.09.2026; v2.23.0 noch flacher: Notiz und Alternative stehen
+             klein unter dem Namen). Die Werte je Person rechnet `kartenZeilen`
+             vor. Schluessel = geplante Uebung (`kartenSchluessel`): der
+             Ringwechsel setzt seit v2.10 `exerciseId`, die Karte muss trotzdem
+             bleiben (Schiebe-Animation), ebenso beim Verschieben. -->
         <div
           v-for="karte in kartenZeilen"
-          :key="(karte.entry.basisExerciseId || karte.entry.exerciseId) + '-' + karte.index"
+          :key="karte.schluessel"
           class="card exercise-card"
-          :class="['karte-' + karte.nutzer.length, { 'exercise-active': activeExerciseIndex === karte.index }]"
+          :class="{ 'exercise-active': activeExerciseIndex === karte.index, 'wird-gezogen': istGezogen(karte.index) }"
+          :style="ziehStil(karte.index)"
           @click="openExerciseInput(karte.index)"
           @touchstart.passive="onCardTouchStart"
           @touchend.passive="onCardTouchEnd($event, karte.index)"
@@ -131,7 +142,7 @@
                bevorzugten Nutzers), ohne Bild die MuscleMap klein als Platzhalter. Tipp
                aufs Vorschaubild oeffnet die Detailansicht, NICHT das
                Eingabe-Rad — darum @click.stop. Wechselt die Kopf-Uebung,
-               schieben Bild und Name zur Seite (Transition, Schluessel =
+               schieben Bild und Titel zur Seite (Transition, Schluessel =
                Uebung). -->
           <div class="exercise-kopf">
             <div class="exercise-thumb" @click.stop="openExerciseDetail(karte.kopf)">
@@ -152,26 +163,63 @@
               </Transition>
             </div>
             <Transition :name="schiebeName" mode="out-in">
-              <h3 :key="karte.kopf" class="exercise-name">
-                <UebungsName :name="getExerciseName(karte.kopf)" /><span
-                  v-if="getExerciseNotes(karte.kopf)"
-                  class="exercise-notes-inline"
-                > ({{ getExerciseNotes(karte.kopf) }})</span>
-              </h3>
+              <div :key="karte.kopf" class="exercise-titel">
+                <!-- Eine Zeile, lange Namen mit "…": ganz stehen sie im Rad
+                     und in der Detailansicht -->
+                <h3 class="exercise-name"><UebungsName :name="getExerciseName(karte.kopf)" /></h3>
+                <!-- Zweite Zeile, klein: Notiz (Sitz-Einstellung) und der
+                     Schnellwechsel fuer ALLE zusammen (nur mit hinterlegten
+                     Alternativen, Gabriel 04.10.2026). Der Knopf nennt das ZIEL
+                     eines Tipps — die aktuelle Uebung steht darueber (Gabriel
+                     26.09.2026). Wischen ueber die Karte wechselt genauso. Der
+                     Stern merkt die Uebung als Standard dieses Plan-Platzes
+                     fuer alle (erneuter Tipp entfernt ihn). -->
+                <div v-if="karte.notiz || karte.ziel" class="exercise-zusatz">
+                  <span v-if="karte.notiz" class="exercise-notes-inline">{{ karte.notiz }}</span>
+                  <button
+                    v-if="karte.ziel"
+                    class="ring-btn"
+                    :aria-label="`Alle wechseln zu ${getExerciseName(karte.ziel)}`"
+                    @click.stop="tapRing(karte.index)"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h13m0 0l-3-3m3 3l-3 3M20 17H7m0 0l3 3m-3-3l3-3"/></svg>
+                    <span class="ring-name"><UebungsName :name="getExerciseName(karte.ziel)" /></span>
+                  </button>
+                  <button
+                    v-if="karte.ziel && karte.standardMoeglich"
+                    class="star-btn"
+                    :class="{ active: karte.istStandard }"
+                    :aria-pressed="karte.istStandard"
+                    title="Diese Uebung als Standard fuer alle merken"
+                    @click.stop="merkeStandard(karte.index)"
+                  >&#9733;</button>
+                </div>
+              </div>
             </Transition>
-            <button class="btn-icon" aria-label="Uebung tauschen" @click.stop="openSwap(karte.index)">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+            <!-- Tipp = Uebung tauschen; gedrueckt halten und ziehen =
+                 Reihenfolge von heute aendern (v2.23.0, Wunsch Gabriel
+                 29.12.2026). Der Plan bleibt, wie er ist. -->
+            <button
+              class="btn-icon karten-griff"
+              aria-label="Uebung tauschen, gedrueckt halten und ziehen zum Verschieben"
+              title="Tippen: tauschen. Halten und ziehen: verschieben"
+              @click.stop="openSwap(karte.index)"
+              @touchstart.passive="starteZiehen($event, karte.index)"
+              @mousedown="starteZiehen($event, karte.index)"
+              @contextmenu="onKontextmenue"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
             </button>
           </div>
 
-          <!-- Werte je Person, darunter EINE Wechsel-Zeile fuer alle. Layout
-               nach Anzahl: 1 volle Breite (die Wechsel-Zeile rechts in
-               derselben Reihe, .karte-1), 2 nebeneinander, 3 untereinander. -->
-          <div class="exercise-values" :class="'users-' + karte.nutzer.length">
+          <!-- Werte je Person, nebeneinander, solange sie passen; sonst rutscht
+               die naechste Person in eine eigene Zeile (flex-wrap). -->
+          <div class="exercise-values">
             <div
               v-for="z in karte.nutzer"
               :key="z.user.id"
               class="user-value"
+              :class="{ 'mehr-saetze': z.felder }"
               role="group"
               :aria-label="z.user.name"
               :style="{ borderLeftColor: z.user.color }"
@@ -179,11 +227,31 @@
               <div class="user-value-zeile">
                 <span class="user-kreis" :style="{ background: z.user.color }" aria-hidden="true">{{ z.user.name.charAt(0) }}</span>
                 <!-- Wert der aktiven Uebung dieser Person: heute gespeichert
-                     fett, sonst der Vorschlag kursiv. Wer mehrere Saetze
-                     erfasst, sieht dazu je Satz einen Punkt (voll =
-                     gespeichert). -->
+                     fett, sonst der Vorschlag kursiv. -->
                 <Transition :name="schiebeName" mode="out-in">
-                  <span :key="z.exId" class="user-value-data">
+                  <!-- Mehrere Saetze: je Satz ein Feld mit den Wdh (v2.23.0,
+                       Wunsch Gabriel 29.12.2026), gleiches Gewicht davor nur
+                       einmal. Gefuellt = heute gespeichert, kursiv = letztes
+                       Mal, gestrichelt = letztes Mal nicht gemacht,
+                       durchgestrichen = heute ausgelassen (satzFelder). -->
+                  <span
+                    v-if="z.felder"
+                    :key="'felder-' + z.exId"
+                    class="user-value-data satz-felder"
+                    role="img"
+                    :aria-label="satzFelderText(z.felder)"
+                    :style="{ '--user-color': z.user.color, '--user-bg': z.user.bgColor }"
+                  >
+                    <template v-if="z.felder.leer">--</template>
+                    <template v-else>
+                      <span v-for="(g, gi) in z.felder.gruppen" :key="gi" class="satz-gruppe" :class="{ heute: g.heute }">
+                        <span v-if="g.weight != null" class="satz-gewicht">{{ g.weight }}×</span>
+                        <span v-for="f in g.felder" :key="f.n" class="satz-feld" :class="f.zustand">{{ f.reps ?? '–' }}</span>
+                      </span>
+                      <span v-if="z.steigern && z.punkte.erledigt < z.punkte.slots" class="increase-hint">&#8593;</span>
+                    </template>
+                  </span>
+                  <span v-else :key="z.exId" class="user-value-data">
                     <template v-if="z.wert">
                       <span :class="{ 'rec-hint': !z.wert.gespeichert }">{{ z.wert.weight }}</span>
                       <!-- Wdh aus DEMSELBEN Satz wie das Gewicht. {{ ' ' }} statt
@@ -195,21 +263,6 @@
                       <span v-if="!z.wert.gespeichert && z.steigern" class="increase-hint">&#8593;</span>
                     </template>
                     <template v-else>--</template>
-                    <!-- Je Position ein Punkt: voll = gespeichert, leer =
-                         offen, durchgestrichen = ausgelassen (v2.15.0) -->
-                    <span
-                      v-if="z.punkte"
-                      class="satz-punkte"
-                      role="img"
-                      :aria-label="`${z.punkte.fertig} von ${z.punkte.slots} Saetzen gespeichert${z.punkte.ausgelassen ? `, ${z.punkte.ausgelassen} ausgelassen` : ''}`"
-                      :style="{ '--user-color': z.user.color }"
-                    >
-                      <i
-                        v-for="(zustand, i) in z.punkte.zustaende"
-                        :key="i"
-                        :class="zustand"
-                      ></i>
-                    </span>
                   </span>
                 </Transition>
                 <!-- Steigern-Knopf (v2.17.0): aus | erinnern (gestrichelter
@@ -237,32 +290,20 @@
             </div>
           </div>
 
-          <!-- Schnellwechsel fuer ALLE zusammen (nur mit hinterlegten
-               Alternativen, Gabriel 04.10.2026): Der Knopf nennt das ZIEL
-               eines Tipps — die aktuelle Uebung steht schon im Kartentitel
-               (Gabriel 26.09.2026). Wischen ueber die Karte wechselt genauso.
-               Der Stern merkt die Uebung als Standard dieses Plan-Platzes
-               fuer alle (erneuter Tipp entfernt ihn). -->
-          <Transition :name="schiebeName" mode="out-in">
-            <div v-if="karte.ziel" :key="karte.kopf" class="karte-wechsel">
-              <button
-                class="ring-btn"
-                :aria-label="`Alle wechseln zu ${getExerciseName(karte.ziel)}`"
-                @click.stop="tapRing(karte.index)"
-              >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h13m0 0l-3-3m3 3l-3 3M20 17H7m0 0l3 3m-3-3l3-3"/></svg>
-                <span class="ring-name"><UebungsName :name="getExerciseName(karte.ziel)" /></span>
-              </button>
-              <button
-                v-if="karte.standardMoeglich"
-                class="star-btn"
-                :class="{ active: karte.istStandard }"
-                :aria-pressed="karte.istStandard"
-                title="Diese Uebung als Standard fuer alle merken"
-                @click.stop="merkeStandard(karte.index)"
-              >&#9733;</button>
-            </div>
-          </Transition>
+          <!-- Nur wenn die Uebung heute anders liegt als beim letzten Mal
+               (zuerst statt nach einer anderen derselben Muskelgruppe oder
+               umgekehrt): was zuletzt in DIESER Lage ging (v2.23.0, Variante A,
+               Gabriel 29.12.2026; Regeln in utils/trainingsLage.js) -->
+          <div v-if="karte.lageZeile" class="karte-lage">
+            <template v-for="teil in karte.lageZeile" :key="teil.text">
+              <!-- {{ ' ' }}: optisch trennt der Abstand, beim Vorlesen das
+                   Leerzeichen -->
+              <span>{{ teil.text }}{{ teil.werte.length ? ':' : '' }}</span>{{ ' ' }}
+              <template v-for="w in teil.werte" :key="w.userId">
+                <span class="lage-wert"><b :style="{ color: w.farbe }">{{ w.kuerzel }}</b> {{ w.text }}</span>{{ ' ' }}
+              </template>
+            </template>
+          </div>
         </div>
 
         <!-- Werkzeugzeile unter der Uebungsliste (Variante C, Gabriel
@@ -352,6 +393,10 @@
           Empfehlung: {{ pickerRecommendation.weight }}kg<template v-if="pickerLastReps != null"> x {{ pickerLastReps }}</template>
           <span v-if="pickerShouldIncrease" class="increase-hint"> &#8593; erhoeht</span>
         </div>
+
+        <!-- Uebung liegt heute anders als letztes Mal: der Wert aus dieser
+             Lage auch hier, das Rad verdeckt die Karte -->
+        <div v-if="pickerLage" class="picker-lage">{{ pickerLage }}</div>
 
         <!-- Wheel pickers side by side. Langhantel und Scheiben-Maschinen mit
              zwei Seiten (utils/gewichtProSeite.js): links "Pro Seite", in der
@@ -641,8 +686,15 @@ import {
   ohneSatz,
   satzStand,
   satzKurz,
-  satzListeText
+  satzListeText,
+  satzFelder,
+  satzFelderText,
+  einheitText
 } from '../utils/saetze.js'
+import { verschiebe } from '../utils/planReihenfolge.js'
+import { lageImTraining, lageVergleich, lageText, lageZeile } from '../utils/trainingsLage.js'
+import { useZiehSortieren } from '../composables/useZiehSortieren.js'
+import { useTrainingsLage } from '../composables/useTrainingsLage.js'
 import bildKatalog from '../data/uebungskatalog.json'
 import {
   requestNotificationPermission,
@@ -682,6 +734,9 @@ const steigernStand = reactive({})
 // Saetze der letzten Einheit je Uebung und Person (ohne das laufende
 // Workout) — Quelle fuer "Letztes Mal, Satz n" und die Vorschlaege je Satz
 const letzteEinheit = reactive({})
+// In welcher Lage (erste ihrer Muskelgruppe oder danach) jede Uebung zuletzt
+// dran war und was dort ging (v2.23.0)
+const { staende: lageStaende, ladeLagen } = useTrainingsLage(getMuscleGroupId)
 const workoutExercises = ref([])
 const currentDay = ref(null)
 
@@ -984,18 +1039,67 @@ function satzPunkte(exerciseId, userId) {
   return satzStand(slotsFuer(exerciseId, userId), saetzeHeute(exerciseId, userId), ausgelassenHeute(exerciseId, userId))
 }
 
+// Felder je Satz fuer die Karte (null bei einem Satz je Uebung)
+function kartenFelder(exerciseId, userId) {
+  return satzFelder(
+    slotsFuer(exerciseId, userId),
+    saetzeHeute(exerciseId, userId),
+    ausgelassenHeute(exerciseId, userId),
+    letzteEinheit[exerciseId]?.[userId] || [],
+    gewicht => mitSteigerung(exerciseId, userId, gewicht)
+  )
+}
+
+// Liegt die Uebung heute anders als beim letzten Mal? { userId, lage,
+// vergleich, text } — ohne Vergleich, sobald die Person hier fertig ist.
+function lageFuer(exerciseId, userId, fertig) {
+  const lage = lageImTraining({
+    exerciseId,
+    userId,
+    liste: workoutExercises.value,
+    saetze: workoutStore.currentSets,
+    log: workoutStore.activeWorkout,
+    gruppeVon: getMuscleGroupId
+  })
+  const vergleich = fertig ? null : lageVergleich(lageStaende[exerciseId]?.[userId], lage)
+  return {
+    userId,
+    lage,
+    vergleich,
+    text: vergleich?.wert ? einheitText(vergleich.wert.saetze, authStore.satzZahl(userId)) : ''
+  }
+}
+
+// Zusatz-Zeile unter den Werten, mit Farbe und Buchstabe je Person
+function lageZeileFuer(nutzer, kopf) {
+  const zeile = lageZeile(nutzer.map(z => z.lage), getMuscleGroupId(kopf))
+  return zeile?.map(teil => ({
+    ...teil,
+    werte: teil.werte.map(w => {
+      const user = nutzer.find(z => z.user.id === w.userId).user
+      return { ...w, farbe: user.color, kuerzel: user.name.charAt(0) }
+    })
+  })) || null
+}
+
+// Schluessel je Karte: die geplante Uebung, bei doppelten mit Zaehler. Bleibt
+// beim Ringwechsel UND beim Verschieben gleich (ohne Platz in der Liste), sonst
+// baute Vue die Karten neu auf.
+const kartenSchluessel = computed(() => {
+  const gesehen = {}
+  return workoutExercises.value.map(e => {
+    const basis = e.basisExerciseId || e.exerciseId
+    gesehen[basis] = (gesehen[basis] || 0) + 1
+    return `${basis}-${gesehen[basis]}`
+  })
+})
+
 // Alles, was eine Karte zeigt, einmal vorgerechnet (statt dieselben Aufrufe
 // im Template mehrfach zu wiederholen). Haengt an Saetzen, Vorschlaegen,
 // Nutzern und Einstellungen — Vue rechnet bei jeder Aenderung neu.
-const kartenZeilen = computed(() => workoutExercises.value.map((entry, index) => ({
-  entry,
-  index,
-  kopf: kopfId(entry),
-  // Ziel der gemeinsamen Wechsel-Zeile, gemessen an der Uebung im Titel
-  ziel: wechselAnzeige(entry, preferredUserId.value, preferredUserId.value).ziel,
-  standardMoeglich: kannStandardMerken(index),
-  istStandard: kartenStandard(entry, standardReihenfolge.value) === kopfId(entry),
-  nutzer: authStore.activeUsers.map(user => {
+const kartenZeilen = computed(() => workoutExercises.value.map((entry, index) => {
+  const kopf = kopfId(entry)
+  const nutzer = authStore.activeUsers.map(user => {
     const exId = aktiveId(entry, user.id)
     const stand = steigernStand[exId]?.[user.id]
     const steigernZustand = knopfZustand({
@@ -1003,18 +1107,50 @@ const kartenZeilen = computed(() => workoutExercises.value.map((entry, index) =>
       faellig: stand?.faellig,
       aktiv: authStore.steigernErinnerung(user.id)
     })
+    const wert = kartenWert(exId, user.id)
+    const punkte = satzPunkte(exId, user.id)
+    const fertig = punkte ? punkte.erledigt >= punkte.slots : !!wert?.gespeichert
     return {
       user,
       exId,
-      wert: kartenWert(exId, user.id),
+      wert,
+      felder: kartenFelder(exId, user.id),
       steigern: increaseFlags[exId]?.[user.id] || false,
       steigernZustand,
       steigernText: knopfText({ zustand: steigernZustand, grund: stand?.grund, wochen: stand?.wochen, max: stand?.max, name: user.name }),
-      punkte: satzPunkte(exId, user.id),
+      punkte,
+      lage: lageFuer(exId, user.id, fertig),
       eigene: wechselAnzeige(entry, user.id, preferredUserId.value).eigene
     }
   })
-})))
+  return {
+    entry,
+    index,
+    schluessel: kartenSchluessel.value[index],
+    kopf,
+    notiz: getExerciseNotes(kopf),
+    // Ziel des gemeinsamen Wechsels, gemessen an der Uebung im Titel
+    ziel: wechselAnzeige(entry, preferredUserId.value, preferredUserId.value).ziel,
+    standardMoeglich: kannStandardMerken(index),
+    istStandard: kartenStandard(entry, standardReihenfolge.value) === kopf,
+    nutzer,
+    lageZeile: lageZeileFuer(nutzer, kopf)
+  }
+}))
+
+// Dieselbe Auskunft im Rad, fuer den gewaehlten Satz und mit Datum:
+// "Als 1. Rücken-Übung (09.12.): 40kg x 12"
+const pickerLage = computed(() => {
+  const z = kartenZeilen.value[activeExerciseIndex.value]?.nutzer.find(n => n.user.id === pickerUserId.value)
+  const wert = z?.lage.vergleich?.wert
+  if (!wert) return ''
+  const satz = pickerSlots.value > 1
+    ? wert.saetze.find(s => s.setNumber === pickerSatz.value)
+    : letzterSatz(wert.saetze)
+  if (!satz) return ''
+  const wdh = satz.reps != null ? ` x ${satz.reps}` : ''
+  return `${lageText(z.lage.lage, getMuscleGroupId(z.exId))} (${formatDayShort(wert.date)}): ${satz.weight}kg${wdh}`
+})
 
 // Wdh der letzten Einheit — aus DEMSELBEN gespeicherten Satz wie der
 // Gewichtsvorschlag daneben. Vorher standen beide in getrennten Speichern, die
@@ -1031,7 +1167,15 @@ function getWeightStep(exerciseId) {
   return eq === 'barbell' || eq === 'machine_weight' ? 1.25 : 1
 }
 
+// Steigern-Merker auf ein Gewicht von letztem Mal: Schrittweite aufschlagen
+function mitSteigerung(exerciseId, userId, gewicht) {
+  return increaseFlags[exerciseId]?.[userId]
+    ? Math.round((gewicht + getWeightStep(exerciseId)) * 100) / 100
+    : gewicht
+}
+
 async function loadRecommendations() {
+  const paare = new Map()
   for (const ex of workoutExercises.value) {
     // Je Nutzer SEINE aktive Uebung (Schnellwechsel-Ring) — der Schluessel in
     // recommendations/increaseFlags ist immer die Uebung, die er wirklich
@@ -1041,8 +1185,15 @@ async function loadRecommendations() {
     for (const user of authStore.activeUsers) {
       for (const exId of new Set([aktiveId(ex, user.id), ...ringFuer(ex)])) {
         await ladeVorschlag(exId, user.id, gruppeFuer(ex, exId))
+        paare.set(`${exId}|${user.id}`, { exerciseId: exId, userId: user.id })
       }
     }
+  }
+  // Nur eine Zusatz-Auskunft: scheitert sie, fehlt die Zeile, sonst nichts
+  try {
+    await ladeLagen([...paare.values()], workoutStore.activeWorkout?.id)
+  } catch (err) {
+    console.error('[Fitness Tracker] [ERROR] Vergleich nach Reihenfolge nicht geladen:', err)
   }
 }
 
@@ -1090,9 +1241,7 @@ async function ladeVorschlag(exId, userId, gruppe = gruppeZuUebung(exId, userId)
   if (basis) {
     // Steigern-Merker wirkt direkt auf den Vorschlag: Schrittweite aufschlagen,
     // der Pfeil im UI zeigt dann nur noch an, DASS erhoeht wurde.
-    const weight = shouldInc
-      ? Math.round((basis.weight + getWeightStep(exId)) * 100) / 100
-      : basis.weight
+    const weight = mitSteigerung(exId, userId, basis.weight)
     // basis traegt die Wdh dieses Satzes mit — getLastReps liest sie von
     // hier. Ein Eintrag, ein Paar: das Rad startet mit dem, was die Karte
     // zeigt, und ein leeres Abfrageergebnis kann kein halbes Paar hinterlassen.
@@ -1135,10 +1284,7 @@ function satzVorschlag(exId, userId, n) {
   }
   const satz = satzAusEinheit(letzteEinheit[exId]?.[userId] || [], n)
   if (!satz) return null
-  const weight = increaseFlags[exId]?.[userId]
-    ? Math.round((satz.weight + getWeightStep(exId)) * 100) / 100
-    : satz.weight
-  return { weight, reps: satz.reps }
+  return { weight: mitSteigerung(exId, userId, satz.weight), reps: satz.reps }
 }
 
 // --- Workout-Notiz und Zyklustag (P11): beide Felder liegen am workoutLog ---
@@ -1162,6 +1308,15 @@ const currentCycleDay = computed(() => {
   const days = workoutStore.activeWorkout?.cycleDays
   return uid && days && days[uid] != null ? days[uid] : null
 })
+
+// Vorlesetext der Zyklustag-Zeile: sagt, was ein Tipp tut
+const zyklusLabel = computed(() => {
+  if (currentCycleDay.value != null) return `Zyklustag ${currentCycleDay.value}, tippen zum Aendern`
+  if (zyklusErrechnet.value) return `Zyklustag errechnet ${zyklusErrechnet.value.tag}, tippen zum Bestaetigen`
+  return 'Zyklustag eintragen'
+})
+
+const deloadLabel = computed(() => `Deload-Woche: ${deloadImTraining.value.map(u => u.name).join(', ')}`)
 
 const cycleValues = computed(() => {
   const vals = []
@@ -1363,6 +1518,8 @@ function onCardTouchStart(e) {
 }
 
 function onCardTouchEnd(e, index) {
+  // Diese Beruehrung hat die Karte verschoben — das ist kein Wisch
+  if (ziehen.value) return
   const dx = e.changedTouches[0].clientX - touchStart.x
   const dy = e.changedTouches[0].clientY - touchStart.y
   if (Math.abs(dx) <= 40 || Math.abs(dx) <= 2 * Math.abs(dy)) return
@@ -1372,6 +1529,32 @@ function onCardTouchEnd(e, index) {
   // Egal wo auf der Karte: alle wechseln zusammen. Wisch nach links =
   // vorwaerts im Ring, nach rechts = zurueck
   wechsleKarte(index, dx < 0 ? 1 : -1)
+}
+
+// --- Reihenfolge von heute aendern (v2.23.0): Griff halten und ziehen ---
+// Gilt nur fuer dieses Training (Liste am workoutLog), der Plan bleibt. Den
+// Ablauf der Geste regelt useZiehSortieren. Nach jedem Loslassen faengt der
+// Nachklick-Schutz das click ab — sonst ginge "Uebung tauschen" auf.
+const { ziehen, start: starteZiehen, stil: ziehStil, istGezogen, onKontextmenue } = useZiehSortieren({
+  eintrag: '.exercise-card',
+  onLosgelassen: () => { letzterWischUm = Date.now() },
+  onVerschoben: verschiebeKarte
+})
+
+async function verschiebeKarte(von, nach) {
+  const vorher = workoutExercises.value
+  // Merkt sich nur die zuletzt geoeffnete Karte; der Platz stimmt nicht mehr
+  activeExerciseIndex.value = -1
+  workoutExercises.value = verschiebe(vorher, von, nach)
+  try {
+    await workoutStore.persistWorkoutExercises(workoutExercises.value)
+  } catch (err) {
+    console.error('[Fitness Tracker] [ERROR] Reihenfolge nicht gespeichert:', workoutStore.activeWorkout?.id, err)
+    workoutExercises.value = vorher
+    zeigeRueckgaengigFehler(`${err?.name || 'Fehler'} · Verschieben ${workoutStore.activeWorkout?.id}`, 'Die Reihenfolge wurde nicht gespeichert. Bitte noch einmal ziehen.')
+    return
+  }
+  updateNotification()
 }
 
 function openExerciseInput(index) {
@@ -1805,11 +1988,13 @@ const swapOriginalName = computed(() => {
 })
 
 // "Dauerhaft" gibt es nur fuer Uebungen, die wirklich im Plan-Tag stehen —
-// nicht fuer Quick-Adds (Index hinter Planlaenge) und nicht im individuellen Training.
+// nicht fuer Quick-Adds und nicht im individuellen Training. Der Platz im Plan
+// kommt aus planPositionFuer: seit die Karten verschiebbar sind (v2.23.0), ist
+// der Karten-Platz nicht mehr der Plan-Platz.
 const canSwapPermanently = computed(() => {
   const day = currentDay.value
   if (!day?.id || workoutStore.activeWorkout?.isCustom) return false
-  return swapIndex.value >= 0 && swapIndex.value < (day.exercises?.length || 0)
+  return swapIndex.value >= 0 && planPositionFuer(swapIndex.value) >= 0
 })
 
 function openSwap(index) {
@@ -1824,8 +2009,17 @@ async function applySwap(permanent) {
   const newExerciseId = swapTargetId.value
   if (!newExerciseId) return
   if (swapIndex.value >= 0 && swapIndex.value < workoutExercises.value.length) {
+    const planIndex = permanent && canSwapPermanently.value ? planPositionFuer(swapIndex.value) : -1
+    const eintrag = workoutExercises.value[swapIndex.value]
     workoutExercises.value[swapIndex.value] = {
-      ...workoutExercises.value[swapIndex.value],
+      ...eintrag,
+      // Dauerhaft: die neue Uebung ist ab jetzt die geplante. Bliebe die alte
+      // Basis stehen, faende die Karte ihren Plan-Platz nicht mehr. Eine
+      // Alternative, die zur 1. Wahl wird, ist keine Alternative mehr.
+      ...(planIndex >= 0 ? {
+        basisExerciseId: newExerciseId,
+        alternativen: (eintrag.alternativen || []).filter(id => id !== newExerciseId)
+      } : {}),
       exerciseId: newExerciseId,
       // Freier Tausch ist eine Karten-Entscheidung fuer ALLE: individuelle
       // Ring-Staende werden zurueckgesetzt, jeder folgt der neuen Uebung
@@ -1834,14 +2028,14 @@ async function applySwap(permanent) {
     // Abweichung am Workout-Log sichern — sonst ist sie nach Tab-Wechsel/Reload weg
     await workoutStore.persistWorkoutExercises(workoutExercises.value)
 
-    if (permanent && canSwapPermanently.value) {
+    if (planIndex >= 0) {
       const day = currentDay.value
       // Jeden Eintrag kopieren, `alternativen`/`bevorzugt` als frische Kopien:
       // reaktive Vue-Proxys kann IndexedDB nicht klonen (DataCloneError beim put).
       // basisExerciseId gehoert dem Workout-Log, nicht dem Plan — nicht mitschreiben.
       const updated = day.exercises.map((e, i) =>
-        i === swapIndex.value
-          ? { ...e, exerciseId: newExerciseId, alternativen: [...(e.alternativen || [])], bevorzugt: { ...(e.bevorzugt || {}) } }
+        i === planIndex
+          ? { ...e, exerciseId: newExerciseId, alternativen: (e.alternativen || []).filter(id => id !== newExerciseId), bevorzugt: { ...(e.bevorzugt || {}) } }
           : { ...e, alternativen: [...(e.alternativen || [])], bevorzugt: { ...(e.bevorzugt || {}) } }
       )
       await plansStore.updateTrainingDay(day.id, { exercises: updated })
@@ -1914,6 +2108,14 @@ async function finishWorkout() {
 }
 
 onMounted(async () => {
+  // VOR dem ersten await: bis v2.22 stand das hinter allen Vorschlaegen. Ein
+  // Satz vom Sperrbildschirm, der waehrenddessen kam, erschien weder auf der
+  // Karte noch unter "Hochladen" (erst nach dem naechsten App-Start), und wer
+  // die Ansicht vorher verliess, liess den Empfaenger angemeldet zurueck.
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', onSwMessage)
+  }
+
   await loadExercises()
   await plansStore.loadPlans()
   await authStore.loadUserNames()
@@ -1948,10 +2150,6 @@ onMounted(async () => {
   // App-Shortcut "Individuelles Training" (Long-Press aufs App-Icon)
   if (route.query.start === 'custom' && !workoutStore.isWorkoutActive) {
     openCustomPicker()
-  }
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.addEventListener('message', onSwMessage)
   }
 })
 
@@ -2011,15 +2209,13 @@ onUnmounted(() => {
   opacity: 0.7;
 }
 
-/* Deload-Woche im Trainingskopf (v2.18.0): ruhige gruene Pille unter dem
+/* Deload-Woche im Trainingskopf (v2.18.0): dezente gruene Pille neben dem
    Datum; die Punkte nennen die Personen, wenn nicht alle Deload haben */
 .deload-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  align-self: flex-start;
-  margin-top: 4px;
-  padding: 2px 9px;
+  padding: 2px 8px;
   border-radius: var(--radius-full);
   background: rgba(45, 138, 78, 0.12);
   color: var(--color-success);
@@ -2071,19 +2267,22 @@ onUnmounted(() => {
   font-size: var(--font-size-sm);
 }
 
-/* Kopf: Titel + Datum links, Farbkreise der aktiven Nutzer rechts */
+/* Kopf in einer Zeile (v2.23.0): links Datum, Zyklustag, Deload (rutschen
+   notfalls in eine zweite Zeile), rechts die Farbkreise der aktiven Nutzer */
 .workout-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-md);
-  margin-bottom: var(--space-md);
+  gap: var(--space-sm);
+  min-height: 34px;
+  margin: calc(-1 * var(--space-sm)) 0 6px;
 }
 
-.workout-titel {
+.workout-info {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
   min-width: 0;
 }
 
@@ -2099,7 +2298,7 @@ onUnmounted(() => {
   flex-shrink: 0;
   min-width: 44px;
   min-height: 44px;
-  margin-right: -6px;
+  margin: -5px -6px -5px 0;
   padding: 0 var(--space-xs);
   border-radius: var(--radius-full);
 }
@@ -2190,36 +2389,29 @@ onUnmounted(() => {
   color: var(--color-text-muted);
 }
 
-.workout-header h2 {
-  font-size: var(--font-size-xl);
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
 /* text-light statt text-muted: 4,7:1 statt 2,5:1 Kontrast auf dem Seitengrund */
 .workout-date {
   color: var(--color-text-light);
   font-size: var(--font-size-sm);
 }
 
-/* Zyklustag ganz oben (v2.16.0): dezente Zeile ohne Kartenrahmen, Punkt in
-   der Farbe der Person, "ändern" rechts in der Akzentfarbe. 40 px hoch,
-   damit sie sich gut antippen laesst. */
+/* Zyklustag im Kopf (v2.16.0, seit v2.23.0 neben dem Datum): Punkt in der
+   Farbe der Person. 40 px hoch zum Antippen, der negative Rand haelt die
+   Kopfzeile trotzdem flach. */
 .zyklus-zeile {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  width: 100%;
+  gap: 6px;
   min-height: 40px;
-  margin: calc(-1 * var(--space-sm)) 0 var(--space-sm);
-  padding: 0 var(--space-xs);
+  margin: -3px 0;
+  padding: 0 4px;
   border: none;
-  border-bottom: 1px solid var(--color-border);
   background: transparent;
   font: inherit;
   font-size: var(--font-size-sm);
   color: var(--color-text);
   text-align: left;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -2232,7 +2424,6 @@ onUnmounted(() => {
 }
 
 .zyklus-wert {
-  flex: 1;
   font-weight: var(--font-weight-semibold);
 }
 
@@ -2241,20 +2432,29 @@ onUnmounted(() => {
   color: var(--color-text-muted);
 }
 
-.zyklus-aktion {
-  color: var(--color-accent);
-  font-weight: var(--font-weight-medium);
-}
-
-/* Kompakte Karte (Variante A, Gabriel 26.09.2026): weniger Rand, kleines
-   Vorschaubild nur neben dem Titel, die Personen-Bereiche nutzen die volle
-   Kartenbreite. Auf 360 px passen so etwa 5 statt gut 3 Uebungen auf den
-   Bildschirm. */
+/* Kompakte Karte (Variante A, Gabriel 26.09.2026; v2.23.0 noch flacher):
+   Vorschaubild neben Name und kleiner Zusatz-Zeile, darunter die Werte in
+   voller Kartenbreite. Zu zweit gut 75 px je Karte — auf 360 x 780 passen
+   sechs Uebungen ohne Scrollen. */
 .exercise-card {
-  margin-bottom: 6px;
-  padding: var(--space-sm) 12px;
+  position: relative;
+  margin-bottom: 5px;
+  padding: 6px 10px;
   cursor: pointer;
   transition: box-shadow 0.15s;
+  /* Langer Druck soll verschieben, nicht das Android-Menue oeffnen */
+  -webkit-touch-callout: none;
+}
+
+/* Angehobene Karte: folgt dem Finger, liegt ueber den anderen */
+.exercise-card.wird-gezogen {
+  z-index: 5;
+  box-shadow: 0 0 0 1.5px var(--color-accent), 0 10px 26px rgba(30, 31, 35, 0.26);
+}
+
+.wird-gezogen .karten-griff {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
 }
 
 .exercise-card:active {
@@ -2266,7 +2466,7 @@ onUnmounted(() => {
   align-items: center;
   gap: var(--space-sm);
   min-height: 32px;
-  margin-bottom: var(--space-xs);
+  margin-bottom: 3px;
 }
 
 .exercise-thumb {
@@ -2288,25 +2488,49 @@ onUnmounted(() => {
   background: var(--color-white);
 }
 
-.exercise-name {
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.25;
+.exercise-titel {
   flex: 1;
   min-width: 0;
 }
 
-.exercise-kopf .btn-icon {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+/* line-height 20 px: bei weniger schneidet overflow p und g unten ab */
+.exercise-name {
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Notiz, Wechsel-Ziel und Stern: eine Zeile von 14 px, die Knoepfe reichen
+   mit negativem Rand darueber hinaus (Tippflaeche 24 px). Eine lange Notiz
+   bricht um statt mit "…" zu enden: darin stehen die Geraete-Einstellungen,
+   und die braucht man ganz. */
+.exercise-zusatz {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  margin-top: -2px;
+  font-size: 12px;
+  line-height: 14px;
+  color: var(--color-text-light);
 }
 
 .exercise-notes-inline {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-normal);
-  color: var(--color-text-muted);
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-style: italic;
+}
+
+.exercise-kopf .btn-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  margin: -2px -4px -2px 0;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .btn-icon {
@@ -2323,33 +2547,35 @@ onUnmounted(() => {
   background: var(--color-bg);
 }
 
-/* Werte je Person: 2 nebeneinander, 1 und 3 in voller Breite (3
-   untereinander — nebeneinander waere auf Handybreite zu schmal) */
+/* Werte je Person nebeneinander, solange sie passen; sonst rutscht die
+   naechste Person in eine eigene Zeile. Wer mehrere Saetze erfasst, bekommt
+   den groesseren Teil. */
 .exercise-values {
   display: flex;
-  gap: 6px;
-}
-
-.exercise-values.users-3 {
-  flex-direction: column;
-  gap: 3px;
+  flex-wrap: wrap;
+  gap: 5px;
 }
 
 .user-value {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
-  padding: 3px 6px;
+  max-width: 100%;
+  padding: 2px 5px;
   border-left: 3px solid;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: var(--color-bg);
   font-size: var(--font-size-sm);
 }
 
-/* Zeile 1: Farbkreis, Wert (+ Satz-Punkte), rechts der Steigern-Knopf */
+.user-value.mehr-saetze {
+  flex-grow: 3;
+}
+
+/* Zeile 1: Farbkreis, Wert oder Satz-Felder, rechts der Steigern-Knopf */
 .user-value-zeile {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-height: 24px;
   min-width: 0;
 }
@@ -2370,11 +2596,10 @@ onUnmounted(() => {
   line-height: 1;
 }
 
-/* Darf umbrechen: grosse Werte ("102.5 × 10") passen bei 360 px nicht immer
-   in die halbe Karte. Getrennt wird nur vor dem "×" (.value-reps bleibt
-   zusammen), die Satz-Punkte rutschen dann mit in die zweite Zeile. */
+/* Darf notfalls umbrechen, getrennt wird nur vor dem "×" (.value-reps bleibt
+   zusammen) */
 .user-value-data {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
   font-weight: var(--font-weight-semibold);
 }
@@ -2387,32 +2612,90 @@ onUnmounted(() => {
   margin-left: 2px;
 }
 
-/* Ein Punkt je Satz in der Nutzerfarbe, voll = gespeichert */
-.satz-punkte {
+/* Ein Feld je Satz (v2.23.0, Wunsch Gabriel 29.12.2026): Gewicht nur, wo es
+   wechselt, dahinter die Wdh. Sehr viele verschiedene Gewichte brechen
+   zwischen den Gruppen um. */
+.satz-felder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 5px;
+}
+
+.satz-gruppe {
   display: inline-flex;
-  gap: 3px;
-  margin-left: 5px;
-  vertical-align: middle;
+  align-items: center;
+  gap: 2px;
   white-space: nowrap;
 }
 
-.satz-punkte i {
-  width: 7px;
-  height: 7px;
-  border: 1.5px solid var(--user-color);
-  border-radius: 50%;
+.satz-gewicht {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.satz-gruppe.heute .satz-gewicht {
+  color: var(--color-text);
+  font-style: normal;
+}
+
+.satz-feld {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 20px;
+  padding: 0 2px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: var(--color-white);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1;
+}
+
+/* Heute gespeichert: Personenfarbe */
+.satz-feld.heute {
+  border-color: var(--user-color);
+  background: var(--user-bg);
+  color: var(--color-text);
+  font-style: normal;
+}
+
+/* Letztes Mal nicht gemacht: gestrichelt, keine Zahl */
+.satz-feld.leer {
+  border-style: dashed;
   background: transparent;
 }
 
-.satz-punkte i.gespeichert {
-  background: var(--user-color);
+/* Heute ausgelassen: blasses Feld mit Schraegstrich (linear-gradient statt
+   color-mix, alte Android-WebViews) */
+.satz-feld.ausgelassen {
+  border-color: var(--user-color);
+  background: linear-gradient(135deg, transparent 47%, var(--user-color) 47%, var(--user-color) 53%, transparent 53%);
+  color: transparent;
+  opacity: 0.45;
 }
 
-/* Ausgelassen: blasser Ring mit Schraegstrich (linear-gradient statt
-   color-mix, alte Android-WebViews) */
-.satz-punkte i.ausgelassen {
-  opacity: 0.45;
-  background: linear-gradient(135deg, transparent 42%, var(--user-color) 42%, var(--user-color) 58%, transparent 58%);
+/* Zusatz-Zeile, wenn die Uebung heute anders liegt als letztes Mal */
+.karte-lage {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 7px;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-light);
+}
+
+.lage-wert {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.lage-wert b {
+  font-weight: var(--font-weight-bold);
 }
 
 /* Nur Altbestand: abweichende Uebung einer Person in ihrer Farbe, als eigene
@@ -2428,29 +2711,26 @@ onUnmounted(() => {
   white-space: nowrap;
 }
 
-/* Eine Wechsel-Zeile fuer alle (nur mit Alternativen): Knopf mit dem ZIEL,
-   daneben der Stern fuer den Standard. Statische Farben, kein color-mix. */
-.karte-wechsel {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  margin-top: 4px;
-  min-width: 0;
-}
-
+/* Schnellwechsel fuer alle (nur mit Alternativen): das ZIEL als kleiner Text
+   neben der Notiz, daneben der Stern fuer den Standard */
 .ring-btn {
   display: flex;
   align-items: center;
   gap: 4px;
-  min-height: 24px;
-  padding: 2px 6px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
-  background: var(--color-white);
-  color: var(--color-text-light);
-  font-size: 12px;
-  flex: 1;
   min-width: 0;
+  max-width: calc(100% - 8px); /* Platz fuer den Stern */
+  height: 24px;
+  margin: -5px -4px;
+  padding: 0 4px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.ring-btn:active {
+  background: var(--color-bg);
 }
 
 .ring-btn svg {
@@ -2458,6 +2738,7 @@ onUnmounted(() => {
 }
 
 .ring-name {
+  line-height: 18px; /* hoeher als die Schrift: overflow schneidet sonst g und p ab */
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2468,9 +2749,9 @@ onUnmounted(() => {
   flex-shrink: 0;
   width: 24px;
   height: 24px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
-  background: var(--color-white);
+  margin: -5px -6px -5px -8px;
+  border: none;
+  background: transparent;
   color: var(--color-border);
   font-size: 14px;
   line-height: 1;
@@ -2478,45 +2759,6 @@ onUnmounted(() => {
 
 .star-btn.active {
   color: var(--color-warning);
-  border-color: var(--color-warning);
-}
-
-/* Volle Breite (1 oder 3 Personen): Wert und Steigern-Knopf in einer Reihe */
-.users-1 .user-value,
-.users-3 .user-value {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: var(--space-sm);
-}
-
-.users-1 .user-value-zeile,
-.users-3 .user-value-zeile {
-  flex: 1 0 auto;
-}
-
-/* Eine Person: die Wechsel-Zeile steht rechts neben dem Wert, wie bis v2.9
-   (die Karte bleibt so niedrig). Der Wert schrumpft nie; der Wechsel nimmt
-   fast den ganzen Rest (Wachstum 100 zu 1) und kuerzt lange Namen mit "…".
-   Erst wenn nicht mal 72 px uebrig sind, rutscht er in eine eigene Zeile. */
-.karte-1 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: var(--space-sm);
-}
-
-.karte-1 .exercise-kopf {
-  flex-basis: 100%;
-}
-
-.karte-1 .exercise-values {
-  flex: 1 0 auto;
-}
-
-.karte-1 .karte-wechsel {
-  flex: 100 1 72px;
-  margin-top: 0;
 }
 
 /* Schiebe-Animation beim Uebungswechsel (Gabriel 26.09.2026): vorwaerts
@@ -2733,6 +2975,15 @@ onUnmounted(() => {
   padding: var(--space-xs) var(--space-sm);
   background: var(--color-bg);
   border-radius: var(--radius-sm);
+}
+
+/* Wert in der heutigen Lage: eigene kleine Zeile, dicht am Hinweis darueber */
+.picker-lage {
+  margin: calc(-1 * var(--space-sm)) 0 var(--space-sm);
+  text-align: center;
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
 }
 
 .wheels-row {
