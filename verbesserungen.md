@@ -67,6 +67,26 @@ entschieden neu: Satzzahl je Person einstellbar (v2.4.0, Regel in der CLAUDE.md)
       Erledigt am 2026-11-18: behoben in src/views/TrackingView.vue onSwMessage (loadRecommendations nach loadSets); geprueft mit privat/browsertests/v217-test.mjs, Abschnitt "Quick-Log vom Sperrbildschirm", 50/50 gruen; ohne Reparatur 48/50 (die zwei V18-Pruefungen rot)
 
 ## Ideen
+- **I13** (Erweiterung) Vorwert passend zur Reihenfolge des Tages — wartet auf Gabriels Wahl (A/B/C) · Aufwand: M
+      Nutzen: Kommt eine Uebung heute frueher oder spaeter dran als beim
+      letzten Mal, passt der Vorwert nicht. Kein neues Speichern noetig: die
+      Reihenfolge steckt in `createdAt` der Saetze (alle 669 haben es).
+      Entwurf: `privat\entwuerfe\` (Blatt 2). Empfehlung A: letzter Wert
+      bleibt, darunter eine Zeile mit dem Wert aus derselben Lage ("erste
+      Uebung der Muskelgruppe" oder "nach einer anderen").
+      Rueckrechnung ab 01.10. (29.12.2026): bei user1 spaeter = rund 4-5 %
+      weniger (Median, 19 Faelle); den Vorwert ganz zu tauschen traf mal
+      besser, mal schlechter (12 zu 8), bei user2 zu wenige Faelle.
+      Grenze: user2 speichert im Mittel nur 2 Uebungen je Training, die App
+      kennt dessen Reihenfolge darum nur teilweise. Schnell nacheinander
+      Nachgetragenes (unter 2 min je Uebung) nicht als Reihenfolge werten.
+- **I12** (Erweiterung) Karte zeigt alle Saetze vom letzten Mal — bestellt von Gabriel 29.12.2026, wird mit I13 zusammen gebaut · Aufwand: S-M
+      Nutzen: Wer mehrere Saetze erfasst (user1), sieht auf der Karte nur
+      Satz 1. Je Satz ein Feld statt der Punkte, zu zweit je Person eine
+      eigene Zeile. Letztes Mal nur zwei Saetze = drittes Feld leer: NICHT
+      `satzAusEinheit` nehmen (die fuellt Luecken mit dem Satz davor).
+      Entwurf: `privat\entwuerfe\` (Blatt 1). Haengt an der Satzzahl der
+      Person, nicht an der Kennung.
 - **I11** (Erweiterung) Deload-Art je Person (weniger Saetze oder weniger Gewicht) — Aufwand: S-M
       Nutzen: Seit v2.20.1 zaehlen Deload-Saetze fuer alle wie normale
       Saetze (Gabriel deloadet ueber das Volumen). Hebt eine Person im
