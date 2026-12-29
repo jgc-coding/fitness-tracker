@@ -1,7 +1,18 @@
-# Weitermachen — Stand 2026-12-23 (v2.22.0)
+# Weitermachen — Stand 2026-12-29 (v2.23.0)
 
 ## Stand
 
+- **v2.23.0 live (29.12.2026): Karte zeigt alle Saetze vom letzten Mal,
+  Uebungen im Training verschieben, Vergleich passend zur Reihenfolge**
+  (I12-I14, Freigabe Gabriel). Dazu flacherer Kopf und flachere Karten.
+  Regeln in der CLAUDE.md ("Karte im Training", "Uebungen im Training
+  verschieben", "Vergleich nach Reihenfolge").
+- **Geprueft:** Gate gruen; neuer Browser-Test `v223-test.mjs` 38/38 und
+  18/18; Regression v215, v216, v2171, v218, v219, v220, v2211 und v222
+  (Firebase-Emulator) gruen. v222 fand dabei einen alten Fehler: Saetze vom
+  Sperrbildschirm waehrend des Ladens blieben unsichtbar (behoben).
+  **Nicht geprueft:** echtes Handy (Ziehgefuehl, Vibrieren, Lesbarkeit) —
+  `docs/tests/v2.23.0-handy.md`.
 - **v2.22.0 live (23.12.2026): ehrliche Sync-Anzeige** (Anlass: Gabriel
   trainiert in der Woche nach dem 23.12. im Flugmodus). Einstellungen ->
   Cloud-Sync zeigt "Offline" und die Zahl der wartenden Aenderungen,
@@ -38,7 +49,8 @@
   im Gate und als Git-Hook. Sicherung des alten Stands:
   `privat\historie-vor-umschreiben-2026-12-03.bundle` (enthaelt die Namen,
   nie hochladen).
-- **Rueckkehrpunkte:** `1421ae3` (v2.22.0), `2789c7d` (vor v2.22.0),
+- **Rueckkehrpunkte:** `7aa9615` (v2.23.0), `d27cb65` (vor v2.23.0),
+  `1421ae3` (v2.22.0), `2789c7d` (vor v2.22.0),
   `c160f4e` (v2.21.1), `19e93d2` (vor v2.21.1),
   `76c60ac` (v2.21.0), `a13d6b9` (v2.20.1), `e0b4814` (vor v2.20.1),
   `aae7e16` (v2.20.0), `ae449eb` (vor v2.19.0), `60583bc` (v2.18.0),
@@ -69,11 +81,16 @@
 - **`v222-test.mjs` braucht den Firebase-Emulator** (`firebase-tools@14`,
   laeuft mit Java 17; ab Version 15 braucht er Java 21). Er lag im
   Arbeitsordner der Sitzung und ist nicht fest installiert. Ports 4281/4282,
-  Start im Kopf des Tests.
+  Start im Kopf des Tests. Vorher den Test-Build neu bauen (`v222-build`),
+  sonst prueft er die alte App.
+- **Freie Ports nie per `netstat | grep LISTENING` pruefen:** das deutsche
+  Windows schreibt "ABHOEREN", der Fund bleibt leer. `Get-NetTCPConnection
+  -State Listen` nehmen.
 - **Browser-Tests einzeln oder hoechstens zu dritt starten:** zu viert lief
   `v219-test` am 23.12. einmal rot und danach allein gruen.
 - **Browser-Tests liegen in `privat\browsertests\`** (gitignoriert, nur im
-  Hauptbaum): `v222-test.mjs` (Flugmodus und Cloud), `v2211-test.mjs` (Knoepfe im Uebungskatalog der
+  Hauptbaum): `v223-test.mjs` (Karte, Verschieben, Vergleich; ohne
+  Argument laufen beide Teile gleichzeitig), `v222-test.mjs` (Flugmodus und Cloud), `v2211-test.mjs` (Knoepfe im Uebungskatalog der
   Einstellungen), `v220-test.mjs` (Update-Weg, gut 2 min), `v219-test.mjs`
   (Hantel-Bildchen), `v218-test.mjs` (Deload-Wochen, seit 01.12. mit
   Deload ueber das Volumen), `v2171-test.mjs` (Steigern-Erinnerung),
@@ -82,8 +99,8 @@
   einfach erneut laufen lassen.
 - **Quick-Log vom Sperrbildschirm** ist im Browser nur nachgestellt; der
   echte Service Worker laeuft nur am Handy.
-- **Vue entfernt den Leerraum zwischen Spans:** `textContent` der
-  Zyklus-Zeile liest "Zyklustag 21ändern". Im Test die Kinder einzeln lesen.
+- **Vue entfernt den Leerraum zwischen Spans:** `textContent` klebt die Teile
+  zusammen. Im Test die Kinder einzeln lesen.
 - **Browser-Test mit zwei Personen:** `resetActiveUsers` setzt beim Start
   ohne eigenes Training zurueck — zweite Person per Farbkreis
   (`.start-nutzer-kreis`, title = Name) dazunehmen.
@@ -106,11 +123,11 @@
   **UserSelectModal uebernimmt nur ueber Bestaetigen** — beibehalten.
 
 ## Naechste Schritte (Claude)
-0. **Bestellt am 29.12.2026: I12 (Karte zeigt alle Saetze vom letzten Mal),
-   zusammen mit I13 (Vorwert passend zur Reihenfolge) in einer Version.**
-   Dazu I14 (Uebungen im Training verschieben). I13: Gabriel waehlt A. Offen
-   ist sein Ja zum Kompakt-Entwurf (Bilder 3 bis 5), dann bauen.
-   Entwuerfe in `privat\entwuerfe\`, Befunde in `verbesserungen.md`.
+0. **Rueckmeldung zu v2.23.0 abwarten:** Haltezeit (300 ms) in
+   `useZiehSortieren.js`, Kartenhoehe und Feldgroesse in `TrackingView.vue`
+   (`.satz-feld`), Vergleichszeile nur in `utils/trainingsLage.js`. Fotos
+   und Masse mit einer Datenkopie: `privat\entwuerfe\schau.mjs`. I15
+   (Planung auf den gemeinsamen Zieh-Baustein) nur auf Zuruf.
 1. **Erster echter Lauf von `uebungen-anlegen.mjs` mit der naechsten neuen
    Uebung:** erst ausliefern, dann Trockenlauf (steht dort mehr als die neue
    Uebung, erst Gabriel fragen), dann `--jetzt`. Danach Gabriel bitten zu
@@ -175,6 +192,7 @@
   **I10**, **I11** — Beschreibungen in `verbesserungen.md`.
 
 ## Was Gabriel selbst tun muss
+- [ ] Alle Handys auf 2.23.0 bringen (Leiste "Version x ist bereit" antippen) und im naechsten Training docs/tests/v2.23.0-handy.md durchgehen (seit 2026-12-29)
 - [ ] VOR der Woche im Flugmodus: Handy auf 2.22.0 bringen und docs/tests/v2.22.0-handy.md durchgehen (drei Minuten); danach Flugmodus aus und warten, bis "Alles hochgeladen" steht (seit 2026-12-23)
 - [ ] Beide Handys auf 2.22.0 bringen (Leiste "Version x ist bereit" antippen; ein Handy noch unter 2.21.0 braucht einmal den alten Weg: App ganz schliessen, oeffnen, 30 s warten, ganz schliessen, oeffnen; Settings -> Info zeigt 2.22.0). Danach Handy-Test docs/tests/v2.21.0-handy.md (die Uebung ist schon angelegt, die Knoepfe in den Settings braucht es nicht mehr; verweist auf v2.20.1 und den ersten Block von v2.20.0) (seit 2026-12-01)
 - [ ] In der History am Handy nachsehen, ob am 26.11. (Beine) Werte von user2 stehen — in der Cloud ist das Training leer (seit 2026-12-01)
