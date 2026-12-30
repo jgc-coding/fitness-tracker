@@ -81,7 +81,8 @@ scripts/                 Aufruf und Flags stehen im Kopf jedes Skripts.
                          Uebungen samt Bild-Key, leere Bild-Keys),
                          uebungen-dubletten, uebungen-korrigieren
                          (umbenennen/tauschen/Geraet; --zurueck nur mit
-                         --gruppe), gewicht-pro-seite-umrechnen (--nutzer,
+                         --gruppe), uebungen-aufteilen (eine Uebung in zwei
+                         Varianten, Saetze je Person), gewicht-pro-seite-umrechnen (--nutzer,
                          --bis Pflicht, --ohne, --zurueck), wdh-bereiche
                          (Vorschlag je Uebung und Person; --jetzt schreibt
                          nur neue Eintraege aus privat\). Bilder:
@@ -380,6 +381,16 @@ npm run preview   # Build lokal testen (Port 4173)
   Vertauschte Uebungen tauschen Name und Bild statt Saetze umzuhaengen. Bis alle
   Handys aktualisiert sind, legt "Standard-Uebungen laden" auf einer alten Version
   den alten Namen neu an.
+- **Eine Uebung an zwei Geraeten = zwei Uebungen mit Variante VORN im Namen**
+  (Gabriel 30.12.2026, v2.24.0): "Kabelzug: ..." und "Gewichte: ..." bei Hip
+  Abduction und seated leg extension; die Karte schneidet lange Namen hinten ab.
+  Gleicher Bild-Key fuer beide. Im Plan ein Platz mit der zweiten Variante als
+  Alternative; Gabriel wollte ausdruecklich wischen statt "jeder seine Uebung
+  auf einer Karte" oder zwei Karten. `bevorzugt` traegt dort je Person eine
+  andere Variante, damit startet jedes Handy mit der seines Standard-Nutzers
+  (ein Tipp auf den Stern setzt wieder einen fuer alle). Weitere Uebung
+  aufteilen: Zeile in `AUFTEILUNGEN` (`scripts/uebungen-aufteilen.mjs`),
+  Standardliste, Aliasse, Bild-Vertrag; erst ausliefern, dann `--jetzt`.
 - **Bildnachweis ist Pflicht:** Einstellungen -> Info und
   `public/uebungsbilder/LIZENZ.md` nennen jede ausgelieferte Bildquelle — nie
   entfernen, neue ergaenzen. Seit v2.6.0 nur KI-Bilder; kommt eine

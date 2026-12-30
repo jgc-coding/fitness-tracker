@@ -23,11 +23,16 @@ export const STANDARD_UEBUNGEN = [
   // scripts/uebungen-korrigieren.mjs (Gruppe "geraete").
   { name: 'hip thrusts', muscleGroup: 'legs', equipment: 'machine_weight' },
   // Bis v2.6 hiessen die beiden nur "bad girl" und "good girl" (Gabriel
-  // 30.09.2026: richtiger Name, Spitzname in Klammern)
-  { name: 'Hip Abduction (Bad Girl)', muscleGroup: 'legs', equipment: 'machine_weight' },
+  // 30.09.2026: richtiger Name, Spitzname in Klammern).
+  // Seit v2.24.0 (Gabriel 30.12.2026) zwei Varianten: Kabelzug-Geraet und
+  // Geraet mit Gewichtsscheiben. Die Variante steht VORN, weil die Karte im
+  // Training lange Namen hinten abschneidet.
+  { name: 'Kabelzug: Hip Abduction (Bad Girl)', muscleGroup: 'legs', equipment: 'machine_cable' },
+  { name: 'Gewichte: Hip Abduction (Bad Girl)', muscleGroup: 'legs', equipment: 'machine_weight' },
   { name: 'Hip Adduction (Good Girl)', muscleGroup: 'legs', equipment: 'machine_weight' },
   { name: 'seated leg curl', muscleGroup: 'legs', equipment: 'machine_weight' },
-  { name: 'seated leg extension', muscleGroup: 'legs', equipment: 'machine_weight' },
+  { name: 'Kabelzug: seated leg extension', muscleGroup: 'legs', equipment: 'machine_cable' },
+  { name: 'Gewichte: seated leg extension', muscleGroup: 'legs', equipment: 'machine_weight' },
   { name: 'calve raises', muscleGroup: 'legs', equipment: 'machine_weight' },
   { name: 'lunges', muscleGroup: 'legs', equipment: 'barbell' },
   // Seit v2.21.0 (Gabriel 01.12.2026): hinterer Fuss auf der Bank, je Hand

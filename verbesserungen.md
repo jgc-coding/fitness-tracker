@@ -67,6 +67,14 @@ entschieden neu: Satzzahl je Person einstellbar (v2.4.0, Regel in der CLAUDE.md)
       Erledigt am 2026-11-18: behoben in src/views/TrackingView.vue onSwMessage (loadRecommendations nach loadSets); geprueft mit privat/browsertests/v217-test.mjs, Abschnitt "Quick-Log vom Sperrbildschirm", 50/50 gruen; ohne Reparatur 48/50 (die zwei V18-Pruefungen rot)
 
 ## Ideen
+- **I17** (Feinschliff) Rad ueberspringt, wer die gezeigte Variante nie macht — Aufwand: S
+      Nutzen: Seit v2.24.0 liegen Kabelzug und Gewichte auf einer Karte. Speichert
+      user1 am Kabelzug, springt das Rad reihum zu user2 und bietet dort 20 kg x 10
+      an; auf dem Handy von user2 oeffnet es nach dem Wisch gleich mit user2. Ein
+      Tipp zu viel legt einen falschen Satz an (5 s "Rueckgaengig").
+      Beleg: `weiterImRad` in `TrackingView.vue`, gefunden mit `v224-test.mjs`.
+      Abgrenzung: nur auf Karten, deren Stern je Person verschieden ist; von Hand
+      bleibt jede Person im Rad waehlbar.
 - **I15** (Feinschliff) Planung auf den gemeinsamen Zieh-Baustein umstellen — Aufwand: S-M
       Nutzen: `PlanningView.vue` hat den Zieh-Ablauf noch einmal selbst; eine
       hohe Gruppe (mit Alternativen) tauscht dort beim Hochziehen erst spaet

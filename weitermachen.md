@@ -1,7 +1,15 @@
-# Weitermachen — Stand 2026-12-29 (v2.23.2)
+# Weitermachen — Stand 2026-12-30 (v2.24.0)
 
 ## Stand
 
+- **v2.24.0 (30.12.2026): Hip Abduction und seated leg extension je als
+  "Kabelzug: ..." und "Gewichte: ..."** (Auftrag Gabriel; eine Karte, wischen).
+  **OFFENER AUFTRAG, falls hier nicht "erledigt" steht:** die History in der
+  Cloud aufteilen, sobald kein Training von heute mehr offen ist (die Bremse
+  prueft das): `node .\scripts\uebungen-aufteilen.mjs` als Trockenlauf
+  (30.12.: 14 Saetze ziehen um, 59 von user1 bleiben), dann `--jetzt`.
+  **Geprueft:** Gate gruen, `v224-test.mjs` 2 x 16, Regression v2211 und v223
+  gruen. **Nicht geprueft:** echtes Handy.
 - **v2.23.2 live (29.12.2026): echte Umlaute in allen App-Texten** (I16),
   Waechter `scripts/umlaute-test.mjs` im Gate. **Geprueft:** Gate und
   Browser-Tests v215 bis v223 und v2231 gruen, ausser v222 (Firebase-
@@ -60,7 +68,7 @@
   im Gate und als Git-Hook. Sicherung des alten Stands:
   `privat\historie-vor-umschreiben-2026-12-03.bundle` (enthaelt die Namen,
   nie hochladen).
-- **Rueckkehrpunkte:** `8feab86` (v2.23.2), `4756ab2` (vor v2.23.2), `6b33c08` (v2.23.1), `4b441e3` (vor v2.23.1), `7aa9615` (v2.23.0), `d27cb65` (vor v2.23.0),
+- **Rueckkehrpunkte:** `ae0d23c` (vor v2.24.0), `8feab86` (v2.23.2), `4756ab2` (vor v2.23.2), `6b33c08` (v2.23.1), `4b441e3` (vor v2.23.1), `7aa9615` (v2.23.0), `d27cb65` (vor v2.23.0),
   `1421ae3` (v2.22.0), `2789c7d` (vor v2.22.0),
   `c160f4e` (v2.21.1), `19e93d2` (vor v2.21.1),
   `76c60ac` (v2.21.0), `a13d6b9` (v2.20.1), `e0b4814` (vor v2.20.1),
@@ -99,7 +107,7 @@
 - **Browser-Tests einzeln oder hoechstens zu dritt starten:** zu viert lief
   `v219-test` am 23.12. einmal rot und danach allein gruen.
 - **Browser-Tests liegen in `privat\browsertests\`** (gitignoriert, nur im
-  Hauptbaum): `v223-test.mjs` (Karte, Verschieben, Vergleich; ohne
+  Hauptbaum): `v224-test.mjs` (Varianten Kabelzug/Gewichte), `v223-test.mjs` (Karte, Verschieben, Vergleich; ohne
   Argument laufen beide Teile gleichzeitig), `v222-test.mjs` (Flugmodus und Cloud), `v2211-test.mjs` (Knoepfe im Uebungskatalog der
   Einstellungen), `v220-test.mjs` (Update-Weg, gut 2 min), `v219-test.mjs`
   (Hantel-Bildchen), `v218-test.mjs` (Deload-Wochen, seit 01.12. mit
@@ -200,7 +208,7 @@
   **I10**, **I11** — Beschreibungen in `verbesserungen.md`.
 
 ## Was Gabriel selbst tun muss
-- [ ] Die uebrigen Handys auf 2.23.2 bringen, das von user2 ist fertig (hakt es ein letztes Mal: App ganz schliessen, neu oeffnen; Settings -> Info zeigt 2.23.2) und im naechsten Training docs/tests/v2.23.0-handy.md durchgehen (seit 2026-12-29)
+- [ ] Alle Handys auf 2.24.0 bringen (hakt es ein letztes Mal: App ganz schliessen, neu oeffnen; Settings -> Info zeigt 2.24.0) und im naechsten Training docs/tests/v2.23.0-handy.md durchgehen (seit 2026-12-29)
 - [ ] VOR der Woche im Flugmodus: Handy auf 2.22.0 bringen und docs/tests/v2.22.0-handy.md durchgehen (drei Minuten); danach Flugmodus aus und warten, bis "Alles hochgeladen" steht (seit 2026-12-23)
 - [ ] Beide Handys auf 2.22.0 bringen (Leiste "Version x ist bereit" antippen; ein Handy noch unter 2.21.0 braucht einmal den alten Weg: App ganz schliessen, oeffnen, 30 s warten, ganz schliessen, oeffnen; Settings -> Info zeigt 2.22.0). Danach Handy-Test docs/tests/v2.21.0-handy.md (die Uebung ist schon angelegt, die Knoepfe in den Settings braucht es nicht mehr; verweist auf v2.20.1 und den ersten Block von v2.20.0) (seit 2026-12-01)
 - [ ] In der History am Handy nachsehen, ob am 26.11. (Beine) Werte von user2 stehen — in der Cloud ist das Training leer (seit 2026-12-01)

@@ -25,6 +25,9 @@
  * Am 02.10.2026 kamen die Geraete dazu, die Gabriel am 28.09. in der
  * Standardliste korrigiert hatte (Gruppe "geraete").
  * Die Aenderungen stehen unten als Tabelle (KORREKTUREN).
+ * Seit dem 30.12.2026 (scripts/uebungen-aufteilen.mjs) heissen Hip Abduction
+ * und seated leg extension anders: Die Gruppe "namen" meldet darum die Bremse,
+ * das ist gewollt. Immer mit --gruppe geraete aufrufen.
  *
  * SICHERHEIT:
  *   - Ohne --jetzt IMMER ein Trockenlauf.

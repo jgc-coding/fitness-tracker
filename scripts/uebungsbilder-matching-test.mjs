@@ -1,11 +1,12 @@
 // Vertragstest fuers Namens-Matching und das Bild-Manifest der Uebungszeichnungen
 // (src/utils/uebungsBilder.js, src/data/uebungskatalog.json).
 //
-// Der Test ist der Vertrag: alle 38 Namen der Standardliste
+// Der Test ist der Vertrag: alle 40 Namen der Standardliste
 // (src/data/standardUebungen.js: 31 aus der Plan-Tabelle in
 // docs/plan-fittrack-v2.md, "Chin Up" seit 22.09.2026, dazu seit 24.09.2026
 // die vier in der App nachgetragenen Butterfly, Butterfly reverse, DB Shrugs
-// und Dips, seit v2.13.0 "Bizeps Machine", seit v2.21.0 "Bulgarian Split Squats DB") muessen ihren Key treffen, Fantasienamen duerfen nichts treffen,
+// und Dips, seit v2.13.0 "Bizeps Machine", seit v2.21.0 "Bulgarian Split Squats DB";
+// seit v2.24.0 Hip Abduction und Leg Extension je als Kabelzug und Gewichte) muessen ihren Key treffen, Fantasienamen duerfen nichts treffen,
 // und jede im Manifest genannte Datei muss unter public/ liegen. Die Keys stammen aus der
 // Workout-Guide-Sammlung (Zeichnungen, CC BY-SA 4.0); seit v2.1.0 zeigen die
 // meisten davon KI-generierte Bilder (quelle "ki", zugeschnitten von
@@ -49,22 +50,26 @@ function pruefe(beschreibung, bedingung) {
   }
 }
 
-// Die 38 Namen der Standardliste -> erwarteter Key. Namen stehen hier EXAKT
+// Die 40 Namen der Standardliste -> erwarteter Key. Namen stehen hier EXAKT
 // wie in src/data/standardUebungen.js (und damit in der App), inklusive
 // Anfuehrungszeichen, Doppelpunkten und Gross-/Kleinschreibung; ein Test
 // unten wacht darueber, dass beide Listen dieselben Namen tragen.
 // Seit v2.1.0 hat jede Uebung ihr eigenes Bild; die beiden Brustpressen-
-// Maschinen und die beiden Ruder-Uebungen teilen sich keins mehr.
+// Maschinen und die beiden Ruder-Uebungen teilen sich keins mehr. Ausnahme
+// seit v2.24.0: Kabelzug- und Gewichte-Variante derselben Uebung zeigen
+// dasselbe Bild (gleiche Bewegung, gleiche Muskeln).
 const ERWARTET = [
   ['Hack Squat', 'hack-squat'],
   ['Leg Press', 'leg-press'],
   ['Leg curl', 'lying-leg-curl'],
   ['hip thrusts', 'hip-thrust'],
   // Seit v2.7.0 mit richtigem Namen, der Spitzname steht in Klammern dahinter
-  ['Hip Abduction (Bad Girl)', 'hip-abduction-machine'],
+  ['Kabelzug: Hip Abduction (Bad Girl)', 'hip-abduction-machine'],
+  ['Gewichte: Hip Abduction (Bad Girl)', 'hip-abduction-machine'],
   ['Hip Adduction (Good Girl)', 'hip-adduction-machine'],
   ['seated leg curl', 'seated-leg-curl'],
-  ['seated leg extension', 'leg-extension'],
+  ['Kabelzug: seated leg extension', 'leg-extension'],
+  ['Gewichte: seated leg extension', 'leg-extension'],
   ['calve raises', 'standing-calf-raise'],
   ['lunges', 'reverse-lunge'],
   ['DB Bench press', 'dumbbell-bench-press'],
@@ -101,8 +106,8 @@ const ERWARTET = [
   ['Bulgarian Split Squats DB', 'bulgarian-split-squat']
 ]
 
-console.log('[matching-test] 38 Namen der Standardliste muessen ihren Key treffen:')
-pruefe(`Vertrag umfasst 38 Namen (ist: ${ERWARTET.length})`, ERWARTET.length === 38)
+console.log('[matching-test] 40 Namen der Standardliste muessen ihren Key treffen:')
+pruefe(`Vertrag umfasst 40 Namen (ist: ${ERWARTET.length})`, ERWARTET.length === 40)
 for (const [name, key] of ERWARTET) {
   const treffer = findeImageKey(katalog, name)
   pruefe(`"${name}" -> ${key}`, treffer === key)
@@ -135,6 +140,9 @@ for (const [name, key] of [
   // Namen bis v2.6 (alte Backups, Handys vor dem Update)
   ['"bad girl"', 'hip-abduction-machine'],
   ['"good girl"', 'hip-adduction-machine'],
+  // Namen bis v2.23 (vor dem Aufteilen in Kabelzug und Gewichte)
+  ['Hip Abduction (Bad Girl)', 'hip-abduction-machine'],
+  ['seated leg extension', 'leg-extension'],
   // seit v2.13.0: so koennte die Bizeps-Maschine von Hand angelegt heissen
   ['Bizeps Maschine', 'biceps-curl-machine'],
   ['Bizepsmaschine', 'biceps-curl-machine'],

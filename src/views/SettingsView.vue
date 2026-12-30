@@ -540,11 +540,14 @@ const SEED_HISTORY = [
   // Legs
   ['Hack Squat', 22.5, 50],
   ['hip thrusts', 30, 50],
-  ['Hip Abduction (Bad Girl)', 40, 60],
+  // Zwei Varianten seit v2.24.0: user1 am Kabelzug, user2 mit Gewichten
+  ['Kabelzug: Hip Abduction (Bad Girl)', 40, 0],
+  ['Gewichte: Hip Abduction (Bad Girl)', 0, 60],
   // Curl und Extension waren von Anfang an vertauscht (Gabriel 30.09.2026) —
   // die Werte stehen seit v2.7.0 bei der Uebung, die wirklich gemacht wurde
   ['seated leg curl', 50, 70],
-  ['seated leg extension', 52.5, 85],
+  ['Kabelzug: seated leg extension', 52.5, 0],
+  ['Gewichte: seated leg extension', 0, 85],
   ['calve raises', 25, 90],
   ['lunges', 20, 50],
   ['Leg Press', 0, 180],

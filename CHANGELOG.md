@@ -3,6 +3,30 @@
 Alle nennenswerten Aenderungen am Keto Hybrid Fitness Tracker.
 Format: Datum + Stichpunkte je Version (SemVer).
 
+## [2.24.0] — 2026-12-30
+
+Anlass: Gabriel trainiert Hip Abduction und Beinstrecker am Geraet mit
+Gewichtsscheiben, user1 am Kabelzug. Die Kilo beider Geraete lassen sich nicht
+vergleichen, lagen aber unter einer Uebung.
+
+### Neu
+- **Hip Abduction und seated leg extension gibt es je zweimal:** "Kabelzug:
+  ..." und "Gewichte: ...". Die Variante steht vorn, damit sie auf der Karte
+  lesbar bleibt. Beide zeigen dasselbe Bild.
+- Im Beinplan bleibt es je EINE Karte: Ein Wisch wechselt die Variante, wie bei
+  den anderen Alternativen fuer alle zusammen (Entscheidung Gabriel). Jedes
+  Handy startet mit der Variante seines Standard-Nutzers.
+
+### Daten (Cloud, ohne Update auf allen Handys)
+- History aufgeteilt per `scripts/uebungen-aufteilen.mjs`: user1 bleibt beim
+  Kabelzug, die Saetze von user2 und user3 ziehen zu Gewichte.
+
+### Intern
+- Neu: `scripts/uebungen-aufteilen.mjs` (Trockenlauf, `--jetzt`, Sicherung,
+  atomar, Nachkontrolle), Regeln in `scripts/lib/uebungen-aufteilen-kern.mjs`,
+  Vertrag `scripts/uebungen-aufteilen-test.mjs` im Gate.
+- Datenbank-Schema unveraendert.
+
 ## [2.23.2] — 2026-12-29
 
 ### Geaendert
