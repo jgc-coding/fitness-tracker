@@ -4,10 +4,9 @@
 
 - **v2.24.0 (30.12.2026): Hip Abduction und seated leg extension je als
   "Kabelzug: ..." und "Gewichte: ..."** (Auftrag Gabriel; eine Karte, wischen).
-  **OFFENER AUFTRAG, falls hier nicht "erledigt" steht:** die History in der
-  Cloud aufteilen, sobald kein Training von heute mehr offen ist (die Bremse
-  prueft das): `node .\scripts\uebungen-aufteilen.mjs` als Trockenlauf
-  (30.12.: 14 Saetze ziehen um, 59 von user1 bleiben), dann `--jetzt`.
+  **History in der Cloud aufgeteilt (30.12., 17:00):** 14 Saetze zu Gewichte,
+  59 von user1 beim Kabelzug, Nachkontrolle bestanden; Sicherung
+  `privat\cloud-sicherung-aufteilen-2026-12-30T16-00-14-706Z.json`.
   **Live** seit 30.12. (version.json, Bundle). **Geprueft:** Gate, `v224-test`,
   v2211, v223 gruen. **Nicht geprueft:** echtes Handy.
 - **v2.23.2 live (29.12.2026): echte Umlaute in allen App-Texten** (I16),
@@ -148,7 +147,6 @@
    Uebung, erst Gabriel fragen), dann `--jetzt`. Danach Gabriel bitten zu
    pruefen, ob sie auf beiden Handys ohne Knopf erscheint, das Bild nach dem
    Update. Keine Gabriel-Aufgabe "Standard-Uebungen laden" mehr anlegen.
-2. (erledigt, siehe Stand v2.23.1)
 3. **I10 Bulgarian-Bild ohne rutschenden Vorderfuss, nur auf Zuruf:** Prompts
    und Ergebnis in `docs/entwuerfe/bulgarian-split-squat-prompt.md`, Ideen
    fuer den naechsten Versuch in `docs/uebungsbilder-chatgpt.md`
