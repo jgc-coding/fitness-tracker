@@ -8,13 +8,11 @@
   Cloud aufteilen, sobald kein Training von heute mehr offen ist (die Bremse
   prueft das): `node .\scripts\uebungen-aufteilen.mjs` als Trockenlauf
   (30.12.: 14 Saetze ziehen um, 59 von user1 bleiben), dann `--jetzt`.
-  **Geprueft:** Gate gruen, `v224-test.mjs` 2 x 16, Regression v2211 und v223
-  gruen. **Nicht geprueft:** echtes Handy.
+  **Live** seit 30.12. (version.json, Bundle). **Geprueft:** Gate, `v224-test`,
+  v2211, v223 gruen. **Nicht geprueft:** echtes Handy.
 - **v2.23.2 live (29.12.2026): echte Umlaute in allen App-Texten** (I16),
   Waechter `scripts/umlaute-test.mjs` im Gate. **Geprueft:** Gate und
-  Browser-Tests v215 bis v223 und v2231 gruen, ausser v222 (Firebase-
-  Emulator nicht gestartet; in der Cloud-Anbindung aenderten sich nur drei
-  Protokolltexte).
+  Browser-Tests gruen, ausser v222 (Emulator nicht gestartet).
 - **v2.23.1 live (29.12.2026): "Update hakt" behoben** (V20). Regel in der
   CLAUDE.md ("Der Service Worker fasst Firestore nie an"). **Geprueft:** Gate
   gruen, neuer Browser-Test `v2231-test.mjs` (Update bei offener
@@ -83,8 +81,7 @@
 
 ## Stolperfallen (aktuell)
 - **Der Sprung von 2.23.0 oder aelter kann noch haken** (der alte Service
-  Worker laeuft noch): App ganz schliessen, neu oeffnen. Gabriels Handy stand am 29.12. auf
-  2.22.0.
+  Worker laeuft noch): App ganz schliessen, neu oeffnen.
 - **ChatGPT-Gratis-Konto: drei Bilder je 24 Stunden.** Chat mit den drei
   Bulgarian-Bildern: `chatgpt.com/c/6b0f02de-8734-83ed-96ce-dca6127c5078`.
 - **Analyse-Werkzeug (nur lesend, ausserhalb des Repos):**
@@ -151,7 +148,7 @@
    Uebung, erst Gabriel fragen), dann `--jetzt`. Danach Gabriel bitten zu
    pruefen, ob sie auf beiden Handys ohne Knopf erscheint, das Bild nach dem
    Update. Keine Gabriel-Aufgabe "Standard-Uebungen laden" mehr anlegen.
-2. **Update-Weg am Handy: bestaetigt** (Gabriel 29.12.2026, siehe Stand).
+2. (erledigt, siehe Stand v2.23.1)
 3. **I10 Bulgarian-Bild ohne rutschenden Vorderfuss, nur auf Zuruf:** Prompts
    und Ergebnis in `docs/entwuerfe/bulgarian-split-squat-prompt.md`, Ideen
    fuer den naechsten Versuch in `docs/uebungsbilder-chatgpt.md`
